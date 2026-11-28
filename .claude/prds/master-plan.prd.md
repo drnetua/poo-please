@@ -45,9 +45,9 @@ We'll know we're right when **every milestone below can be taken through `/plan`
 | # | Milestone | Outcome | Status | Plan |
 |---|---|---|---|---|
 | 1 | Shared Backbone | Boot → menu flow runs; save slots, settings/flags, localization (keys→text), debug tools, camera/room navigation, the generic shop/economy/visor-HUD/dialogue systems, greybox primitives, and the test + CI harness all exist. Everything else depends on this. | pending | — |
-| 2 | Main Menu | A player reaches New Game · Continue · Options · Credits · Quit · Debug and each routes correctly. | in-progress | built + headless-tested (local 4.7, CI 4.3); pending commit |
-| 3 | New Game / Slot Select | A player picks one of three save slots (empty/occupied shown) and starts a fresh profile. | pending | — |
-| 4 | Continue | A player resumes the most recently saved slot directly. | pending | — |
+| 2 | Main Menu | A player reaches New Game · Continue · Options · Credits · Quit · Debug and each routes correctly. | complete | committed 6896841; live-verified on 4.7.2 |
+| 3 | New Game / Slot Select | A player picks one of three save slots (empty/occupied shown) and starts a fresh profile. | complete | Slot Select screen; overwrite asks Yes/No (No focused); new game saves at once; live-verified on 4.7.2 |
+| 4 | Continue | A player resumes the most recently saved slot directly. | complete | Menu Continue → `latest_index()`; shown only when a save exists |
 | 5 | Options | A player adjusts SFX and Music, toggles the flags page, and on a Display page picks a windowed resolution (≥ 1280×720, sizes that fit the screen) and toggles fullscreen; settings persist. | in-progress | Display page built + tested; Audio/Flags still placeholders |
 | 6 | Credits | A placeholder credits screen displays and returns to menu. | pending | — |
 | 7 | Debug Menu | A builder jumps to any Grade 01–05 (temporary) and plays any cutscene from a list. | pending | — |

@@ -11,6 +11,7 @@ const CUTSCENE := "res://scenes/Cutscene.tscn"
 const PLACEHOLDER := "res://scenes/menu/Placeholder.tscn"
 const OPTIONS := "res://scenes/menu/Options.tscn"
 const DISPLAY := "res://scenes/menu/Display.tscn"
+const SLOT_SELECT := "res://scenes/menu/SlotSelect.tscn"
 const GRADE_PATH := "res://data/grades/grade_%02d.tres"
 
 var profile: ProfileState
@@ -23,11 +24,13 @@ var placeholder_back: String = MAIN_MENU   ## Scene the Placeholder's Back retur
 func _ready() -> void:
     profile = ProfileState.new()
 
-## Start a brand-new profile in a slot and open the first grade.
+## Start a brand-new profile in a slot and open the first grade. Saves at once so
+## the slot shows as occupied (overwriting any old save there) and Continue works.
 func new_game(slot: int) -> void:
     slot_index = slot
     profile = ProfileState.new()
     start_grade_number(1)
+    save()
 
 ## Load a saved slot and resume its grade.
 func continue_slot(slot: int) -> void:

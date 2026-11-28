@@ -30,3 +30,11 @@ MGMT_1_1,pick it up! shake it! put it in the box!,
 MGMT_1_10,"THE WEIGHT OF YOUR WORK HAS BEEN ASSESSED BY MANAGEMENT. PROMOTION.",
 PATCH_2_1,"Maintenance unit, Hall 14. I have been assigned to you.",
 PATCH_5_10,Take the cat.,
+UI_SLOT_SELECT,Select Slot,Оберіть слот
+UI_SLOT,Slot %d,Слот %d
+UI_SLOT_EMPTY,Empty,Порожньо
+UI_SLOT_GRADE,Grade %d,Розряд %d
+UI_SLOT_OVERWRITE,Overwrite this save?,Перезаписати це збереження?
+UI_YES,Yes,Так
+UI_NO,No,Ні
+UI_CONFIRM,Confirm,Підтвердження
