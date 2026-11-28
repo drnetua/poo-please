@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="GradeDef" load_steps=24 format=3]
+[gd_resource type="Resource" script_class="GradeDef" format=3]
 
 [ext_resource type="Script" path="res://scripts/defs/grade_def.gd" id="1_script"]
 [ext_resource type="Script" path="res://scripts/defs/product_def.gd" id="2_product"]
@@ -8,11 +8,13 @@
 [ext_resource type="Script" path="res://scripts/defs/branch_def.gd" id="6_branch"]
 [ext_resource type="Resource" path="res://data/cutscenes/cutscene_01.tres" id="7_cut"]
 [ext_resource type="PackedScene" path="res://scenes/grades/Grade01Blockout.tscn" id="8_blockout"]
+[ext_resource type="Script" path="res://scripts/defs/stat_effect.gd" id="9_effect"]
+[ext_resource type="Script" path="res://scripts/defs/plan_def.gd" id="10_plan"]
 
 [sub_resource type="Resource" id="product"]
 script = ExtResource("2_product")
 title = "samples"
-base_value = 20.0
+base_value = 40.0
 
 [sub_resource type="Resource" id="source"]
 script = ExtResource("3_source")
@@ -38,135 +40,750 @@ title = "Shop"
 side = 3
 role = 1
 
+[sub_resource type="Resource" id="plan_0"]
+script = ExtResource("10_plan")
+title = "UI_PLAN_STANDARD"
+units = 20
+bonus = 30.0
+
+[sub_resource type="Resource" id="plan_1"]
+script = ExtResource("10_plan")
+title = "UI_PLAN_EXTRA"
+units = 35
+bonus = 60.0
+
+[sub_resource type="Resource" id="plan_2"]
+script = ExtResource("10_plan")
+title = "UI_PLAN_OVERTIME"
+units = 50
+bonus = 100.0
+
 [sub_resource type="Resource" id="visor"]
 script = ExtResource("5_upgrade")
 id = &"visor"
 title = "UPG_VISOR"
 cost = 15.0
 description = "UPG_VISOR_DESC"
+effects = Array[ExtResource("9_effect")]([])
+
+[sub_resource type="Resource" id="steady_hands_e0"]
+script = ExtResource("9_effect")
+stat = &"clean_rate"
+value = 1.25
+mode = 2
 
 [sub_resource type="Resource" id="steady_hands"]
 script = ExtResource("5_upgrade")
 id = &"steady_hands"
 title = "UPG_STEADY_HANDS"
-cost = 60.0
+cost = 45.0
 description = "UPG_STEADY_HANDS_DESC"
+effects = Array[ExtResource("9_effect")]([SubResource("steady_hands_e0")])
+
+[sub_resource type="Resource" id="firm_grip_e0"]
+script = ExtResource("9_effect")
+stat = &"break_speed"
+value = 1.3
+mode = 2
+
+[sub_resource type="Resource" id="firm_grip"]
+script = ExtResource("5_upgrade")
+id = &"firm_grip"
+title = "UPG_FIRM_GRIP"
+cost = 68.0
+description = "UPG_FIRM_GRIP_DESC"
+effects = Array[ExtResource("9_effect")]([SubResource("firm_grip_e0")])
+
+[sub_resource type="Resource" id="batch_estimate_e0"]
+script = ExtResource("9_effect")
+stat = &"estimate"
+value = 1.0
+mode = 0
+
+[sub_resource type="Resource" id="batch_estimate"]
+script = ExtResource("5_upgrade")
+id = &"batch_estimate"
+title = "UPG_BATCH_ESTIMATE"
+cost = 90.0
+description = "UPG_BATCH_ESTIMATE_DESC"
+effects = Array[ExtResource("9_effect")]([SubResource("batch_estimate_e0")])
+
+[sub_resource type="Resource" id="quick_release_e0"]
+script = ExtResource("9_effect")
+stat = &"handin_time"
+value = 0.75
+mode = 2
+
+[sub_resource type="Resource" id="quick_release"]
+script = ExtResource("5_upgrade")
+id = &"quick_release"
+title = "UPG_QUICK_RELEASE"
+cost = 112.0
+description = "UPG_QUICK_RELEASE_DESC"
+effects = Array[ExtResource("9_effect")]([SubResource("quick_release_e0")])
+
+[sub_resource type="Resource" id="quality_control_e0"]
+script = ExtResource("9_effect")
+stat = &"qc"
+value = 1.0
+mode = 0
+
+[sub_resource type="Resource" id="quality_control"]
+script = ExtResource("5_upgrade")
+id = &"quality_control"
+title = "UPG_QUALITY_CONTROL"
+cost = 150.0
+description = "UPG_QUALITY_CONTROL_DESC"
+effects = Array[ExtResource("9_effect")]([SubResource("quality_control_e0")])
+
+[sub_resource type="Resource" id="thorough_shake_e0"]
+script = ExtResource("9_effect")
 stat = &"clean_rate"
+value = 1.25
+mode = 2
+
+[sub_resource type="Resource" id="thorough_shake"]
+script = ExtResource("5_upgrade")
+id = &"thorough_shake"
+title = "UPG_THOROUGH_SHAKE"
+cost = 195.0
+description = "UPG_THOROUGH_SHAKE_DESC"
+effects = Array[ExtResource("9_effect")]([SubResource("thorough_shake_e0")])
+
+[sub_resource type="Resource" id="soft_touch_e0"]
+script = ExtResource("9_effect")
+stat = &"break_speed"
+value = 1.3
+mode = 2
+
+[sub_resource type="Resource" id="soft_touch"]
+script = ExtResource("5_upgrade")
+id = &"soft_touch"
+title = "UPG_SOFT_TOUCH"
+cost = 240.0
+description = "UPG_SOFT_TOUCH_DESC"
+effects = Array[ExtResource("9_effect")]([SubResource("soft_touch_e0")])
+
+[sub_resource type="Resource" id="lever_technique_e0"]
+script = ExtResource("9_effect")
+stat = &"handin_time"
+value = 0.75
+mode = 2
+
+[sub_resource type="Resource" id="lever_technique"]
+script = ExtResource("5_upgrade")
+id = &"lever_technique"
+title = "UPG_LEVER_TECHNIQUE"
+cost = 300.0
+description = "UPG_LEVER_TECHNIQUE_DESC"
+effects = Array[ExtResource("9_effect")]([SubResource("lever_technique_e0")])
+
+[sub_resource type="Resource" id="plan_discipline_e0"]
+script = ExtResource("9_effect")
+stat = &"plan_bonus"
 value = 1.5
+mode = 2
+
+[sub_resource type="Resource" id="plan_discipline"]
+script = ExtResource("5_upgrade")
+id = &"plan_discipline"
+title = "UPG_PLAN_DISCIPLINE"
+cost = 360.0
+description = "UPG_PLAN_DISCIPLINE_DESC"
+effects = Array[ExtResource("9_effect")]([SubResource("plan_discipline_e0")])
+
+[sub_resource type="Resource" id="gloves_e0"]
+script = ExtResource("9_effect")
+stat = &"clean_rate"
+value = 1.25
 mode = 2
 
 [sub_resource type="Resource" id="gloves"]
 script = ExtResource("5_upgrade")
 id = &"gloves"
 title = "UPG_GLOVES"
-cost = 40.0
+cost = 30.0
 description = "UPG_GLOVES_DESC"
-stat = &"clean_rate"
-value = 1.5
-mode = 2
+effects = Array[ExtResource("9_effect")]([SubResource("gloves_e0")])
+
+[sub_resource type="Resource" id="scoop_1_e0"]
+script = ExtResource("9_effect")
+stat = &"scoop_capacity"
+value = 2.0
+mode = 0
+
+[sub_resource type="Resource" id="scoop_1"]
+script = ExtResource("5_upgrade")
+id = &"scoop_1"
+title = "UPG_SCOOP_1"
+cost = 60.0
+description = "UPG_SCOOP_1_DESC"
+effects = Array[ExtResource("9_effect")]([SubResource("scoop_1_e0")])
+
+[sub_resource type="Resource" id="scoop_2_e0"]
+script = ExtResource("9_effect")
+stat = &"scoop_capacity"
+value = 3.0
+mode = 0
+
+[sub_resource type="Resource" id="scoop_2"]
+script = ExtResource("5_upgrade")
+id = &"scoop_2"
+title = "UPG_SCOOP_2"
+cost = 120.0
+description = "UPG_SCOOP_2_DESC"
+effects = Array[ExtResource("9_effect")]([SubResource("scoop_2_e0")])
+
+[sub_resource type="Resource" id="scoop_3_e0"]
+script = ExtResource("9_effect")
+stat = &"scoop_capacity"
+value = 4.0
+mode = 0
+
+[sub_resource type="Resource" id="scoop_3"]
+script = ExtResource("5_upgrade")
+id = &"scoop_3"
+title = "UPG_SCOOP_3"
+cost = 210.0
+description = "UPG_SCOOP_3_DESC"
+effects = Array[ExtResource("9_effect")]([SubResource("scoop_3_e0")])
+
+[sub_resource type="Resource" id="scoop_4_e0"]
+script = ExtResource("9_effect")
+stat = &"scoop_capacity"
+value = 5.0
+mode = 0
+
+[sub_resource type="Resource" id="scoop_4"]
+script = ExtResource("5_upgrade")
+id = &"scoop_4"
+title = "UPG_SCOOP_4"
+cost = 338.0
+description = "UPG_SCOOP_4_DESC"
+effects = Array[ExtResource("9_effect")]([SubResource("scoop_4_e0")])
+
+[sub_resource type="Resource" id="scoop_5_e0"]
+script = ExtResource("9_effect")
+stat = &"scoop_capacity"
+value = 6.0
+mode = 0
+
+[sub_resource type="Resource" id="scoop_5"]
+script = ExtResource("5_upgrade")
+id = &"scoop_5"
+title = "UPG_SCOOP_5"
+cost = 525.0
+description = "UPG_SCOOP_5_DESC"
+effects = Array[ExtResource("9_effect")]([SubResource("scoop_5_e0")])
+
+[sub_resource type="Resource" id="filler_1_e0"]
+script = ExtResource("9_effect")
+stat = &"contamination"
+value = 0.45
+mode = 0
 
 [sub_resource type="Resource" id="filler_1"]
 script = ExtResource("5_upgrade")
 id = &"filler_1"
 title = "UPG_FILLER_1"
-cost = 50.0
+cost = 38.0
 description = "UPG_FILLER_1_DESC"
+effects = Array[ExtResource("9_effect")]([SubResource("filler_1_e0")])
+
+[sub_resource type="Resource" id="filler_2_e0"]
+script = ExtResource("9_effect")
 stat = &"contamination"
 value = 0.35
+mode = 0
+
+[sub_resource type="Resource" id="filler_2"]
+script = ExtResource("5_upgrade")
+id = &"filler_2"
+title = "UPG_FILLER_2"
+cost = 90.0
+description = "UPG_FILLER_2_DESC"
+effects = Array[ExtResource("9_effect")]([SubResource("filler_2_e0")])
+
+[sub_resource type="Resource" id="filler_3_e0"]
+script = ExtResource("9_effect")
+stat = &"contamination"
+value = 0.25
+mode = 0
+
+[sub_resource type="Resource" id="filler_3"]
+script = ExtResource("5_upgrade")
+id = &"filler_3"
+title = "UPG_FILLER_3"
+cost = 188.0
+description = "UPG_FILLER_3_DESC"
+effects = Array[ExtResource("9_effect")]([SubResource("filler_3_e0")])
+
+[sub_resource type="Resource" id="filler_4_e0"]
+script = ExtResource("9_effect")
+stat = &"contamination"
+value = 0.15
+mode = 0
+
+[sub_resource type="Resource" id="filler_4"]
+script = ExtResource("5_upgrade")
+id = &"filler_4"
+title = "UPG_FILLER_4"
+cost = 338.0
+description = "UPG_FILLER_4_DESC"
+effects = Array[ExtResource("9_effect")]([SubResource("filler_4_e0")])
+
+[sub_resource type="Resource" id="food_1_e0"]
+script = ExtResource("9_effect")
+stat = &"inflow"
+value = 9.0
 mode = 0
 
 [sub_resource type="Resource" id="food_1"]
 script = ExtResource("5_upgrade")
 id = &"food_1"
 title = "UPG_FOOD_1"
-cost = 70.0
+cost = 52.0
 description = "UPG_FOOD_1_DESC"
+effects = Array[ExtResource("9_effect")]([SubResource("food_1_e0")])
+
+[sub_resource type="Resource" id="food_2_e0"]
+script = ExtResource("9_effect")
 stat = &"inflow"
-value = 10.0
+value = 12.0
 mode = 0
+
+[sub_resource type="Resource" id="food_2"]
+script = ExtResource("5_upgrade")
+id = &"food_2"
+title = "UPG_FOOD_2"
+cost = 112.0
+description = "UPG_FOOD_2_DESC"
+effects = Array[ExtResource("9_effect")]([SubResource("food_2_e0")])
+
+[sub_resource type="Resource" id="food_3_e0"]
+script = ExtResource("9_effect")
+stat = &"inflow"
+value = 16.0
+mode = 0
+
+[sub_resource type="Resource" id="food_3"]
+script = ExtResource("5_upgrade")
+id = &"food_3"
+title = "UPG_FOOD_3"
+cost = 225.0
+description = "UPG_FOOD_3_DESC"
+effects = Array[ExtResource("9_effect")]([SubResource("food_3_e0")])
+
+[sub_resource type="Resource" id="food_4_e0"]
+script = ExtResource("9_effect")
+stat = &"inflow"
+value = 20.0
+mode = 0
+
+[sub_resource type="Resource" id="food_4"]
+script = ExtResource("5_upgrade")
+id = &"food_4"
+title = "UPG_FOOD_4"
+cost = 390.0
+description = "UPG_FOOD_4_DESC"
+effects = Array[ExtResource("9_effect")]([SubResource("food_4_e0")])
+
+[sub_resource type="Resource" id="toy_1_e0"]
+script = ExtResource("9_effect")
+stat = &"quality"
+value = 0.04
+mode = 1
 
 [sub_resource type="Resource" id="toy_1"]
 script = ExtResource("5_upgrade")
 id = &"toy_1"
 title = "UPG_TOY_1"
-cost = 60.0
+cost = 30.0
 description = "UPG_TOY_1_DESC"
+effects = Array[ExtResource("9_effect")]([SubResource("toy_1_e0")])
+
+[sub_resource type="Resource" id="toy_2_e0"]
+script = ExtResource("9_effect")
 stat = &"quality"
-value = 0.1
+value = 0.04
 mode = 1
+
+[sub_resource type="Resource" id="toy_2"]
+script = ExtResource("5_upgrade")
+id = &"toy_2"
+title = "UPG_TOY_2"
+cost = 45.0
+description = "UPG_TOY_2_DESC"
+effects = Array[ExtResource("9_effect")]([SubResource("toy_2_e0")])
+
+[sub_resource type="Resource" id="toy_3_e0"]
+script = ExtResource("9_effect")
+stat = &"quality"
+value = 0.04
+mode = 1
+
+[sub_resource type="Resource" id="toy_3"]
+script = ExtResource("5_upgrade")
+id = &"toy_3"
+title = "UPG_TOY_3"
+cost = 64.0
+description = "UPG_TOY_3_DESC"
+effects = Array[ExtResource("9_effect")]([SubResource("toy_3_e0")])
+
+[sub_resource type="Resource" id="toy_4_e0"]
+script = ExtResource("9_effect")
+stat = &"quality"
+value = 0.04
+mode = 1
+
+[sub_resource type="Resource" id="toy_4"]
+script = ExtResource("5_upgrade")
+id = &"toy_4"
+title = "UPG_TOY_4"
+cost = 86.0
+description = "UPG_TOY_4_DESC"
+effects = Array[ExtResource("9_effect")]([SubResource("toy_4_e0")])
+
+[sub_resource type="Resource" id="toy_5_e0"]
+script = ExtResource("9_effect")
+stat = &"quality"
+value = 0.04
+mode = 1
+
+[sub_resource type="Resource" id="toy_5"]
+script = ExtResource("5_upgrade")
+id = &"toy_5"
+title = "UPG_TOY_5"
+cost = 112.0
+description = "UPG_TOY_5_DESC"
+effects = Array[ExtResource("9_effect")]([SubResource("toy_5_e0")])
+
+[sub_resource type="Resource" id="toy_6_e0"]
+script = ExtResource("9_effect")
+stat = &"quality"
+value = 0.04
+mode = 1
+
+[sub_resource type="Resource" id="toy_6"]
+script = ExtResource("5_upgrade")
+id = &"toy_6"
+title = "UPG_TOY_6"
+cost = 142.0
+description = "UPG_TOY_6_DESC"
+effects = Array[ExtResource("9_effect")]([SubResource("toy_6_e0")])
+
+[sub_resource type="Resource" id="toy_7_e0"]
+script = ExtResource("9_effect")
+stat = &"quality"
+value = 0.04
+mode = 1
+
+[sub_resource type="Resource" id="toy_7"]
+script = ExtResource("5_upgrade")
+id = &"toy_7"
+title = "UPG_TOY_7"
+cost = 180.0
+description = "UPG_TOY_7_DESC"
+effects = Array[ExtResource("9_effect")]([SubResource("toy_7_e0")])
+
+[sub_resource type="Resource" id="toy_8_e0"]
+script = ExtResource("9_effect")
+stat = &"quality"
+value = 0.04
+mode = 1
+
+[sub_resource type="Resource" id="toy_8"]
+script = ExtResource("5_upgrade")
+id = &"toy_8"
+title = "UPG_TOY_8"
+cost = 225.0
+description = "UPG_TOY_8_DESC"
+effects = Array[ExtResource("9_effect")]([SubResource("toy_8_e0")])
+
+[sub_resource type="Resource" id="toy_9_e0"]
+script = ExtResource("9_effect")
+stat = &"quality"
+value = 0.04
+mode = 1
+
+[sub_resource type="Resource" id="toy_9"]
+script = ExtResource("5_upgrade")
+id = &"toy_9"
+title = "UPG_TOY_9"
+cost = 278.0
+description = "UPG_TOY_9_DESC"
+effects = Array[ExtResource("9_effect")]([SubResource("toy_9_e0")])
+
+[sub_resource type="Resource" id="toy_10_e0"]
+script = ExtResource("9_effect")
+stat = &"quality"
+value = 0.04
+mode = 1
+
+[sub_resource type="Resource" id="toy_10"]
+script = ExtResource("5_upgrade")
+id = &"toy_10"
+title = "UPG_TOY_10"
+cost = 338.0
+description = "UPG_TOY_10_DESC"
+effects = Array[ExtResource("9_effect")]([SubResource("toy_10_e0")])
+
+[sub_resource type="Resource" id="box_8_e0"]
+script = ExtResource("9_effect")
+stat = &"box_capacity"
+value = 8.0
+mode = 0
+
+[sub_resource type="Resource" id="box_8_e1"]
+script = ExtResource("9_effect")
+stat = &"handin_time"
+value = 0.95
+mode = 2
 
 [sub_resource type="Resource" id="box_8"]
 script = ExtResource("5_upgrade")
 id = &"box_8"
 title = "UPG_BOX_8"
-cost = 50.0
+cost = 38.0
 description = "UPG_BOX_8_DESC"
+effects = Array[ExtResource("9_effect")]([SubResource("box_8_e0"), SubResource("box_8_e1")])
+
+[sub_resource type="Resource" id="box_12_e0"]
+script = ExtResource("9_effect")
 stat = &"box_capacity"
-value = 8.0
+value = 12.0
+mode = 0
+
+[sub_resource type="Resource" id="box_12_e1"]
+script = ExtResource("9_effect")
+stat = &"box_monitor"
+value = 1.0
 mode = 0
 
 [sub_resource type="Resource" id="box_12"]
 script = ExtResource("5_upgrade")
 id = &"box_12"
 title = "UPG_BOX_12"
-cost = 120.0
+cost = 90.0
 description = "UPG_BOX_12_DESC"
+effects = Array[ExtResource("9_effect")]([SubResource("box_12_e0"), SubResource("box_12_e1")])
+
+[sub_resource type="Resource" id="box_20_e0"]
+script = ExtResource("9_effect")
 stat = &"box_capacity"
-value = 12.0
+value = 20.0
 mode = 0
+
+[sub_resource type="Resource" id="box_20_e1"]
+script = ExtResource("9_effect")
+stat = &"handin_time"
+value = 0.9
+mode = 2
+
+[sub_resource type="Resource" id="box_20"]
+script = ExtResource("5_upgrade")
+id = &"box_20"
+title = "UPG_BOX_20"
+cost = 195.0
+description = "UPG_BOX_20_DESC"
+effects = Array[ExtResource("9_effect")]([SubResource("box_20_e0"), SubResource("box_20_e1")])
+
+[sub_resource type="Resource" id="box_30_e0"]
+script = ExtResource("9_effect")
+stat = &"box_capacity"
+value = 30.0
+mode = 0
+
+[sub_resource type="Resource" id="box_30_e1"]
+script = ExtResource("9_effect")
+stat = &"handin_time"
+value = 0.9
+mode = 2
+
+[sub_resource type="Resource" id="box_30"]
+script = ExtResource("5_upgrade")
+id = &"box_30"
+title = "UPG_BOX_30"
+cost = 375.0
+description = "UPG_BOX_30_DESC"
+effects = Array[ExtResource("9_effect")]([SubResource("box_30_e0"), SubResource("box_30_e1")])
+
+[sub_resource type="Resource" id="tray_2_e0"]
+script = ExtResource("9_effect")
+stat = &"inflow"
+value = 2.0
+mode = 2
+
+[sub_resource type="Resource" id="tray_2_e1"]
+script = ExtResource("9_effect")
+stat = &"tray_capacity"
+value = 6.0
+mode = 1
 
 [sub_resource type="Resource" id="tray_2"]
 script = ExtResource("5_upgrade")
 id = &"tray_2"
 title = "UPG_TRAY_2"
-cost = 120.0
+cost = 90.0
 description = "UPG_TRAY_2_DESC"
+effects = Array[ExtResource("9_effect")]([SubResource("tray_2_e0"), SubResource("tray_2_e1")])
+
+[sub_resource type="Resource" id="tray_3_e0"]
+script = ExtResource("9_effect")
 stat = &"inflow"
 value = 2.0
 mode = 2
+
+[sub_resource type="Resource" id="tray_3_e1"]
+script = ExtResource("9_effect")
+stat = &"tray_capacity"
+value = 6.0
+mode = 1
+
+[sub_resource type="Resource" id="tray_3"]
+script = ExtResource("5_upgrade")
+id = &"tray_3"
+title = "UPG_TRAY_3"
+cost = 225.0
+description = "UPG_TRAY_3_DESC"
+effects = Array[ExtResource("9_effect")]([SubResource("tray_3_e0"), SubResource("tray_3_e1")])
+
+[sub_resource type="Resource" id="tray_4_e0"]
+script = ExtResource("9_effect")
+stat = &"inflow"
+value = 2.0
+mode = 2
+
+[sub_resource type="Resource" id="tray_4_e1"]
+script = ExtResource("9_effect")
+stat = &"tray_capacity"
+value = 6.0
+mode = 1
+
+[sub_resource type="Resource" id="tray_4"]
+script = ExtResource("5_upgrade")
+id = &"tray_4"
+title = "UPG_TRAY_4"
+cost = 450.0
+description = "UPG_TRAY_4_DESC"
+effects = Array[ExtResource("9_effect")]([SubResource("tray_4_e0"), SubResource("tray_4_e1")])
+
+[sub_resource type="Resource" id="tray_5_e0"]
+script = ExtResource("9_effect")
+stat = &"inflow"
+value = 2.0
+mode = 2
+
+[sub_resource type="Resource" id="tray_5_e1"]
+script = ExtResource("9_effect")
+stat = &"tray_capacity"
+value = 6.0
+mode = 1
+
+[sub_resource type="Resource" id="tray_5"]
+script = ExtResource("5_upgrade")
+id = &"tray_5"
+title = "UPG_TRAY_5"
+cost = 675.0
+description = "UPG_TRAY_5_DESC"
+effects = Array[ExtResource("9_effect")]([SubResource("tray_5_e0"), SubResource("tray_5_e1")])
+
+[sub_resource type="Resource" id="tray_6_e0"]
+script = ExtResource("9_effect")
+stat = &"inflow"
+value = 2.0
+mode = 2
+
+[sub_resource type="Resource" id="tray_6_e1"]
+script = ExtResource("9_effect")
+stat = &"tray_capacity"
+value = 6.0
+mode = 1
+
+[sub_resource type="Resource" id="tray_6"]
+script = ExtResource("5_upgrade")
+id = &"tray_6"
+title = "UPG_TRAY_6"
+cost = 900.0
+description = "UPG_TRAY_6_DESC"
+effects = Array[ExtResource("9_effect")]([SubResource("tray_6_e0"), SubResource("tray_6_e1")])
 
 [sub_resource type="Resource" id="litter_box_9000"]
 script = ExtResource("5_upgrade")
 id = &"litter_box_9000"
 title = "UPG_LITTER_BOX_9000"
-cost = 200.0
+cost = 1200.0
 description = "UPG_LITTER_BOX_9000_DESC"
 is_key = true
+effects = Array[ExtResource("9_effect")]([])
 
-[sub_resource type="Resource" id="branch_visor"]
+[sub_resource type="Resource" id="robot_arm_e0"]
+script = ExtResource("9_effect")
+stat = &"arms"
+value = 1.0
+mode = 0
+
+[sub_resource type="Resource" id="robot_arm"]
+script = ExtResource("5_upgrade")
+id = &"robot_arm"
+title = "UPG_ROBOT_ARM"
+cost = 188.0
+description = "UPG_ROBOT_ARM_DESC"
+effects = Array[ExtResource("9_effect")]([SubResource("robot_arm_e0")])
+
+[sub_resource type="Resource" id="auto_unload_e0"]
+script = ExtResource("9_effect")
+stat = &"auto_unload"
+value = 1.0
+mode = 0
+
+[sub_resource type="Resource" id="auto_unload"]
+script = ExtResource("5_upgrade")
+id = &"auto_unload"
+title = "UPG_AUTO_UNLOAD"
+cost = 300.0
+description = "UPG_AUTO_UNLOAD_DESC"
+effects = Array[ExtResource("9_effect")]([SubResource("auto_unload_e0")])
+
+[sub_resource type="Resource" id="branch_0"]
 script = ExtResource("6_branch")
 title = "Visor & skills"
-steps = Array[ExtResource("5_upgrade")]([SubResource("visor"), SubResource("steady_hands")])
+steps = Array[ExtResource("5_upgrade")]([SubResource("visor"), SubResource("steady_hands"), SubResource("firm_grip"), SubResource("batch_estimate"), SubResource("quick_release"), SubResource("quality_control"), SubResource("thorough_shake"), SubResource("soft_touch"), SubResource("lever_technique"), SubResource("plan_discipline")])
 
-[sub_resource type="Resource" id="branch_hand"]
+[sub_resource type="Resource" id="branch_1"]
 script = ExtResource("6_branch")
-title = "Hand"
-steps = Array[ExtResource("5_upgrade")]([SubResource("gloves")])
+title = "Hand & scoops"
+steps = Array[ExtResource("5_upgrade")]([SubResource("gloves"), SubResource("scoop_1"), SubResource("scoop_2"), SubResource("scoop_3"), SubResource("scoop_4"), SubResource("scoop_5")])
 
-[sub_resource type="Resource" id="branch_filler"]
+[sub_resource type="Resource" id="branch_2"]
 script = ExtResource("6_branch")
 title = "Filler"
-steps = Array[ExtResource("5_upgrade")]([SubResource("filler_1")])
+steps = Array[ExtResource("5_upgrade")]([SubResource("filler_1"), SubResource("filler_2"), SubResource("filler_3"), SubResource("filler_4")])
 
-[sub_resource type="Resource" id="branch_food"]
+[sub_resource type="Resource" id="branch_3"]
 script = ExtResource("6_branch")
 title = "Food"
-steps = Array[ExtResource("5_upgrade")]([SubResource("food_1")])
+steps = Array[ExtResource("5_upgrade")]([SubResource("food_1"), SubResource("food_2"), SubResource("food_3"), SubResource("food_4")])
 
-[sub_resource type="Resource" id="branch_toys"]
+[sub_resource type="Resource" id="branch_4"]
 script = ExtResource("6_branch")
 title = "Toys"
-steps = Array[ExtResource("5_upgrade")]([SubResource("toy_1")])
+steps = Array[ExtResource("5_upgrade")]([SubResource("toy_1"), SubResource("toy_2"), SubResource("toy_3"), SubResource("toy_4"), SubResource("toy_5"), SubResource("toy_6"), SubResource("toy_7"), SubResource("toy_8"), SubResource("toy_9"), SubResource("toy_10")])
 
-[sub_resource type="Resource" id="branch_box"]
+[sub_resource type="Resource" id="branch_5"]
 script = ExtResource("6_branch")
 title = "Box"
-steps = Array[ExtResource("5_upgrade")]([SubResource("box_8"), SubResource("box_12")])
+steps = Array[ExtResource("5_upgrade")]([SubResource("box_8"), SubResource("box_12"), SubResource("box_20"), SubResource("box_30")])
 
-[sub_resource type="Resource" id="branch_tray"]
+[sub_resource type="Resource" id="branch_6"]
 script = ExtResource("6_branch")
 title = "Tray"
-steps = Array[ExtResource("5_upgrade")]([SubResource("tray_2"), SubResource("litter_box_9000")])
+steps = Array[ExtResource("5_upgrade")]([SubResource("tray_2"), SubResource("tray_3"), SubResource("tray_4"), SubResource("tray_5"), SubResource("tray_6"), SubResource("litter_box_9000")])
+
+[sub_resource type="Resource" id="branch_7"]
+script = ExtResource("6_branch")
+title = "Automation"
+steps = Array[ExtResource("5_upgrade")]([SubResource("robot_arm"), SubResource("auto_unload")])
 
 [resource]
 script = ExtResource("1_script")
@@ -177,7 +794,7 @@ scale = 1.0
 product = SubResource("product")
 source = SubResource("source")
 rooms = Array[ExtResource("4_room")]([SubResource("room_n"), SubResource("room_e"), SubResource("room_w")])
-branches = Array[ExtResource("6_branch")]([SubResource("branch_visor"), SubResource("branch_hand"), SubResource("branch_filler"), SubResource("branch_food"), SubResource("branch_toys"), SubResource("branch_box"), SubResource("branch_tray")])
+branches = Array[ExtResource("6_branch")]([SubResource("branch_0"), SubResource("branch_1"), SubResource("branch_2"), SubResource("branch_3"), SubResource("branch_4"), SubResource("branch_5"), SubResource("branch_6"), SubResource("branch_7")])
 key_upgrade = SubResource("litter_box_9000")
 classification = "decor"
 blockout_scene = ExtResource("8_blockout")
@@ -186,7 +803,10 @@ box_capacity = 5
 handin_seconds = 2.0
 cutscene = ExtResource("7_cut")
 beats = {
+"bought_box_12": PackedStringArray("MGMT_1_8_1", "MGMT_1_8_2"),
+"bought_tray_2": PackedStringArray("MGMT_1_7_1", "MGMT_1_7_2", "MGMT_1_7_3", "MGMT_POO_PLEASE"),
 "key_bought": PackedStringArray("MGMT_1_9_1", "MGMT_1_9_2", "MGMT_1_9_3", "MGMT_1_9_4", "MGMT_1_9_5", "MGMT_1_9_6", "MGMT_1_9_7", "MGMT_1_9_8"),
+"plans": PackedStringArray("MGMT_1_6_1", "MGMT_1_6_2", "MGMT_1_6_3", "MGMT_1_6_4", "MGMT_1_6_5"),
 "visor_on": PackedStringArray("MGMT_1_4_1", "MGMT_1_4_2", "MGMT_1_4_3", "MGMT_THANK_YOU", "MGMT_POO_PLEASE")
 }
 crayons = {
@@ -194,3 +814,9 @@ crayons = {
 "first_payout": "MGMT_1_3",
 "start": "MGMT_1_1"
 }
+tray_capacity = 12
+plans = Array[ExtResource("10_plan")]([SubResource("plan_0"), SubResource("plan_1"), SubResource("plan_2")])
+plan_growth = 2.0
+arm_interval = 6.0
+arm_wind_step = 30.0
+arm_wind_max = 300.0

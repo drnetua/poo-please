@@ -13,6 +13,9 @@ var _auto := 0.0
 var _serial := 0   ## Invalidates timers from an earlier play().
 
 func play(beats: Array, auto_seconds: float = 0.0) -> void:
+    if _active and _auto > 0.0 and auto_seconds > 0.0:
+        _queue.append_array(beats)   # lines during play queue up behind each other
+        return
     _queue = beats.duplicate()
     _auto = auto_seconds
     _active = true

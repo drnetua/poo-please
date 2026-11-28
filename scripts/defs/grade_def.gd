@@ -24,3 +24,9 @@ const PATH := "res://data/grades/grade_%02d.tres"   ## % grade number (1-5).
 @export var beats: Dictionary = {}
 ## Crayon wall prompts per event: event StringName -> tr() key.
 @export var crayons: Dictionary = {}
+@export var tray_capacity: int = 12       ## Pieces lying in the tray, at most.
+@export var plans: Array[PlanDef] = []    ## One round; each next round is scaled by plan_growth.
+@export var plan_growth: float = 2.0
+@export var arm_interval: float = 6.0     ## Seconds per piece the wound arm moves.
+@export var arm_wind_step: float = 30.0   ## Seconds of running added per click.
+@export var arm_wind_max: float = 300.0

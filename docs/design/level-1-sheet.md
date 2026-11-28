@@ -1,4 +1,4 @@
-# Grade 01 Habitat: level sheet (greybox 8a)
+# Grade 01 Habitat: level sheet (greybox 8a + 8b)
 
 This is the build sheet for the greybox. Canon lives in `level-1-room.md`, `room-feel.md` and `lines-management.md`, and wins over this sheet. **Every number here is a placeholder to be decided by playtest** (glossary rule 20). The numbers live in data (`data/grades/grade_01.tres`), never in code.
 
@@ -29,24 +29,92 @@ Payout per piece = `base_value × volume × quality × (1 − contamination)`.
 | Quality | 0.30 mean, ±0.1 | `SourceDef.quality` |
 | Starting contamination | 0.60 | `SourceDef.contamination` |
 | Volume | 0.8–1.2 | `PieceState` |
-| Sample value | 20 tokens | `ProductDef.base_value` |
+| Sample value | 40 tokens | `ProductDef.base_value` |
 | Hand-in time | 2 s | `GradeDef.handin_seconds` |
 
-## Catalog (8a, 10 steps)
-Until the visor is bought, it is the only item listed. After that, the next step of every branch is listed.
+## Catalog (8b, 46 steps)
+Until the visor is bought, it is the only item listed. After that, the next step of every branch is listed. The branch sizes follow `level-1-room.md`.
 
-| Branch | Step | Cost | Effect |
+Effects apply in branch order: `=` sets, `+` adds, `×` multiplies. Food and filler use `=`, so only the current one applies; toys use `+`, so they add up. Names and effects are placeholders.
+
+| Branch | Step | Cost | Effects |
 |---|---|---|---|
-| Visor & skills | Visor | 15 | Turns the HUD on; the catalog unlocks; M1.4 plays |
-| | Skill: Steady Hands | 60 | Clean rate ×1.5 |
-| Hand | Gloves | 40 | Clean rate ×1.5 |
-| Filler | Clumping Filler | 50 | Starting contamination set to 0.35 |
-| Food | Premium Kibble | 70 | Inflow set to 10 per minute |
-| Toys | Feather Toy | 60 | Quality +0.1 |
-| Box | Box · 8 → Box · 12 | 50 → 120 | Capacity set to 8, then 12 |
-| Tray | Bigger Tray → **LITTER BOX 9000** | 120 → 200 | Inflow ×2; then the key upgrade |
+| Visor & skills | Visor | 15 | — |
+|  | Skill: Steady Hands | 45 | clean_rate ×1.25 |
+|  | Skill: Firm Grip | 68 | break_speed ×1.3 |
+|  | Skill: Batch Estimate | 90 | estimate =1 |
+|  | Skill: Quick Release | 112 | handin_time ×0.75 |
+|  | Skill: Quality Control | 150 | qc =1 |
+|  | Skill: Thorough Shake | 195 | clean_rate ×1.25 |
+|  | Skill: Soft Touch | 240 | break_speed ×1.3 |
+|  | Skill: Lever Technique | 300 | handin_time ×0.75 |
+|  | Skill: Plan Discipline | 360 | plan_bonus ×1.5 |
+| Hand & scoops | Gloves | 30 | clean_rate ×1.25 |
+|  | Scoop | 60 | scoop_capacity =2 |
+|  | Scoop · Deep | 120 | scoop_capacity =3 |
+|  | Scoop · Wide | 210 | scoop_capacity =4 |
+|  | Scoop · Pro | 338 | scoop_capacity =5 |
+|  | Scoop · Executive | 525 | scoop_capacity =6 |
+| Filler | Clumping Filler | 38 | contamination =0.45 |
+|  | Silica Filler | 90 | contamination =0.35 |
+|  | Pellet Filler | 188 | contamination =0.25 |
+|  | Premium Filler | 338 | contamination =0.15 |
+| Food | Premium Kibble | 52 | inflow =9 |
+|  | Gourmet Pouches | 112 | inflow =12 |
+|  | Fresh Fish | 225 | inflow =16 |
+|  | Banquet Feeder | 390 | inflow =20 |
+| Toys | Feather Toy | 30 | quality +0.04 |
+|  | Bell Ball | 45 | quality +0.04 |
+|  | Catnip Mouse | 64 | quality +0.04 |
+|  | Laser Dot | 86 | quality +0.04 |
+|  | Scratching Post | 112 | quality +0.04 |
+|  | Tunnel | 142 | quality +0.04 |
+|  | Climbing Tower | 180 | quality +0.04 |
+|  | Puzzle Feeder | 225 | quality +0.04 |
+|  | Robot Mouse | 278 | quality +0.04 |
+|  | Cat Hammock | 338 | quality +0.04 |
+| Box | Box · 8 | 38 | box_capacity =8, handin_time ×0.95 |
+|  | Box · 12 | 90 | box_capacity =12, box_monitor =1 |
+|  | Box · 20 | 195 | box_capacity =20, handin_time ×0.9 |
+|  | Box · 30 | 375 | box_capacity =30, handin_time ×0.9 |
+| Tray | Bigger Tray | 90 | inflow ×2, tray_capacity +6 |
+|  | Family Tray | 225 | inflow ×2, tray_capacity +6 |
+|  | Double Tray | 450 | inflow ×2, tray_capacity +6 |
+|  | Industrial Tray | 675 | inflow ×2, tray_capacity +6 |
+|  | Grand Tray | 900 | inflow ×2, tray_capacity +6 |
+|  | LITTER BOX 9000 **(key)** | 1200 | — |
+| Automation | Robotic Arm | 188 | arms =1 |
+|  | Auto-Unload | 300 | auto_unload =1 |
 
-The balance sim (`tests/sim/balance_sim.gd`) puts the key upgrade at about **20 min**. It models a hand-only player at 8 pieces a minute who shakes each piece for 1 s. The target is 10–20 min (L1:11).
+The balance sim (`tests/sim/balance_sim.gd`) buys every step, cheapest first, and reaches the key upgrade at about **19.5 min** after 46 purchases; the target is 10–20 min (L1:11). It models:
+- a bare hand at 6.5 s per piece and a scoop at 4 s per load;
+- each load shaken for 1 s;
+- an arm kept wound, and auto-unload;
+- trips between rooms of 3 s.
+
+Sample value is 40 tokens (`ProductDef.base_value`).
+
+## Scoops
+- A scoop replaces the bare hand at N. It is the pointer there: it follows at rate 22 and the cursor is hidden; the edge cursors still show.
+- Press and hold to dig. The dig is 4 steps of 0.4 s, and the load is captured at 0.8 s. It takes up to the scoop's capacity of pieces within head length × 1.2 of the dig point (head 8 cm, growing with capacity).
+- While carrying, shaking cleans every piece, and each can break.
+- Releasing pours (roll 100° right; 0.18 s out, 0.15 s hold, 0.30 s back). Over the box the pieces go in one by one; anywhere else they fall back.
+
+## Plans (after the visor)
+- Standard 20, Extra 35 and Overtime 50 units handed in, with bonuses of 30 / 60 / 100 tokens. A bonus is paid at the hand-in that crosses its line.
+- After Overtime a new round starts with targets and bonuses ×2.
+- Progress shows on the visor and at the top of the CRT.
+
+## Robotic arm and auto-unload
+- Each click on the arm winds 30 s, up to 300 s.
+- While wound it moves one tray piece into the box every 6 s, uncleaned, and waits when the box is full.
+- Auto-unload pulls the lever when the box fills. The camera shakes only if the player is at E.
+
+## Saving and offline
+- The shift is saved with the slot: tokens, bought steps, box pieces, plans, arm wind and events already fired.
+- It is saved on each hand-in, on each purchase, every 30 s, on Esc (which goes back to the main menu) and when the window closes. Continue resumes mid-grade. Finishing the grade clears it, and debug jumps never save.
+- **Offline**, only the wound arm works, for at most its remaining wind (≤ 5 min; rule 19: minimal). With auto-unload it hands in full boxes.
+- An `AUTOMATION REPORT` line shows on return. The wording is new [G] and needs the author's review.
 
 ## Messages
 
@@ -57,6 +125,9 @@ The balance sim (`tests/sim/balance_sim.gd`) puts the key upgrade at about **20 
 | First payout | Crayon, E wall, left arrow | `MGMT_1_3` |
 | Every hand-in | Collector monitor | `MGMT_1_5` |
 | Visor bought | Visor, auto-advance every 3 s | `MGMT_1_4_1..3`, `MGMT_THANK_YOU`, `MGMT_POO_PLEASE` |
+| Plans issued (after M1.4) | Visor, auto | `MGMT_1_6_1..5` |
+| First larger tray bought | Visor, auto | `MGMT_1_7_1..3`, `MGMT_POO_PLEASE` |
+| Box · 12 bought (the third box) | Visor, auto; the box monitor bar turns on | `MGMT_1_8_1..2` |
 | Key upgrade bought | Visor, click to advance; input locked | `MGMT_1_9_1..8` |
 | After cutscene 1 | White on black | `MGMT_1_10` |
 
@@ -70,9 +141,8 @@ After M1.10 the game returns to the main menu. Continue replays Grade 01 until G
 - **Text on the CRT before the visor:** the visor row is readable. "No text before the visor" applies to the HUD.
 - **Breaking:** the thresholds above are placeholders (RF:42).
 
-## 8b adds
-- Scoops with the dig and pour feel (RF), plans (M1.6) and M1.7.
-- Robotic arms and auto-unload, and minimal offline progress.
-- The full catalog of about 40 items: 9 skills, 5 scoops, 4 fillers, 4 foods, 10 toys, 4 boxes, 6 trays.
-- The box-fullness bar from the new device (M1.8), filler draining, the delivery hatch and tube, the box rising at E.
-- Clickable crayon drawings, furniture, sound and music.
+## 8c adds
+- The box rising into view at E, and the delivery hatch and tube.
+- The visor rising to the camera with a dim, and the filler drain moment.
+- Sand grooves, dig furrows and spill particles; hover highlight.
+- Clickable crayon drawings, the shop lean-in, furniture, sound and music (the meows, the M1.8 chime).

@@ -1,13 +1,15 @@
 extends Node3D
 ## The shop CRT (room W; part of the room, not an overlay). Lists Shop.available_steps()
-## as clickable rows — only the visor until it is bought. Unaffordable rows are dim.
-## Buying shows DELIVERY IN PROGRESS, then the purchase lands. Child "Screen" is a
-## Node3D on the CRT face; rows are built under it.
+## as clickable rows — only the visor until it is bought — under the current plan
+## line once plans are issued. Unaffordable rows are dim. Buying shows DELIVERY IN
+## PROGRESS, then the purchase lands. Child "Screen" is a Node3D on the CRT face;
+## rows are built under it.
 
-const ROW_HEIGHT := 0.075
-const ROW_SIZE := Vector3(0.62, 0.07, 0.02)
+const ROW_HEIGHT := 0.052
+const ROW_SIZE := Vector3(0.62, 0.048, 0.02)
 const DELIVERY_SECONDS := 1.5
 const DIM := Color(1, 1, 1, 0.35)
+const PLAN_COLOR := Color(1.0, 0.85, 0.4)
 
 var busy := false
 var _g: Node
@@ -20,13 +22,13 @@ func setup(gameplay: Node) -> void:
 func _process(_delta: float) -> void:
     if _g == null or busy:
         return
-    var sig := ",".join(_g.shop.available_steps().map(func(s: UpgradeDef) -> String:
+    var sig: String = _g.flow.plan_text() + "|" + ",".join(_g.shop.available_steps().map(func(s: UpgradeDef) -> String:
         return "%s:%s" % [s.id, _g.shop.can_buy(s)]))
     if sig != _shown:
         _shown = sig
         _build()
 
-func on_press(collider: Node) -> void:
+func on_press(collider: Node, _point: Vector3) -> void:
     if collider.has_meta("step"):
         order(collider.get_meta("step"))
 
@@ -43,9 +45,21 @@ func order(step: UpgradeDef) -> bool:
         _g.shop.buy(step))
     return true
 
+## The row that offers a step (for the driver/tests), or null.
+func row_for(step: UpgradeDef) -> Node3D:
+    for label in $Screen.get_children():
+        for c in label.get_children():
+            if c.get_meta("step", null) == step:
+                return label
+    return null
+
 func _build() -> void:
     _clear()
     var i := 0
+    var plan: String = _g.flow.plan_text()
+    if plan != "":
+        _row(plan, "", i, null, PLAN_COLOR)
+        i += 1
     for s: UpgradeDef in _g.shop.available_steps():
         var color := Color.WHITE if _g.shop.can_buy(s) else DIM
         _row("%s   %s" % [tr(s.title), NumberFormat.short(s.cost)], tr(s.description), i, s, color)
@@ -58,10 +72,11 @@ func _clear() -> void:
 func _row(text: String, sub: String, i: int, step: UpgradeDef, color: Color) -> void:
     var label := Label3D.new()
     label.text = text + ("\n" + sub if sub != "" else "")
-    label.font_size = 22
+    label.font_size = 16
     label.outline_size = 0
     label.pixel_size = 0.0012
     label.modulate = color
+    label.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED   # already translated
     label.position = Vector3(0.0, -i * ROW_HEIGHT, 0.0)
     $Screen.add_child(label)
     if step == null:

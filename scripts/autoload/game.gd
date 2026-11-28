@@ -22,11 +22,21 @@ var shift: GradeState
 var slot_index: int = -1
 var pending_cutscene: CutsceneDef   ## Read by the Cutscene scene on load.
 var cutscene_back: String = MAIN_MENU   ## Scene the Cutscene returns to when done.
+var offline_seconds := 0.0   ## Time away for a resumed shift; Gameplay consumes it.
 var pending_placeholder_title: String   ## tr() key read by the Placeholder scene on load.
 var placeholder_back: String = MAIN_MENU   ## Scene the Placeholder's Back returns to.
 
 func _ready() -> void:
     profile = ProfileState.new()
+
+## Closing the window mid-shift keeps the shift (resumed by Continue).
+func _notification(what: int) -> void:
+    if what == NOTIFICATION_WM_CLOSE_REQUEST and in_gameplay():
+        save()
+
+func in_gameplay() -> bool:
+    var scene := get_tree().current_scene
+    return shift != null and scene != null and scene.scene_file_path == GAMEPLAY
 
 ## Start a brand-new profile in a slot and open the first grade. Saves at once so
 ## the slot shows as occupied (overwriting any old save there) and Continue works.
@@ -36,14 +46,20 @@ func new_game(slot: int) -> void:
     start_grade_number(1)
     save()
 
-## Load a saved slot and resume its grade.
+## Load a saved slot and resume its grade: mid-shift when the slot holds one (the
+## time away is handed to Gameplay as offline_seconds), else from the start.
 func continue_slot(slot: int) -> void:
     var s := SaveSystem.load_slot(slot)
     if s == null:
         return
     slot_index = slot
     profile = s.profile
-    start_grade_number(s.last_grade)
+    var def: GradeDef = load(GradeDef.PATH % s.last_grade)
+    if def != null and s.shift != null and s.shift.grade == def.number:
+        offline_seconds = Clock.offline_seconds(s.saved_at)
+        _open_grade(GradeState.from_save(def, s.shift))
+    else:
+        start_grade_number(s.last_grade)
 
 func start_grade_number(n: int) -> void:
     var def: GradeDef = load(GradeDef.PATH % n)
@@ -54,8 +70,12 @@ func start_grade_number(n: int) -> void:
 
 ## Begin a grade from zero (glossary rule 1) and open the Gameplay scene.
 func start_grade(def: GradeDef) -> void:
-    shift = GradeState.new(def)
-    grade_started.emit(def)
+    offline_seconds = 0.0
+    _open_grade(GradeState.new(def))
+
+func _open_grade(state: GradeState) -> void:
+    shift = state
+    grade_started.emit(state.def)
     get_tree().change_scene_to_file(GAMEPLAY)
 
 ## Called by the shop when the key upgrade is bought (glossary rule 10).
@@ -64,7 +84,8 @@ func complete_grade() -> void:
         return
     var def := shift.def
     profile.grades_completed = maxi(profile.grades_completed, def.number)
-    save()
+    shift = null   # the finished shift is not resumable
+    save(def.number)
     grade_completed.emit(def)
 
 ## Play a cutscene; when it ends (or is skipped) the game goes to `back`.
@@ -86,11 +107,17 @@ func go_placeholder(title_key: String, back: String = MAIN_MENU) -> void:
     placeholder_back = back
     go_to(PLACEHOLDER)
 
-func save() -> void:
+## Write the slot: the profile, plus the shift in progress (resumable). Debug runs
+## (slot_index -1) never save. `grade` names the grade when no shift is open.
+func save(grade: int = 0) -> void:
     if slot_index < 0:
         return
     var slot := SaveSlot.new()
     slot.slot_index = slot_index
     slot.profile = profile
-    slot.last_grade = shift.def.number if shift != null else 1
+    if shift != null:
+        slot.last_grade = shift.def.number
+        slot.shift = shift.to_save()
+    else:
+        slot.last_grade = maxi(grade, 1)
     SaveSystem.save_slot(slot)

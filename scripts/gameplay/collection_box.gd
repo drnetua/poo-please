@@ -1,7 +1,8 @@
 extends Node3D
 ## The collection box (room N, right of the tray). Holds up to GradeRules.box_capacity
 ## pieces in GradeState.box; when full, an extra piece bounces back into the tray a
-## little dirtier (level-1-room.md). Shows its fill as stacked cubes. Needs an Area3D
+## little dirtier (level-1-room.md). With auto-unload, a full box is handed in by
+## itself (the Collector's lever). Shows its fill as stacked cubes. Needs an Area3D
 ## child covering the opening so the hand can find it.
 
 const OVERFLOW_DIRT := 0.15
@@ -28,6 +29,8 @@ func accept(piece: RigidBody3D) -> bool:
     piece.queue_free()
     if is_full():
         _g.flow.event("box_full")
+        if GradeRules.has(_g.shift, &"auto_unload"):
+            get_tree().get_first_node_in_group("collector").pull(true)
     return true
 
 func _process(_delta: float) -> void:

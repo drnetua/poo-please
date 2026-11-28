@@ -10,7 +10,7 @@ visible = false
 offset_left = 24.0
 offset_top = 20.0
 offset_right = 824.0
-offset_bottom = 220.0
+offset_bottom = 260.0
 mouse_filter = 2
 theme_override_constants/separation = 6
 
@@ -19,7 +19,26 @@ layout_mode = 2
 theme_override_font_sizes/font_size = 22
 text = "TOKENS: 0"
 
+[node name="Box" type="HBoxContainer" parent="Root"]
+visible = false
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="Label" type="Label" parent="Root/Box"]
+layout_mode = 2
+
+[node name="Bar" type="ProgressBar" parent="Root/Box"]
+custom_minimum_size = Vector2(180, 14)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+show_percentage = false
+
 [node name="Readings" type="Label" parent="Root"]
+layout_mode = 2
+
+[node name="Status" type="Label" parent="Root"]
 layout_mode = 2
 
 [node name="Message" type="Label" parent="Root"]

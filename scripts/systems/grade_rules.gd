@@ -1,8 +1,14 @@
 class_name GradeRules
 extends RefCounted
 ## Effective stats of the current shift: the base value from data, changed by every
-## bought step with that stat, branch by branch in step order (UpgradeDef.Mode).
+## effect of every bought step with that stat, branch by branch in step order.
+## Switches (arms, auto_unload, ...) are stats that are on when > 0.
 ## Pure and autoload-free so it unit-tests headlessly.
+
+## Every stat name a StatEffect may use (the data test checks against this).
+const STATS := [&"inflow", &"quality", &"contamination", &"box_capacity", &"tray_capacity",
+    &"clean_rate", &"break_speed", &"handin_time", &"scoop_capacity", &"arm_interval",
+    &"plan_bonus", &"arms", &"auto_unload", &"estimate", &"qc", &"box_monitor"]
 
 static func stat(state: GradeState, name: StringName, base: float) -> float:
     var v := base
@@ -10,16 +16,26 @@ static func stat(state: GradeState, name: StringName, base: float) -> float:
         return v
     for branch in state.def.branches:
         for step in branch.steps:
-            if step.stat != name or not state.has(step):
+            if not state.has(step):
                 continue
-            match step.mode:
-                UpgradeDef.Mode.SET: v = step.value
-                UpgradeDef.Mode.ADD: v += step.value
-                UpgradeDef.Mode.MUL: v *= step.value
+            for e: StatEffect in step.effects:
+                if e.stat != name:
+                    continue
+                match e.mode:
+                    StatEffect.Mode.SET: v = e.value
+                    StatEffect.Mode.ADD: v += e.value
+                    StatEffect.Mode.MUL: v *= e.value
     return v
+
+## A switch stat (0 = off).
+static func has(state: GradeState, name: StringName) -> bool:
+    return stat(state, name, 0.0) > 0.0
 
 static func box_capacity(state: GradeState) -> int:
     return int(stat(state, &"box_capacity", state.def.box_capacity))
+
+static func tray_capacity(state: GradeState) -> int:
+    return int(stat(state, &"tray_capacity", state.def.tray_capacity))
 
 ## Pieces per minute.
 static func inflow(state: GradeState) -> float:
@@ -34,3 +50,21 @@ static func start_contamination(state: GradeState) -> float:
 ## Multiplier on how fast shaking cleans.
 static func clean_rate(state: GradeState) -> float:
     return stat(state, &"clean_rate", 1.0)
+
+## Shake speed above which a held piece strains (screen heights per second).
+static func break_speed(state: GradeState) -> float:
+    return stat(state, &"break_speed", Cleaning.BREAK_SPEED)
+
+static func handin_seconds(state: GradeState) -> float:
+    return stat(state, &"handin_time", state.def.handin_seconds)
+
+## Pieces one scoop dig takes; 0 = bare hand.
+static func scoop_capacity(state: GradeState) -> int:
+    return int(stat(state, &"scoop_capacity", 0.0))
+
+static func arm_interval(state: GradeState) -> float:
+    return maxf(0.1, stat(state, &"arm_interval", state.def.arm_interval))
+
+## Multiplier on plan bonuses.
+static func plan_bonus(state: GradeState) -> float:
+    return stat(state, &"plan_bonus", 1.0)

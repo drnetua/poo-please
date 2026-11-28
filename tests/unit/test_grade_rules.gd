@@ -1,24 +1,29 @@
 extends RefCounted
-## GradeRules: bought steps change stats in branch order (SET / ADD / MUL);
-## unbought steps and other stats are ignored. Also the visor gate in GradeState.
+## GradeRules: bought steps' effects change stats in branch order (SET / ADD / MUL);
+## a step may carry several effects; unbought steps are ignored; switches; the visor gate.
 
-func _step(id: StringName, stat: StringName, value: float, mode: int) -> UpgradeDef:
+func _eff(stat: StringName, value: float, mode: int) -> StatEffect:
+    var e := StatEffect.new()
+    e.stat = stat
+    e.value = value
+    e.mode = mode
+    return e
+
+func _step(id: StringName, effects: Array) -> UpgradeDef:
     var u := UpgradeDef.new()
     u.id = id
-    u.stat = stat
-    u.value = value
-    u.mode = mode
+    u.effects.assign(effects)
     return u
 
 func run(t: Callable) -> void:
-    var set8 := _step(&"a", &"inflow", 8.0, UpgradeDef.Mode.SET)
-    var add2 := _step(&"b", &"inflow", 2.0, UpgradeDef.Mode.ADD)
-    var mul2 := _step(&"c", &"inflow", 2.0, UpgradeDef.Mode.MUL)
-    var other := _step(&"d", &"quality", 0.5, UpgradeDef.Mode.ADD)
+    var set8 := _step(&"a", [_eff(&"inflow", 8.0, StatEffect.Mode.SET)])
+    var add2 := _step(&"b", [_eff(&"inflow", 2.0, StatEffect.Mode.ADD)])
+    var tray := _step(&"c", [_eff(&"inflow", 2.0, StatEffect.Mode.MUL), _eff(&"tray_capacity", 6.0, StatEffect.Mode.ADD)])
+    var arms := _step(&"d", [_eff(&"arms", 1.0, StatEffect.Mode.SET)])
     var b1 := BranchDef.new()
     b1.steps = [set8, add2]
     var b2 := BranchDef.new()
-    b2.steps = [mul2, other]
+    b2.steps = [tray, arms]
     var def := GradeDef.new()
     def.branches = [b1, b2]
     def.source = SourceDef.new()
@@ -27,12 +32,16 @@ func run(t: Callable) -> void:
     var s := GradeState.new(def)
     t.call(GradeRules.inflow(s) == 6.0, "base from data when nothing is bought")
     s.bought[&"c"] = true
-    t.call(GradeRules.inflow(s) == 12.0, "MUL applies")
+    t.call(GradeRules.inflow(s) == 12.0 and GradeRules.tray_capacity(s) == 18, "one step, two effects")
     s.bought[&"a"] = true
     s.bought[&"b"] = true
     t.call(GradeRules.inflow(s) == 20.0, "branch order: SET 8, ADD 2, then MUL 2")
-    t.call(is_equal_approx(GradeRules.quality_mean(s), 0.3), "unbought steps are ignored")
-    t.call(GradeRules.clean_rate(s) == 1.0, "clean rate defaults to 1")
+    t.call(is_equal_approx(GradeRules.quality_mean(s), 0.3), "unbought and other stats untouched")
+    t.call(GradeRules.clean_rate(s) == 1.0 and GradeRules.scoop_capacity(s) == 0, "defaults: rate 1, bare hand")
+    t.call(GradeRules.break_speed(s) == Cleaning.BREAK_SPEED, "break speed defaults to Cleaning's")
+    t.call(not GradeRules.has(s, &"arms"), "switch off until bought")
+    s.bought[&"d"] = true
+    t.call(GradeRules.has(s, &"arms"), "switch on once bought")
 
     var gate := UpgradeDef.new()
     gate.id = &"visor"

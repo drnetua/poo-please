@@ -1,16 +1,20 @@
 extends Node
-## The grade's director: first-time events show crayon prompts (before the visor)
-## and visor lines (after), all keyed in GradeDef data. Reacts to purchases: the gate
-## step turns the visor on; the key upgrade locks input, plays its lines, completes
-## the grade and starts the cutscene (glossary rule 10).
+## The grade's director: one-time events show crayon prompts (before the visor)
+## and visor lines (after), all keyed in GradeDef data; every purchase fires
+## "bought_<id>". Issues plans with the visor, keeps the visor status lines (plan,
+## estimate, QC, box monitor), saves the shift (every 30 s, on hand-in and purchase,
+## on Esc), applies offline progress on resume, and runs the key-upgrade ending.
 
 const DIALOGUE := preload("res://scripts/systems/dialogue.gd")
 const LINE_SECONDS := 3.0   ## Auto-advance for visor lines during play.
+const AUTOSAVE_SECONDS := 30.0
+const STATUS_SECONDS := 0.25
 
 var locked := false
 var _g: Node
-var _seen := {}
 var _dialogue: Node
+var _status_t := 0.0
+var _save_t := 0.0
 
 func setup(gameplay: Node) -> void:
     _g = gameplay
@@ -18,13 +22,19 @@ func setup(gameplay: Node) -> void:
     _g.visor.add_child(_dialogue)
     _g.shop.purchased.connect(_on_purchased)
     EventLog.log_event("grade_start", {"grade": _g.shift.def.number})
+    for name in _g.shift.seen:   # resumed shift: crayons already drawn stay drawn
+        if _g.shift.def.crayons.has(name):
+            _show_crayon(name, _g.shift.def.crayons[name])
     event("start")
+    if Game.offline_seconds > 0.0:
+        _offline(Game.offline_seconds)
+        Game.offline_seconds = 0.0
 
-## Fire a named moment once per shift (start, box_full, first_payout, ...).
+## Fire a named moment once per shift (start, box_full, first_payout, bought_<id> ...).
 func event(name: String) -> void:
-    if _seen.has(name):
+    if _g.shift.seen.has(name):
         return
-    _seen[name] = true
+    _g.shift.seen[name] = true
     var def: GradeDef = _g.shift.def
     if def.crayons.has(name):
         _show_crayon(name, def.crayons[name])
@@ -33,20 +43,81 @@ func event(name: String) -> void:
 
 func on_hand_in(report: Dictionary) -> void:
     EventLog.log_event("hand_in", report)
+    for p in Plans.on_hand_in(_g.shift, report.samples):
+        _g.visor.show_message(tr("UI_PLAN_DONE").format({"plan": tr(p.title)}))
     if report.samples > 0:
         event("first_payout")
+    Game.save()
+
+## The plan line for the visor and the CRT ("" before plans are issued).
+func plan_text() -> String:
+    var s: GradeState = _g.shift
+    var p := Plans.next(s) if s.plans_issued else null
+    if p == null:
+        return ""
+    return tr("UI_PLAN").format({"plan": tr(p.title), "units": s.plan_units, "target": Plans.units_for(s, p)})
+
+func _process(delta: float) -> void:
+    if _g == null or locked:
+        return
+    _save_t += delta
+    if _save_t >= AUTOSAVE_SECONDS:
+        _save_t = 0.0
+        Game.save()
+    _status_t += delta
+    if _status_t >= STATUS_SECONDS and _g.shift.visor_on:
+        _status_t = 0.0
+        _update_status()
+
+func _unhandled_input(event: InputEvent) -> void:
+    if not locked and event.is_action_pressed("ui_cancel"):
+        get_viewport().set_input_as_handled()
+        Game.save()
+        Game.go_menu()
+
+func _update_status() -> void:
+    var s: GradeState = _g.shift
+    var lines: Array[String] = []
+    var plan := plan_text()
+    if plan != "":
+        lines.append(plan)
+    if GradeRules.has(s, &"estimate") and not s.box.is_empty():
+        lines.append(tr("UI_ESTIMATE").format({"payout": roundi(Economy.report(s.box, s.def.product.base_value).payout)}))
+    if GradeRules.has(s, &"qc") and not s.box.is_empty():
+        var r := Economy.report(s.box, s.def.product.base_value)
+        var dirt := 0.0
+        for p in s.box:
+            dirt += p.contamination
+        lines.append(tr("UI_QC").format({"quality": roundi(r.quality * 100.0), "clean": roundi((1.0 - dirt / s.box.size()) * 100.0)}))
+    if GradeRules.has(s, &"arms") and s.arm_wind > 0.0:
+        lines.append(tr("UI_ARM").format({"seconds": ceili(s.arm_wind)}))
+    _g.visor.show_status("\n".join(lines))
+    _g.visor.show_box_monitor(GradeRules.has(s, &"box_monitor"), s.box.size(), GradeRules.box_capacity(s))
 
 func _on_purchased(step: UpgradeDef) -> void:
     EventLog.log_event("purchase", {"id": step.id, "cost": step.cost})
     if step == _g.shift.def.gate_upgrade:
         _g.visor.set_hud_visible(true)
         event("visor_on")
+        _g.shift.plans_issued = not _g.shift.def.plans.is_empty()
+        event("plans")
+    event("bought_" + String(step.id))
     if step.is_key:
         _end_grade()
+    else:
+        Game.save()
+
+func _offline(seconds: float) -> void:
+    var rng := RandomNumberGenerator.new()
+    rng.randomize()
+    var r := OfflineShift.apply(_g.shift, seconds, rng)
+    EventLog.log_event("offline", r)
+    if r.pieces > 0:
+        _g.visor.show_message(tr("UI_OFFLINE").format({"pieces": r.pieces, "handins": r.handins, "payout": roundi(r.payout)}))
 
 func _end_grade() -> void:
     locked = true
-    _seen["key_bought"] = true
+    _g.shift.seen["key_bought"] = true
     var keys: PackedStringArray = _g.shift.def.beats.get("key_bought", PackedStringArray())
     _dialogue.finished.connect(_after_key_lines, CONNECT_ONE_SHOT)
     _dialogue.play(_beats(keys))

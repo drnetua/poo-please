@@ -57,6 +57,11 @@ func pick(screen_pos: Vector2, exclude: Array = []) -> Dictionary:
     q.exclude = ex
     return get_world_3d().direct_space_state.intersect_ray(q)
 
+## Where the ray through a screen point meets the horizontal plane at height y (or null).
+func ray_plane(screen_pos: Vector2, y: float) -> Variant:
+    var cam := camera()
+    return Plane(Vector3.UP, y).intersects_ray(cam.project_ray_origin(screen_pos), cam.project_ray_normal(screen_pos))
+
 ## Three grey boxes (W/N/E) + a light, so a grade with no blockout still shows something.
 func _build_greybox() -> void:
     var light := DirectionalLight3D.new()
