@@ -26,6 +26,7 @@ func setup(gameplay: Node) -> void:
         if _g.shift.def.crayons.has(name):
             _show_crayon(name, _g.shift.def.crayons[name])
     event("start")
+    Sound.music(_g.shift.def.music)
     if Game.offline_seconds > 0.0:
         _offline(Game.offline_seconds)
         Game.offline_seconds = 0.0
@@ -38,6 +39,7 @@ func event(name: String) -> void:
     var def: GradeDef = _g.shift.def
     if def.crayons.has(name):
         _show_crayon(name, def.crayons[name])
+        Sound.play(&"scratch")
     if def.beats.has(name) and name != "key_bought":
         _dialogue.play(_beats(def.beats[name]), LINE_SECONDS)
 
@@ -64,16 +66,26 @@ func _process(delta: float) -> void:
     if _save_t >= AUTOSAVE_SECONDS:
         _save_t = 0.0
         Game.save()
+    _lean()
     _status_t += delta
     if _status_t >= STATUS_SECONDS and _g.shift.visor_on:
         _status_t = 0.0
         _update_status()
+
+func _exit_tree() -> void:
+    Sound.stop_music(0.4)
 
 func _unhandled_input(event: InputEvent) -> void:
     if not locked and event.is_action_pressed("ui_cancel"):
         get_viewport().set_input_as_handled()
         Game.save()
         Game.go_menu()
+
+## The store view leans in while there is something to read (always, at the CRT).
+func _lean() -> void:
+    var rig: Node = _g.rig
+    if rig.current == GameEnums.Compass.W and not rig.busy and not rig.leaned and not _g.pointer.turning:
+        rig.lean(true)
 
 func _update_status() -> void:
     var s: GradeState = _g.shift
@@ -96,10 +108,14 @@ func _update_status() -> void:
 
 func _on_purchased(step: UpgradeDef) -> void:
     EventLog.log_event("purchase", {"id": step.id, "cost": step.cost})
+    if step.cue != &"":
+        Sound.play(step.cue)
+    if step.effects.any(func(e: StatEffect) -> bool: return e.stat == &"sand_tint"):
+        get_tree().get_first_node_in_group("tray").filler_pending = true
     if step == _g.shift.def.gate_upgrade:
-        _g.visor.set_hud_visible(true)
-        event("visor_on")
         _g.shift.plans_issued = not _g.shift.def.plans.is_empty()
+        await _g.visor.put_on()
+        event("visor_on")
         event("plans")
     event("bought_" + String(step.id))
     if step.is_key:
@@ -117,6 +133,7 @@ func _offline(seconds: float) -> void:
 
 func _end_grade() -> void:
     locked = true
+    Sound.stop_music(2.5)   # the tune drags and cuts out (style-and-music.md)
     _g.shift.seen["key_bought"] = true
     var keys: PackedStringArray = _g.shift.def.beats.get("key_bought", PackedStringArray())
     _dialogue.finished.connect(_after_key_lines, CONNECT_ONE_SHOT)

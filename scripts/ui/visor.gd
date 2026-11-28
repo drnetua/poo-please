@@ -1,8 +1,8 @@
 extends CanvasLayer
-## The visor HUD. Hidden until bought (glossary rule 13). Shows the live token balance,
-## the box monitor (after the "new device", M1.8), readings of the piece in hand,
-## status lines (plan, estimate, QC, arm) and a message/dialogue line. Content
-## comes from data and tr() keys.
+## The visor HUD. Hidden until bought (glossary rule 13); put_on() plays the moment
+## of putting it on. Shows the live token balance, the box monitor (after the "new
+## device", M1.8), readings of the piece in hand, status lines (plan, estimate, QC,
+## arm) and a message/dialogue line. Content comes from data and tr() keys.
 
 @onready var _balance: Label = $Root/Balance
 @onready var _box_row: Control = $Root/Box
@@ -18,6 +18,26 @@ func _process(_delta: float) -> void:
 
 func set_hud_visible(on: bool) -> void:
     visible = on
+    $Root.visible = true
+
+## Putting the visor on (level-1-room.md): it rises to the camera, the screen dims
+## for a moment, then the HUD comes on. Await it.
+func put_on() -> void:
+    visible = true
+    $Root.visible = false
+    Sound.play(&"visor")
+    var frame: Control = $Frame
+    frame.visible = true
+    frame.modulate.a = 1.0
+    frame.position.y = frame.get_viewport_rect().size.y
+    var tw := create_tween()
+    tw.tween_property(frame, "position:y", 0.0, 0.6).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+    tw.tween_property($Dim, "color:a", 0.6, 0.15)
+    tw.tween_property($Dim, "color:a", 0.0, 0.35)
+    tw.tween_property(frame, "modulate:a", 0.0, 0.3)
+    await tw.finished
+    frame.visible = false
+    $Root.visible = true
 
 func show_balance(tokens: float) -> void:
     _balance.text = "%s %s" % [tr("UI_TOKENS"), NumberFormat.short(tokens)]

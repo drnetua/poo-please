@@ -9,3 +9,5 @@ extends Resource
 @export_multiline var description: String = ""   ## tr() key (UPG_*_DESC).
 @export var is_key: bool = false  ## The key upgrade ends the grade.
 @export var effects: Array[StatEffect] = []
+@export var via_hatch: bool = false   ## A hand tool: arrives through the hatch and applies when taken.
+@export var cue: StringName = &""     ## Sound cue when it lands (e.g. purr from above for food/toys).

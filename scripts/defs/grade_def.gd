@@ -30,3 +30,5 @@ const PATH := "res://data/grades/grade_%02d.tres"   ## % grade number (1-5).
 @export var arm_interval: float = 6.0     ## Seconds per piece the wound arm moves.
 @export var arm_wind_step: float = 30.0   ## Seconds of running added per click.
 @export var arm_wind_max: float = 300.0
+@export var sand_colors: PackedColorArray = PackedColorArray()   ## Indexed by the sand_tint stat.
+@export var music: StringName = &""       ## Sound cue looped while the grade is open.

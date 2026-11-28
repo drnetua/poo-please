@@ -33,6 +33,17 @@ func run(t: Callable) -> void:
     t.call(unknown.is_empty(), "every effect names a known stat %s" % [unknown])
     t.call(def.plans.size() == 3 and def.plans[0].units < def.plans[2].units, "three plans, rising")
     t.call(def.beats.has("bought_tray_2") and def.beats.has("bought_box_12"), "M1.7 and M1.8 are keyed to purchases")
+    var hatch := steps.filter(func(s: UpgradeDef) -> bool: return s.via_hatch).map(func(s: UpgradeDef) -> String: return String(s.id))
+    t.call(hatch == ["visor", "gloves", "scoop_1", "scoop_2", "scoop_3", "scoop_4", "scoop_5"], "hand tools come through the hatch")
+    var tints := []
+    for s: UpgradeDef in steps:
+        for e: StatEffect in s.effects:
+            if e.stat == &"sand_tint":
+                tints.append(int(e.value))
+    t.call(tints.size() == 4 and tints.all(func(i: int) -> bool: return i > 0 and i < def.sand_colors.size()), "each filler tints the sand from the palette")
+    var grow := tray.steps.filter(func(s: UpgradeDef) -> bool:
+        return s.effects.any(func(e: StatEffect) -> bool: return e.stat == &"tray_scale"))
+    t.call(grow.size() == 5, "every tray step (not the key) makes the tray bigger")
 
     var csv := FileAccess.get_file_as_string("res://text/dialogue.csv")
     var text_keys := []
@@ -44,6 +55,7 @@ func run(t: Callable) -> void:
     for p in def.plans:
         text_keys.append(p.title)
     text_keys.append_array(["MGMT_1_5", "UI_DELIVERY", "UI_READINGS", "UI_PLAN", "UI_PLAN_DONE",
-        "UI_BOX_MONITOR", "UI_ESTIMATE", "UI_QC", "UI_ARM", "UI_OFFLINE", String(def.cutscene.end_key)])
+        "UI_BOX_MONITOR", "UI_ESTIMATE", "UI_QC", "UI_ARM", "UI_OFFLINE", "UI_DELIVERY_READY",
+        "CRAYON_SUN", "CRAYON_CLOUD", "CRAYON_CAT", String(def.cutscene.end_key)])
     var missing := text_keys.filter(func(k: String) -> bool: return not csv.contains("\n" + k + ","))
     t.call(missing.is_empty(), "every text key has a CSV row %s" % [missing])

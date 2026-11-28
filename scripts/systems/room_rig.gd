@@ -8,11 +8,16 @@ const FREE_LOOK_YAW := 5.0     ## degrees of drift toward the mouse
 const FREE_LOOK_PITCH := 2.0
 const FREE_LOOK_SPEED := 8.0
 const SHAKE_MAX_DEG := 0.9
+const LEAN_DISTANCE := 0.3     ## Store lean-in: about halfway to filling the frame...
+const LEAN_TIME := 0.45        ## ...in this many seconds.
 
 @onready var _camera: Camera3D = $Camera
 
 var current: int = GameEnums.Compass.N
 var busy := false
+var leaned := false
+var _lean := 0.0               ## Current lean along the station's forward axis, metres.
+var _lean_tw: Tween
 var _stations := {}            ## compass side -> Transform3D
 var _base_basis: Basis
 var _shake := 0.0
@@ -34,11 +39,31 @@ func turn(to_side: int) -> void:
         return
     busy = true
     current = to_side
+    _stop_lean()
+    Sound.play(&"whoosh")
     var tw := create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
     tw.tween_property(_camera, "transform", _stations[to_side], TURN_TIME)
     tw.finished.connect(func() -> void:
         _base_basis = _camera.transform.basis
         busy = false)
+
+## Glide toward (or back from) what the station looks at. Returns the tween to await,
+## or null when there is nothing to do.
+func lean(on: bool) -> Tween:
+    if busy or leaned == on:
+        return null
+    leaned = on
+    if _lean_tw != null and _lean_tw.is_valid():
+        _lean_tw.kill()
+    _lean_tw = create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+    _lean_tw.tween_property(self, "_lean", LEAN_DISTANCE if on else 0.0, LEAN_TIME)
+    return _lean_tw
+
+func _stop_lean() -> void:
+    if _lean_tw != null and _lean_tw.is_valid():
+        _lean_tw.kill()
+    leaned = false
+    _lean = 0.0
 
 func shake(strength: float) -> void:
     _shake = clampf(strength, 0.0, 1.0)
@@ -58,6 +83,9 @@ func _process(delta: float) -> void:
     var roll := Basis(Vector3.FORWARD, deg_to_rad(randf_range(-1.0, 1.0) * SHAKE_MAX_DEG * _shake))
     var target := _base_basis * drift * roll
     _camera.basis = _camera.basis.slerp(target, clampf(delta * FREE_LOOK_SPEED, 0.0, 1.0))
+    if _stations.has(current):
+        var st: Transform3D = _stations[current]
+        _camera.position = st.origin - st.basis.z * _lean
 
 func _side_from_name(n: String) -> int:
     match n.trim_prefix("Station_"):

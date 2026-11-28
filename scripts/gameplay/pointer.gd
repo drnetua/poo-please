@@ -10,6 +10,8 @@ const EDGE := 0.06
 
 var _g: Node   ## The Gameplay root.
 var pos := Vector2.ZERO   ## Last pointer position from input events (the one place to read it).
+var turning := false      ## Leaning out before a turn.
+var _hovered: Node
 
 func setup(gameplay: Node) -> void:
     _g = gameplay
@@ -40,6 +42,24 @@ func _process(_delta: float) -> void:
     var mode := Input.MOUSE_MODE_HIDDEN if scoop_pointer else Input.MOUSE_MODE_VISIBLE
     if Input.mouse_mode != mode:
         Input.mouse_mode = mode
+    _hover(dir)
+
+## Highlight whatever is under the pointer (the first node up with set_hover).
+func _hover(dir: int) -> void:
+    var node: Node = null
+    var collider: Node = null
+    if dir == 0 and not _g.rig.busy and not _g.flow.locked:
+        collider = _g.pick(pos).get("collider")
+        node = collider
+        while node != null and not node.has_method("set_hover"):
+            node = node.get_parent()
+    if node == _hovered and node == null:
+        return
+    if _hovered != null and is_instance_valid(_hovered) and _hovered != node:
+        _hovered.set_hover(false, null)
+    _hovered = node
+    if node != null:
+        node.set_hover(true, collider)
 
 func _unhandled_input(event: InputEvent) -> void:
     if _g == null or not event.is_action_pressed("interact"):
@@ -60,12 +80,17 @@ func _unhandled_input(event: InputEvent) -> void:
         get_viewport().set_input_as_handled()
         node.on_press(collider, hit.position)
 
-## Turn one room left (-1) or right (+1); refused while busy.
+## Turn one room left (-1) or right (+1); refused while busy. A leaned-in view steps
+## back out first.
 func turn(dir: int) -> bool:
-    if _g.is_busy():
+    if _g.is_busy() or turning:
         return false
-    var to := RoomNav.next(_g.rig.current, dir, RoomNav.sides_of(_g.shift.def))
-    _g.rig.turn(to)
+    turning = true
+    var out: Tween = _g.rig.lean(false)
+    if out != null:
+        await out.finished
+    _g.rig.turn(RoomNav.next(_g.rig.current, dir, RoomNav.sides_of(_g.shift.def)))
+    turning = false
     return true
 
 func _exit_tree() -> void:

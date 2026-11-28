@@ -3,7 +3,7 @@ extends Node3D
 ## it is the pointer there, following it at rate 22 on a plane above the tray.
 ## A dig is four eased 0.4 s steps — draw back and tip the nose 45°, plunge onto the
 ## dig point (the load is captured here, at 0.8 s), lift out, carry home to the
-## pointer. A pour rolls 100° right with a small step left: 0.18 s out, 0.15 s held
+## pointer (loose sand spills once it is level). A pour rolls 100° right with a small step left: 0.18 s out, 0.15 s held
 ## (the load leaves here), 0.30 s back. Greybox mesh sized by the scoop's capacity.
 
 const FOLLOW_RATE := 22.0
@@ -71,6 +71,7 @@ func dig(point: Vector3, on_capture: Callable) -> void:
     _tw.tween_callback(func() -> void: on_capture.call(point))
     _tw.tween_property(self, "global_position", Vector3(point.x, start.y, point.z), STEP)
     _tw.parallel().tween_property(self, "rotation_degrees:x", 0.0, STEP)
+    _tw.tween_callback(func() -> void: get_parent().get_parent().get_node("SandMarks").spill(point))
     _tw.tween_method(_steer_home, 0.0, 1.0, STEP)
     _tw.finished.connect(func() -> void: _dig = false)
 

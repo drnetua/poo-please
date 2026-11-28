@@ -9,6 +9,8 @@ extends Node3D
 const HOLD_HEIGHT := 0.22   ## Above the tray floor, metres.
 const SHAKE_SMOOTH := 10.0  ## Per second; evens out per-frame mouse spikes (~0.1 s).
 const SPREAD := 0.03        ## Spacing of pieces carried on the scoop.
+const RUSTLE_SPEED := 3.0   ## Shaking faster than this rustles the litter...
+const RUSTLE_EVERY := 0.45  ## ...at most this often (seconds).
 
 var busy: bool:
     get:
@@ -19,6 +21,8 @@ var _held: Array[RigidBody3D] = []
 var _strain := {}    ## piece -> running over-speed time.
 var _motion := 0.0   ## Mouse travel this frame, pixels.
 var _speed := 0.0    ## Smoothed shake speed, screen heights per second.
+var _grooving := false   ## Bare hand held on the sand: drawing a groove.
+var _rustle_t := 0.0
 
 func setup(gameplay: Node) -> void:
     _g = gameplay
@@ -35,15 +39,23 @@ func press(piece: RigidBody3D, point: Vector3) -> void:
     if busy or _g.is_busy():
         return
     if scooping():
+        Sound.play(&"rustle")
         $Scoop.dig(point, _capture)
     elif piece != null:
         _take([piece])
+    else:
+        _grooving = true   # finger in the sand (room-feel.md)
+        _marks().groove_to(point)
 
 ## Bare-hand pick-up of one piece.
 func grab(piece: RigidBody3D) -> void:
     press(piece, piece.global_position)
 
+func _marks() -> Node:
+    return get_parent().get_node("SandMarks")
+
 func _capture(point: Vector3) -> void:
+    _marks().furrow(point)
     var pieces: Array = get_parent().pieces()
     var picked := ScoopPick.pick(pieces.map(func(p: Node3D) -> Vector3: return p.global_position),
         point, $Scoop.radius(), GradeRules.scoop_capacity(_g.shift))
@@ -60,6 +72,9 @@ func _input(event: InputEvent) -> void:
     if event is InputEventMouseMotion:
         _motion += event.relative.length()
     elif event.is_action_released("interact"):
+        if _grooving:
+            _grooving = false
+            _marks().end_groove()
         if not _held.is_empty():
             release(event.position)
         elif $Scoop.digging():
@@ -70,6 +85,11 @@ func _process(delta: float) -> void:
         return
     var raw := _motion / get_viewport().get_visible_rect().size.y / maxf(delta, 0.001)
     _motion = 0.0
+    _rustle_t -= delta
+    if _grooving:
+        var at = _g.ray_plane(_g.pointer.pos, get_parent().global_position.y + get_parent().SAND_TOP)
+        if at != null and _on_sand(at):
+            _marks().groove_to(at)
     if _held.is_empty():
         _g.visor.show_readings("")
         return
@@ -81,7 +101,11 @@ func _process(delta: float) -> void:
         _strain[p] = Cleaning.step(p.state, _speed, delta, rate, _strain[p], limit)
         if _strain[p] < 0.0:   # shaken too hard: it broke and falls back dirty
             _held.erase(p)
+            Sound.play(&"crack")
             get_parent().drop(p)
+    if _speed > RUSTLE_SPEED and _rustle_t <= 0.0:
+        _rustle_t = RUSTLE_EVERY
+        Sound.play(&"rustle")
     _show_readings()
 
 ## Let go at a screen point: into the box if over it, else back into the tray.
@@ -115,6 +139,11 @@ func _place() -> void:
     var at = _g.ray_plane(_g.pointer.pos, get_parent().global_position.y + HOLD_HEIGHT)
     if at != null:
         _held[0].global_position = at
+
+func _on_sand(at: Vector3) -> bool:
+    var local: Vector3 = get_parent().to_local(at)
+    var half: Vector2 = get_parent().size / 2.0
+    return absf(local.x) <= half.x and absf(local.z) <= half.y
 
 func _show_readings() -> void:
     if not _g.shift.visor_on:

@@ -22,6 +22,7 @@ config/icon="res://icon.svg"
 [autoload]
 
 Settings="*res://scripts/autoload/settings.gd"
+Sound="*res://scripts/autoload/sound.gd"
 SaveSystem="*res://scripts/autoload/save_system.gd"
 Clock="*res://scripts/autoload/clock.gd"
 EventLog="*res://scripts/autoload/event_log.gd"

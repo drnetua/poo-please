@@ -2,8 +2,8 @@ extends Node3D
 ## The shop CRT (room W; part of the room, not an overlay). Lists Shop.available_steps()
 ## as clickable rows — only the visor until it is bought — under the current plan
 ## line once plans are issued. Unaffordable rows are dim. Buying shows DELIVERY IN
-## PROGRESS, then the purchase lands. Child "Screen" is a Node3D on the CRT face;
-## rows are built under it.
+## PROGRESS, then the purchase lands (hand tools through the delivery hatch, child
+## "Hatch"). Child "Screen" is a Node3D on the CRT face; rows are built under it.
 
 const ROW_HEIGHT := 0.052
 const ROW_SIZE := Vector3(0.62, 0.048, 0.02)
@@ -18,6 +18,7 @@ var _shown := ""   ## Signature of what the rows show; rebuild when it changes.
 func setup(gameplay: Node) -> void:
     _g = gameplay
     add_to_group("machines")
+    $Hatch.taken.connect(_land)
 
 func _process(_delta: float) -> void:
     if _g == null or busy:
@@ -32,18 +33,35 @@ func on_press(collider: Node, _point: Vector3) -> void:
     if collider.has_meta("step"):
         order(collider.get_meta("step"))
 
-## Order a step: false when it can't be bought right now.
+## Order a step: false when it can't be bought right now. A rattle in the tube; then
+## a hand tool (via_hatch) waits in the delivery hatch until taken, and everything
+## else is installed out of sight. The purchase lands at that moment.
 func order(step: UpgradeDef) -> bool:
     if busy or _g.is_busy() or not _g.shop.can_buy(step):
         return false
     busy = true
     _clear()
     _row(tr("UI_DELIVERY"), "", 0, null, Color.WHITE)
+    Sound.play(&"rattle")
     get_tree().create_timer(DELIVERY_SECONDS).timeout.connect(func() -> void:
-        busy = false
-        _shown = "-"   # force a rebuild, even when the catalog is now empty
-        _g.shop.buy(step))
+        if step.via_hatch:
+            _clear()
+            _row(tr("UI_DELIVERY_READY"), "", 0, null, Color.WHITE)
+            $Hatch.present(step)
+        else:
+            _land(step))
     return true
+
+func _land(step: UpgradeDef) -> void:
+    busy = false
+    _shown = "-"   # force a rebuild, even when the catalog is now empty
+    _g.shop.buy(step)
+
+func set_hover(on: bool, collider: Node) -> void:
+    for label in $Screen.get_children():
+        label.outline_size = 0
+    if on and collider != null and collider.get_parent() is Label3D and not busy:
+        collider.get_parent().outline_size = 6
 
 ## The row that offers a step (for the driver/tests), or null.
 func row_for(step: UpgradeDef) -> Node3D:

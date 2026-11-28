@@ -1,4 +1,4 @@
-# Grade 01 Habitat: level sheet (greybox 8a + 8b)
+# Grade 01 Habitat: level sheet (greybox 8a + 8b + 8c)
 
 This is the build sheet for the greybox. Canon lives in `level-1-room.md`, `room-feel.md` and `lines-management.md`, and wins over this sheet. **Every number here is a placeholder to be decided by playtest** (glossary rule 20). The numbers live in data (`data/grades/grade_01.tres`), never in code.
 
@@ -7,9 +7,9 @@ The player stands at one spot (head at 0, 1.6, 1) and turns. Clicking the outer 
 
 | Room | View | Contents (greybox) |
 |---|---|---|
-| N (work) | 38° down at the table | The tray (0.6 × 0.36 m inner, sand) with the collection box to its right. Wall crayons M1.1 and M1.2. |
-| E (hand-in) | Square on, 15° down | The Collector: monitor (report), insertion hatch, **lever**. Crayon M1.3 with a left arrow on the wall. |
-| W (shop) | Square on, 10° down | The CRT catalog on a stand, with the delivery hatch below it. |
+| N (work) | 38° down at the table | The tray (0.6 × 0.36 m inner at scale 1, sand) with the collection box to its right and the robotic arm (once bought) to its left. Wall crayons M1.1 and M1.2; the crayon sun. |
+| E (hand-in) | Square on, 15° down | The Collector: monitor (report), insertion hatch, **lever**. Crayon M1.3 with a left arrow and the crayon cat on the wall. Armchair, cone lamp and striped rug to the left; the painted door with no opening function to the right. |
+| W (shop) | Square on, 14° down; leans in 0.3 m | The CRT catalog on a stand, with the delivery hatch below it. Empty bookshelf to the left; the window with a painted garden and curtains to the right; the crayon cloud above. |
 
 ## Loop
 1. A piece drops into the tray at the **inflow** rate. The tray holds at most 12 pieces.
@@ -141,8 +141,52 @@ After M1.10 the game returns to the main menu. Continue replays Grade 01 until G
 - **Text on the CRT before the visor:** the visor row is readable. "No text before the visor" applies to the HUD.
 - **Breaking:** the thresholds above are placeholders (RF:42).
 
-## 8c adds
-- The box rising into view at E, and the delivery hatch and tube.
-- The visor rising to the camera with a dim, and the filler drain moment.
-- Sand grooves, dig furrows and spill particles; hover highlight.
-- Clickable crayon drawings, the shop lean-in, furniture, sound and music (the meows, the M1.8 chime).
+## Polish (8c)
+**Sound.** Named cues come from `data/audio/sound_bank.tres`. Every cue is a code-made placeholder until the author drops a file into its `stream`.
+
+| Cue | When |
+|---|---|
+| `meow` | A piece drops |
+| `plop` | A piece lands in the box |
+| `rustle` | A dig, or a shake faster than 3 |
+| `crack` | A piece breaks |
+| `whoosh` | Turning |
+| `lever`, `rumble` | The hand-in |
+| `hatch` | The Collector hatch or the delivery flap |
+| `rattle` | An order in the tube |
+| `visor` | Putting the visor on |
+| `chime` | Box · 12 (M1.8) |
+| `purr` | Food or toys installed, heard from above |
+| `scratch` | A crayon prompt or drawing |
+| `shutters` | The filler drain |
+| `music_habitat` | The 16-note loop; it drags and stops with the ending |
+
+**Hand-in trip at E.**
+- Turning to E with pieces in the box makes it rise into view, and N's box is gone meanwhile.
+- Click the box to slide it into the hatch; the lever refuses (wobbles) until then.
+- After the rumble the empty box sinks back to N. Turning away un-inserted sends it back too.
+- Auto-unload inserts and pulls by itself.
+
+**Delivery.**
+- `DELIVERY IN PROGRESS` and a rattle, then after 1.5 s:
+  - hand tools (visor, gloves, scoops) wait in the hatch (`DELIVERED. PLEASE COLLECT.`, [G] wording) and apply when clicked;
+  - everything else is installed out of sight.
+- Taking the visor plays the put-on (a frame rises, the screen dims), then the HUD and M1.4.
+
+**Installed looks**, seen on turning back to N:
+- the tray grows 8% per tray step (rebuilt, so its collisions stay correct);
+- the box grows with capacity;
+- the sand takes the filler's colour (`GradeDef.sand_colors`, indexed by the `sand_tint` stat).
+
+**Filler replacement** plays on the first look at N after a filler purchase: rows of holes, the old sand drains, the shutters, new sand pours in its colour, and the marks are cleared. Pieces stay where they are (default for the open question).
+
+**Sand marks.** Holding the bare hand on the sand draws a groove. A scoop dig leaves a furrow, and once the scoop is level, a spill. Marks are capped at 200.
+
+**Hover and lean-in.** Pieces, the lever, the risen box, the hatch item, catalog rows and drawings highlight under the pointer. The store view leans 0.3 m toward the CRT (0.45 s) and leans back before a turn.
+
+**Crayon drawings.** The sun (N), cloud (W) and cat (E) wobble and print a message for 3 s. `CRAYON_SUN/CLOUD/CAT` are placeholder lines for the author.
+
+**For the author:**
+- real sound files and the habitat tune;
+- the three drawing messages and the `DELIVERED. PLEASE COLLECT.` / `AUTOMATION REPORT` wording;
+- furniture placement and the overall look.

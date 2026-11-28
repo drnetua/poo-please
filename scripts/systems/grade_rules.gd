@@ -8,7 +8,8 @@ extends RefCounted
 ## Every stat name a StatEffect may use (the data test checks against this).
 const STATS := [&"inflow", &"quality", &"contamination", &"box_capacity", &"tray_capacity",
     &"clean_rate", &"break_speed", &"handin_time", &"scoop_capacity", &"arm_interval",
-    &"plan_bonus", &"arms", &"auto_unload", &"estimate", &"qc", &"box_monitor"]
+    &"plan_bonus", &"arms", &"auto_unload", &"estimate", &"qc", &"box_monitor",
+    &"tray_scale", &"sand_tint"]
 
 static func stat(state: GradeState, name: StringName, base: float) -> float:
     var v := base
@@ -64,6 +65,14 @@ static func scoop_capacity(state: GradeState) -> int:
 
 static func arm_interval(state: GradeState) -> float:
     return maxf(0.1, stat(state, &"arm_interval", state.def.arm_interval))
+
+## Size factor of the tray (visual and physical; Tray steps add to it).
+static func tray_scale(state: GradeState) -> float:
+    return stat(state, &"tray_scale", 1.0)
+
+## Index into GradeDef.sand_colors (Filler steps set it).
+static func sand_tint(state: GradeState) -> int:
+    return int(stat(state, &"sand_tint", 0.0))
 
 ## Multiplier on plan bonuses.
 static func plan_bonus(state: GradeState) -> float:

@@ -1,0 +1,156 @@
+[gd_resource type="Resource" script_class="SoundBank" format=3]
+
+[ext_resource type="Script" path="res://scripts/defs/sound_bank.gd" id="1_bank"]
+[ext_resource type="Script" path="res://scripts/defs/sound_cue.gd" id="2_cue"]
+
+[sub_resource type="Resource" id="meow"]
+script = ExtResource("2_cue")
+id = &"meow"
+bus = &"SFX"
+volume_db = -6.0
+hz = 700.0
+seconds = 0.35
+sweep = -0.45
+noise = 0.0
+
+[sub_resource type="Resource" id="plop"]
+script = ExtResource("2_cue")
+id = &"plop"
+bus = &"SFX"
+volume_db = -4.0
+hz = 180.0
+seconds = 0.12
+sweep = -0.6
+noise = 0.1
+
+[sub_resource type="Resource" id="rustle"]
+script = ExtResource("2_cue")
+id = &"rustle"
+bus = &"SFX"
+volume_db = -14.0
+hz = 0.0
+seconds = 0.25
+sweep = 0.0
+noise = 1.0
+
+[sub_resource type="Resource" id="crack"]
+script = ExtResource("2_cue")
+id = &"crack"
+bus = &"SFX"
+volume_db = -6.0
+hz = 900.0
+seconds = 0.08
+sweep = -0.3
+noise = 0.7
+
+[sub_resource type="Resource" id="whoosh"]
+script = ExtResource("2_cue")
+id = &"whoosh"
+bus = &"SFX"
+volume_db = -12.0
+hz = 300.0
+seconds = 0.4
+sweep = -0.5
+noise = 0.85
+
+[sub_resource type="Resource" id="lever"]
+script = ExtResource("2_cue")
+id = &"lever"
+bus = &"SFX"
+volume_db = -4.0
+hz = 300.0
+seconds = 0.12
+sweep = -0.3
+noise = 0.2
+
+[sub_resource type="Resource" id="rumble"]
+script = ExtResource("2_cue")
+id = &"rumble"
+bus = &"SFX"
+volume_db = -6.0
+hz = 60.0
+seconds = 1.8
+sweep = 0.2
+noise = 0.6
+
+[sub_resource type="Resource" id="hatch"]
+script = ExtResource("2_cue")
+id = &"hatch"
+bus = &"SFX"
+volume_db = -6.0
+hz = 220.0
+seconds = 0.15
+sweep = -0.5
+noise = 0.3
+
+[sub_resource type="Resource" id="rattle"]
+script = ExtResource("2_cue")
+id = &"rattle"
+bus = &"SFX"
+volume_db = -10.0
+hz = 400.0
+seconds = 0.6
+sweep = 0.3
+noise = 0.5
+
+[sub_resource type="Resource" id="chime"]
+script = ExtResource("2_cue")
+id = &"chime"
+bus = &"SFX"
+volume_db = -8.0
+hz = 1320.0
+seconds = 0.6
+sweep = 0.0
+noise = 0.0
+
+[sub_resource type="Resource" id="visor"]
+script = ExtResource("2_cue")
+id = &"visor"
+bus = &"SFX"
+volume_db = -8.0
+hz = 440.0
+seconds = 0.5
+sweep = 1.0
+noise = 0.1
+
+[sub_resource type="Resource" id="scratch"]
+script = ExtResource("2_cue")
+id = &"scratch"
+bus = &"SFX"
+volume_db = -14.0
+hz = 2000.0
+seconds = 0.2
+sweep = 0.0
+noise = 0.9
+
+[sub_resource type="Resource" id="purr"]
+script = ExtResource("2_cue")
+id = &"purr"
+bus = &"SFX"
+volume_db = -8.0
+hz = 45.0
+seconds = 0.8
+sweep = 0.1
+noise = 0.4
+
+[sub_resource type="Resource" id="shutters"]
+script = ExtResource("2_cue")
+id = &"shutters"
+bus = &"SFX"
+volume_db = -8.0
+hz = 1200.0
+seconds = 0.3
+sweep = -0.2
+noise = 0.6
+
+[sub_resource type="Resource" id="music_habitat"]
+script = ExtResource("2_cue")
+id = &"music_habitat"
+bus = &"Music"
+volume_db = -14.0
+notes = PackedFloat32Array(523.25, 659.25, 783.99, 659.25, 587.33, 698.46, 880.0, 698.46, 523.25, 659.25, 783.99, 1046.5, 783.99, 659.25, 587.33, 523.25)
+bpm = 150.0
+
+[resource]
+script = ExtResource("1_bank")
+cues = Array[ExtResource("2_cue")]([SubResource("meow"), SubResource("plop"), SubResource("rustle"), SubResource("crack"), SubResource("whoosh"), SubResource("lever"), SubResource("rumble"), SubResource("hatch"), SubResource("rattle"), SubResource("chime"), SubResource("visor"), SubResource("scratch"), SubResource("purr"), SubResource("shutters"), SubResource("music_habitat")])
