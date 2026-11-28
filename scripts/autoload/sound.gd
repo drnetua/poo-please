@@ -10,7 +10,8 @@ const BANK := "res://data/audio/sound_bank.tres"
 const POOL := 8
 ## Every cue the code plays; the bank must have each (tests/unit/test_sound_bank.gd).
 const CUES := [&"meow", &"plop", &"rustle", &"crack", &"whoosh", &"lever", &"rumble",
-    &"hatch", &"rattle", &"chime", &"visor", &"scratch", &"purr", &"shutters", &"music_habitat"]
+    &"hatch", &"rattle", &"chime", &"visor", &"scratch", &"purr", &"shutters", &"music_habitat",
+    &"belt", &"scan", &"music_hall"]
 
 var _bank: SoundBank
 var _cache := {}

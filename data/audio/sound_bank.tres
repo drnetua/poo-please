@@ -151,6 +151,34 @@ volume_db = -14.0
 notes = PackedFloat32Array(523.25, 659.25, 783.99, 659.25, 587.33, 698.46, 880.0, 698.46, 523.25, 659.25, 783.99, 1046.5, 783.99, 659.25, 587.33, 523.25)
 bpm = 150.0
 
+[sub_resource type="Resource" id="belt"]
+script = ExtResource("2_cue")
+id = &"belt"
+bus = &"SFX"
+volume_db = -6.0
+hz = 120.0
+seconds = 0.15
+sweep = -0.4
+noise = 0.5
+
+[sub_resource type="Resource" id="scan"]
+script = ExtResource("2_cue")
+id = &"scan"
+bus = &"SFX"
+volume_db = -10.0
+hz = 1760.0
+seconds = 0.12
+sweep = 0.0
+noise = 0.0
+
+[sub_resource type="Resource" id="music_hall"]
+script = ExtResource("2_cue")
+id = &"music_hall"
+bus = &"Music"
+volume_db = -16.0
+notes = PackedFloat32Array(110.0, 110.0, 130.81, 110.0, 98.0, 98.0, 116.54, 98.0, 87.31, 87.31, 103.83, 87.31, 82.41, 98.0, 110.0, 82.41)
+bpm = 96.0
+
 [resource]
 script = ExtResource("1_bank")
-cues = Array[ExtResource("2_cue")]([SubResource("meow"), SubResource("plop"), SubResource("rustle"), SubResource("crack"), SubResource("whoosh"), SubResource("lever"), SubResource("rumble"), SubResource("hatch"), SubResource("rattle"), SubResource("chime"), SubResource("visor"), SubResource("scratch"), SubResource("purr"), SubResource("shutters"), SubResource("music_habitat")])
+cues = Array[ExtResource("2_cue")]([SubResource("meow"), SubResource("plop"), SubResource("rustle"), SubResource("crack"), SubResource("whoosh"), SubResource("lever"), SubResource("rumble"), SubResource("hatch"), SubResource("rattle"), SubResource("chime"), SubResource("visor"), SubResource("scratch"), SubResource("purr"), SubResource("shutters"), SubResource("music_habitat"), SubResource("belt"), SubResource("scan"), SubResource("music_hall")])

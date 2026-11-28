@@ -9,7 +9,9 @@ extends RefCounted
 const STATS := [&"inflow", &"quality", &"contamination", &"box_capacity", &"tray_capacity",
     &"clean_rate", &"break_speed", &"handin_time", &"scoop_capacity", &"arm_interval",
     &"plan_bonus", &"arms", &"auto_unload", &"estimate", &"qc", &"box_monitor",
-    &"tray_scale", &"sand_tint"]
+    &"tray_scale", &"sand_tint",
+    &"habitats", &"belt_speed", &"scan_time", &"clean_time", &"clean_amount", &"crate_capacity",
+    &"premium_q", &"premium_c", &"premium_mult", &"misfit_mult", &"part_penalty"]
 
 static func stat(state: GradeState, name: StringName, base: float) -> float:
     var v := base
@@ -27,6 +29,14 @@ static func stat(state: GradeState, name: StringName, base: float) -> float:
                     StatEffect.Mode.ADD: v += e.value
                     StatEffect.Mode.MUL: v *= e.value
     return v
+
+## A grade-specific stat: its base from GradeDef.base_stats (or `fallback`), changed
+## by bought effects like any other stat.
+static func value(state: GradeState, name: StringName, fallback: float = 0.0) -> float:
+    var base: float = fallback
+    if state != null and state.def != null:
+        base = float(state.def.base_stats.get(String(name), fallback))
+    return stat(state, name, base)
 
 ## A switch stat (0 = off).
 static func has(state: GradeState, name: StringName) -> bool:

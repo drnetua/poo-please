@@ -78,15 +78,21 @@ func _open_grade(state: GradeState) -> void:
     grade_started.emit(state.def)
     get_tree().change_scene_to_file(GAMEPLAY)
 
-## Called by the shop when the key upgrade is bought (glossary rule 10).
-func complete_grade() -> void:
+## Called when the key upgrade's lines end (glossary rule 10). The next grade, when
+## its data exists, opens as a fresh shift (saved, so Continue lands there); returns
+## the scene to go to after the cutscene: Gameplay for the next grade, else the menu.
+func complete_grade() -> String:
     if shift == null:
-        return
+        return MAIN_MENU
     var def := shift.def
     profile.grades_completed = maxi(profile.grades_completed, def.number)
-    shift = null   # the finished shift is not resumable
+    var next_path := GradeDef.PATH % (def.number + 1)
+    var next: GradeDef = load(next_path) if ResourceLoader.exists(next_path) else null
+    shift = GradeState.new(next) if next != null else null
+    offline_seconds = 0.0
     save(def.number)
     grade_completed.emit(def)
+    return GAMEPLAY if next != null else MAIN_MENU
 
 ## Play a cutscene; when it ends (or is skipped) the game goes to `back`.
 func play_cutscene(def: CutsceneDef, back: String = MAIN_MENU) -> void:

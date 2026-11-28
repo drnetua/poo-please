@@ -43,6 +43,14 @@ func run(t: Callable) -> void:
     s.bought[&"d"] = true
     t.call(GradeRules.has(s, &"arms"), "switch on once bought")
 
+    def.base_stats = {"crate_capacity": 6.0}
+    var cap := _step(&"e", [_eff(&"crate_capacity", 10.0, StatEffect.Mode.SET)])
+    b2.steps.append(cap)
+    t.call(GradeRules.value(s, &"crate_capacity", 1.0) == 6.0, "value(): base from base_stats")
+    t.call(GradeRules.value(s, &"missing", 3.0) == 3.0, "value(): fallback when no base")
+    s.bought[&"e"] = true
+    t.call(GradeRules.value(s, &"crate_capacity", 1.0) == 10.0, "value(): effects apply over the base")
+
     var gate := UpgradeDef.new()
     gate.id = &"visor"
     def.gate_upgrade = gate

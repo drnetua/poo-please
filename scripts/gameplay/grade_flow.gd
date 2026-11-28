@@ -51,6 +51,13 @@ func on_hand_in(report: Dictionary) -> void:
         event("first_payout")
     Game.save()
 
+## A Hall crate went out (Grade 02): log, fire "dispatch_<n>", count plan units, save.
+func on_dispatch(report: Dictionary) -> void:
+    EventLog.log_event("dispatch", report)
+    Plans.on_hand_in(_g.shift, report.containers)
+    event("dispatch_%d" % _g.shift.dispatches)
+    Game.save()
+
 ## The plan line for the visor and the CRT ("" before plans are issued).
 func plan_text() -> String:
     var s: GradeState = _g.shift
@@ -110,8 +117,9 @@ func _on_purchased(step: UpgradeDef) -> void:
     EventLog.log_event("purchase", {"id": step.id, "cost": step.cost})
     if step.cue != &"":
         Sound.play(step.cue)
-    if step.effects.any(func(e: StatEffect) -> bool: return e.stat == &"sand_tint"):
-        get_tree().get_first_node_in_group("tray").filler_pending = true
+    var tray := get_tree().get_first_node_in_group("tray")
+    if tray != null and step.effects.any(func(e: StatEffect) -> bool: return e.stat == &"sand_tint"):
+        tray.filler_pending = true
     if step == _g.shift.def.gate_upgrade:
         _g.shift.plans_issued = not _g.shift.def.plans.is_empty()
         await _g.visor.put_on()
@@ -142,11 +150,11 @@ func _end_grade() -> void:
 func _after_key_lines() -> void:
     var def: GradeDef = _g.shift.def
     EventLog.log_event("grade_complete", {"grade": def.number})
-    Game.complete_grade()
+    var after := Game.complete_grade()   # the next grade, or the menu
     if def.cutscene != null:
-        Game.play_cutscene(def.cutscene, Game.MAIN_MENU)
+        Game.play_cutscene(def.cutscene, after)
     else:
-        Game.go_menu()
+        Game.go_to(after)
 
 ## Crayon prompts are Label3D nodes named "Crayon_<event>" in the blockout.
 func _show_crayon(name: String, key: String) -> void:
@@ -160,6 +168,6 @@ func _beats(keys: PackedStringArray) -> Array:
     for k in keys:
         var b := BeatDef.new()
         b.id = StringName(k)
-        b.speaker = GameEnums.Speaker.MANAGEMENT
+        b.speaker = GameEnums.Speaker.PATCH if k.begins_with("PATCH_") else GameEnums.Speaker.MANAGEMENT
         out.append(b)
     return out

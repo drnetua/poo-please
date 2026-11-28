@@ -13,3 +13,6 @@ extends Resource
 @export var plans_issued: bool = false
 @export var arm_wind: float = 0.0
 @export var seen: Array[String] = []   ## One-time events already fired.
+@export var crates: Dictionary = {}    ## Hall: lane -> packed triplets, like `box`.
+@export var sealed: Array[String] = [] ## Hall: lanes whose crate is sealed.
+@export var dispatches: int = 0

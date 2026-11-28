@@ -33,3 +33,13 @@ func run(t: Callable) -> void:
     t.call(r.plans_issued and r.plan_round == 1 and r.plan_units == 7, "plan progress")
     t.call(is_equal_approx(r.arm_wind, 42.0) and r.seen.has("start"), "arm wind and seen events")
     t.call(SaveSlot.new().shift == null, "a fresh slot has no shift")
+
+    var hall: GradeDef = load(GradeDef.PATH % 2)
+    var h := GradeState.new(hall)
+    var crate: Array[PieceState] = [p]
+    h.crates[&"premium"] = crate
+    h.sealed[&"premium"] = true
+    h.dispatches = 3
+    var hs := GradeState.from_save(hall, h.to_save())
+    t.call(hs.crates[&"premium"].size() == 1 and hs.sealed.has(&"premium") and hs.dispatches == 3 and hs.visor_on,
+        "Hall crates, seals and dispatches round-trip; visor stays on")

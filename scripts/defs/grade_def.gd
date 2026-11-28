@@ -32,3 +32,5 @@ const PATH := "res://data/grades/grade_%02d.tres"   ## % grade number (1-5).
 @export var arm_wind_max: float = 300.0
 @export var sand_colors: PackedColorArray = PackedColorArray()   ## Indexed by the sand_tint stat.
 @export var music: StringName = &""       ## Sound cue looped while the grade is open.
+## Base values of grade-specific stats (stat name -> number); see GradeRules.value().
+@export var base_stats: Dictionary = {}
