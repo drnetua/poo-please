@@ -1,0 +1,30 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    name: Headless smoke + unit tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Godot 4.7.2
+        uses: chickensoft-games/setup-godot@v2
+        with:
+          version: 4.7.2
+          use-dotnet: false
+
+      - name: Import resources
+        # First import generates .godot/, .import files and the .translation files
+        # from text/dialogue.csv. It can report a non-zero code on the first pass; the
+        # real gate is the test steps below.
+        run: godot --headless --import || true
+
+      - name: Smoke-load every scene
+        run: godot --headless -s res://tests/smoke_scenes.gd
+
+      - name: Unit tests
+        run: godot --headless -s res://tests/run_tests.gd

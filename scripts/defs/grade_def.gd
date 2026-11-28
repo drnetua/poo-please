@@ -1,0 +1,16 @@
+class_name GradeDef
+extends Resource
+## Static definition of one Grade (01-05). Data, not a scene:
+## the single Gameplay scene renders any GradeDef.
+
+@export_range(1, 5) var number: int = 1
+@export var place: String = ""   ## Habitat, Hall, Refinery, Assembly Works, Planet.
+@export var rank: String = ""    ## The player's rank for this grade.
+@export var scale: float = 1.0   ## Order of magnitude; grows each grade.
+@export var product: ProductDef
+@export var source: SourceDef
+@export var rooms: Array[RoomDef] = []
+@export var branches: Array[BranchDef] = []
+@export var key_upgrade: UpgradeDef
+@export var classification: String = ""  ## What the system names the player.
+@export var blockout_scene: PackedScene   ## Greybox visuals; swapped for models later.

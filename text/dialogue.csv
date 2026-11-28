@@ -1,0 +1,32 @@
+keys,en,uk
+UI_TOKENS,TOKENS:,ТОКЕНИ:
+UI_MENU_NEW_GAME,New Game,Нова гра
+UI_MENU_CONTINUE,Continue,Продовжити
+UI_MENU_OPTIONS,Options,Налаштування
+UI_MENU_CREDITS,Credits,Автори
+UI_MENU_QUIT,Quit,Вийти
+UI_MENU_DEBUG,Debug,Debug
+UI_MENU_BACK,Back,Назад
+UI_COMING_SOON,Coming soon,Незабаром
+UI_OPTIONS_SFX,SFX,Звуки
+UI_OPTIONS_MUSIC,Music,Музика
+UI_OPTIONS_FLAGS,Flags,Прапорці
+UI_OPTIONS_DISPLAY,Display,Екран
+UI_OPTIONS_AUDIO,Audio,Аудіо
+UI_OPTIONS_RESOLUTION,Resolution,Роздільна здатність
+UI_OPTIONS_FULLSCREEN,Fullscreen,Повний екран
+CUT_1_LITTER_BOX_9000,LITTER BOX 9000,LITTER BOX 9000
+CUT_2_CLEAR_FLOOR,CLEAR FLOOR,CLEAR FLOOR
+CUT_3_OPEN_INTAKE,OPEN INTAKE,OPEN INTAKE
+CUT_4_PERFECT_BALANCE,PERFECT BALANCE,PERFECT BALANCE
+CUT_5_CONFESSION,The confession,Зізнання
+CUT_6_FINALE,Finale,Фінал
+CUT_7_SECRET_SHOT,The secret shot,Таємний кадр
+MGMT_POO_PLEASE,"POO, PLEASE.","POO, PLEASE."
+MGMT_SHIFT_ONE_BEGINS,SHIFT ONE BEGINS.,ЗМІНА ПЕРША ПОЧИНАЄТЬСЯ.
+MGMT_THANK_YOU,THANK YOU FOR YOUR CONTRIBUTION.,ДЯКУЄМО ЗА ВНЕСОК.
+MGMT_NO_ACTION,NO ACTION IS REQUIRED.,ДІЙ НЕ ПОТРІБНО.
+MGMT_1_1,pick it up! shake it! put it in the box!,
+MGMT_1_10,"THE WEIGHT OF YOUR WORK HAS BEEN ASSESSED BY MANAGEMENT. PROMOTION.",
+PATCH_2_1,"Maintenance unit, Hall 14. I have been assigned to you.",
+PATCH_5_10,Take the cat.,

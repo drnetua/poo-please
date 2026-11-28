@@ -1,0 +1,68 @@
+extends Node3D
+## Fixed-workstation camera. Three stations (N/W/E); you turn between them.
+## Numbers are from design/room-feel.md and tunable here (feel, not balance).
+
+const FOV := 50.0
+const TURN_TIME := 0.55        ## seconds to swing between stations
+const FREE_LOOK_YAW := 5.0     ## degrees of drift toward the mouse
+const FREE_LOOK_PITCH := 2.0
+const FREE_LOOK_SPEED := 8.0
+const SHAKE_MAX_DEG := 0.9
+
+@onready var _camera: Camera3D = $Camera
+
+var current: int = GameEnums.Compass.N
+var busy := false
+var _stations := {}            ## compass side -> Transform3D
+var _base_basis: Basis
+var _shake := 0.0
+
+func _ready() -> void:
+    _camera.fov = FOV
+    for child in get_children():
+        if child is Marker3D and String(child.name).begins_with("Station_"):
+            var side := _side_from_name(String(child.name))
+            if side >= 0:
+                _stations[side] = child.transform
+    if _stations.has(current):
+        _camera.transform = _stations[current]
+    _base_basis = _camera.transform.basis
+
+## Swing to a station (GameEnums.Compass), eased, refused while busy (room-feel.md).
+func turn(to_side: int) -> void:
+    if busy or not _stations.has(to_side):
+        return
+    busy = true
+    current = to_side
+    var tw := create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+    tw.tween_property(_camera, "transform", _stations[to_side], TURN_TIME)
+    tw.finished.connect(func() -> void:
+        _base_basis = _camera.transform.basis
+        busy = false)
+
+func shake(strength: float) -> void:
+    _shake = clampf(strength, 0.0, 1.0)
+
+func _process(delta: float) -> void:
+    if busy:
+        return
+    _shake = maxf(0.0, _shake - delta * 2.0)
+    var size := Vector2(get_viewport().get_visible_rect().size)
+    if size.x <= 0.0 or size.y <= 0.0:
+        return
+    var off := (get_viewport().get_mouse_position() / size - Vector2(0.5, 0.5)) * 2.0
+    var drift := Basis.from_euler(Vector3(
+        deg_to_rad(-off.y * FREE_LOOK_PITCH),
+        deg_to_rad(-off.x * FREE_LOOK_YAW),
+        0.0))
+    var roll := Basis(Vector3.FORWARD, deg_to_rad(randf_range(-1.0, 1.0) * SHAKE_MAX_DEG * _shake))
+    var target := _base_basis * drift * roll
+    _camera.basis = _camera.basis.slerp(target, clampf(delta * FREE_LOOK_SPEED, 0.0, 1.0))
+
+func _side_from_name(n: String) -> int:
+    match n.trim_prefix("Station_"):
+        "N": return GameEnums.Compass.N
+        "E": return GameEnums.Compass.E
+        "S": return GameEnums.Compass.S
+        "W": return GameEnums.Compass.W
+        _: return -1

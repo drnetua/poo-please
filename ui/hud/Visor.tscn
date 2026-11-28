@@ -1,0 +1,16 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/visor.gd" id="1_visor"]
+
+[node name="Visor" type="CanvasLayer"]
+script = ExtResource("1_visor")
+visible = false
+
+[node name="Root" type="VBoxContainer" parent="."]
+
+[node name="Balance" type="Label" parent="Root"]
+text = "TOKENS: 0"
+
+[node name="Readings" type="Label" parent="Root"]
+
+[node name="Message" type="Label" parent="Root"]
