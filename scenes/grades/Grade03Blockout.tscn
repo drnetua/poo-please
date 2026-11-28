@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" path="res://scripts/gameplay/refinery/hopper.gd" id="hopper"]
 [ext_resource type="Script" path="res://scripts/gameplay/refinery/reactor.gd" id="reactor"]
-[ext_resource type="Script" path="res://scripts/gameplay/refinery/drag_dial.gd" id="dial"]
+[ext_resource type="Script" path="res://scripts/gameplay/drag_dial.gd" id="dial"]
 [ext_resource type="Script" path="res://scripts/gameplay/refinery/reactor_control.gd" id="control"]
 [ext_resource type="Script" path="res://scripts/gameplay/refinery/cell_line.gd" id="cells"]
 [ext_resource type="Script" path="res://scripts/gameplay/refinery/rack_station.gd" id="rack"]

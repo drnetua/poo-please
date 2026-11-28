@@ -1,5 +1,6 @@
 extends Node3D
-## A dial or wheel turned by dragging (the Refinery's resonance dial and feed wheel).
+## A dial or wheel turned by dragging (the Refinery's resonance dial and feed wheel,
+## the Assembly Works' balancer).
 ## Press on it and drag left/right: `value` runs 0..1 over DRAG_PIXELS. The child
 ## "Knob" turns through ANGLE across the sweep. Joins `group` so machines find it.
 

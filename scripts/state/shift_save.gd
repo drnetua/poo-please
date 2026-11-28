@@ -19,3 +19,7 @@ extends Resource
 @export var rack: PackedInt32Array = PackedInt32Array()          ## Refinery: cell classes.
 @export var cartridges: PackedFloat32Array = PackedFloat32Array() ## Refinery: [seed, purity] pairs.
 @export var hopper: int = 0                                      ## Refinery: crates waiting.
+## Assembly Works: cells packed as [charge, cls, defect, tested, checked] (GradeState.pack_cells).
+@export var cells: PackedFloat32Array = PackedFloat32Array()    ## On the rack (a held cell goes back here).
+@export var frame: PackedFloat32Array = PackedFloat32Array()    ## Slots in line order; charge -1 = empty.
+@export var tester: PackedFloat32Array = PackedFloat32Array()   ## The cell on the tester, if any.

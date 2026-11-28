@@ -53,3 +53,16 @@ func run(t: Callable) -> void:
     var r3 := GradeState.from_save(ref, g3.to_save())
     t.call(r3.rack == [2, 1, 0] and r3.cartridges.size() == 1 and is_equal_approx(r3.cartridges[0].purity, 0.7)
         and r3.hopper == 3 and r3.sealed.has(&"rack"), "Refinery rack, cartridges, hopper and seal round-trip")
+
+    var asm: GradeDef = load(GradeDef.PATH % 4)
+    var g4 := GradeState.new(asm)
+    g4.cells.append({"charge": 101.5, "cls": 2, "defect": true, "tested": true, "checked": false})
+    g4.held = {"charge": 90.0, "cls": 0, "defect": false, "tested": false, "checked": false}
+    g4.frame.assign([{"charge": 99.0, "cls": 1, "defect": false, "tested": true, "checked": true}, {}, {}, {}])
+    g4.tester = {"charge": 80.0, "cls": 1, "defect": false, "tested": true, "checked": false}
+    g4.stand = &"passed"
+    var r4 := GradeState.from_save(asm, g4.to_save())
+    t.call(r4.cells.size() == 2 and is_equal_approx(r4.cells[0].charge, 101.5) and r4.cells[0].defect and r4.cells[0].cls == 2
+        and r4.cells[1].charge == 90.0 and r4.held.is_empty(), "Assembly rack round-trips; a held cell goes back on it")
+    t.call(r4.frame.size() == 4 and r4.frame[0].checked and r4.frame[1].is_empty() and is_equal_approx(r4.tester.charge, 80.0)
+        and r4.stand == &"", "Assembly frame and tester round-trip; a battery at the stand comes back to N")

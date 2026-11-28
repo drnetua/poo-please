@@ -19,6 +19,11 @@ var dispatches := 0          ## Hall / Refinery: crates or racks dispatched this
 var rack: Array[int] = []    ## Refinery: classes of the cells on the rack (0 C, 1 B, 2 A).
 var cartridges: Array[Dictionary] = []   ## Refinery: run output waiting at E, {seed, purity}.
 var hopper := 0              ## Refinery: crates waiting in the hopper.
+var cells: Array[Dictionary] = []   ## Assembly: cells on the rack (AssemblyRules cell dicts).
+var frame: Array[Dictionary] = []   ## Assembly: the frame's slots in line order; {} = empty.
+var tester: Dictionary = {}         ## Assembly: the cell on the tester.
+var held: Dictionary = {}           ## Assembly: the cell in hand (saved back onto the rack).
+var stand := &""                    ## Assembly: "", testing, passed, sealed (not saved: back to N).
 
 ## Unsold product on hand (pieces in the box).
 var stock: int:
@@ -73,6 +78,9 @@ func to_save() -> ShiftSave:
     for c in cartridges:
         s.cartridges.append_array([c.seed, c.purity])
     s.hopper = hopper
+    s.cells = pack_cells(cells + ([held] if not held.is_empty() else []))
+    s.frame = pack_cells(frame)
+    s.tester = pack_cells([tester] if not tester.is_empty() else [])
     return s
 
 static func from_save(grade_def: GradeDef, s: ShiftSave) -> GradeState:
@@ -93,6 +101,10 @@ static func from_save(grade_def: GradeDef, s: ShiftSave) -> GradeState:
     for i in range(0, s.cartridges.size() - 1, 2):
         g.cartridges.append({"seed": s.cartridges[i], "purity": s.cartridges[i + 1]})
     g.hopper = s.hopper
+    g.cells.assign(unpack_cells(s.cells))
+    g.frame.assign(unpack_cells(s.frame))
+    var t := unpack_cells(s.tester)
+    g.tester = t[0] if not t.is_empty() else {}
     g.plans_issued = s.plans_issued
     g.plan_round = s.plan_round
     g.plan_units = s.plan_units
@@ -109,4 +121,25 @@ static func _unpack(packed: PackedFloat32Array) -> Array:
         p.contamination = packed[i + 1]
         p.volume = packed[i + 2]
         out.append(p)
+    return out
+
+## Assembly cells as [charge, cls, defect, tested, checked] quintuples; {} (an empty
+## frame slot) as charge -1.
+static func pack_cells(list: Array) -> PackedFloat32Array:
+    var out := PackedFloat32Array()
+    for c in list:
+        if c.is_empty():
+            out.append_array([-1.0, 0.0, 0.0, 0.0, 0.0])
+        else:
+            out.append_array([c.charge, c.cls, float(c.defect), float(c.tested), float(c.checked)])
+    return out
+
+static func unpack_cells(packed: PackedFloat32Array) -> Array:
+    var out := []
+    for i in range(0, packed.size() - 4, 5):
+        if packed[i] < 0.0:
+            out.append({})
+        else:
+            out.append({"charge": packed[i], "cls": int(packed[i + 1]), "defect": packed[i + 2] > 0.5,
+                "tested": packed[i + 3] > 0.5, "checked": packed[i + 4] > 0.5})
     return out
