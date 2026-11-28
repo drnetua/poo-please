@@ -73,7 +73,11 @@ func run(t: Callable) -> void:
     g5.links_on = {&"road_n": true, &"lane_s": false}
     g5.shipments.append({"roads": [&"road_n"], "seas": [&"lane_n"], "count": 6, "pay": 20.0, "trucks": 1,
         "road": 6.0, "port": 3.0, "sea": 12.0, "t": 4.5, "paid": false})
+    g5.disruptions.append({"kind": &"storm", "target": &"lane_n", "warn": 0.0, "left": 12.0})
+    g5.delivered = 42
     var r5 := GradeState.from_save(planet, g5.to_save())
+    t.call(r5.disruptions.size() == 1 and r5.disruptions[0].target == &"lane_n" and r5.disruptions[0].left == 12.0
+        and r5.delivered == 42, "Planet disruptions and the delivered count round-trip")
     t.call(r5.waiting == 7 and r5.links_on.get(&"road_n", false) and not r5.links_on.get(&"lane_s", false),
         "Planet waiting cargo and lit links round-trip")
     t.call(r5.shipments.size() == 1 and r5.shipments[0].t == 4.5 and r5.shipments[0].roads == [&"road_n"]

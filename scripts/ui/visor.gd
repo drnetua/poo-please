@@ -12,9 +12,15 @@ extends CanvasLayer
 @onready var _status: Label = $Root/Status
 @onready var _message: Label = $Root/Message
 
+var balance_text := ""   ## When set, shown in place of the balance (FINAL ACCELERATION's spin).
+
 func _process(_delta: float) -> void:
     if visible and Game.shift != null:
         show_balance(Game.shift.tokens)
+
+## The balance label (the finale pushes in on it).
+func balance_label() -> Label:
+    return _balance
 
 func set_hud_visible(on: bool) -> void:
     visible = on
@@ -40,7 +46,7 @@ func put_on() -> void:
     $Root.visible = true
 
 func show_balance(tokens: float) -> void:
-    _balance.text = "%s %s" % [tr("UI_TOKENS"), NumberFormat.short(tokens)]
+    _balance.text = "%s %s" % [tr("UI_TOKENS"), balance_text if balance_text != "" else NumberFormat.short(tokens)]
 
 func show_box_monitor(on: bool, count: int, capacity: int) -> void:
     _box_row.visible = on

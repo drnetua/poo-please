@@ -4,14 +4,16 @@ extends Node3D
 ## the Assembly Works arrive at `inflow` per minute up to `works_storage` (the flow
 ## waits, nothing is lost) and show as a count at the Works. The current route
 ## (PlanetRules.route, the fastest chain of lit links) is drawn bright; every shipment
-## under way is a cargo marker moving along its links. Visor: the route, LINKS BUSY
-## (a lit route whose links are full) or NO ROUTE,
+## under way is a cargo marker moving along its links (it stands still while a
+## disruption stops it); closed links show red. Visor: the route, LINKS BUSY
+## (a lit route whose links are full), ROUTE CLOSED (a disruption) or NO ROUTE,
 ## the waiting count, and with route hints the hovered link's time and cost.
 
 const MARKER_COLOR := Color(1.0, 0.55, 0.2)
 
 var route: Array = []
 var hovered: Node
+var dimmed := false
 var _g: Node
 var _due := 0.0
 var _links := {}
@@ -32,7 +34,9 @@ func status_lines() -> Array[String]:
     var s: GradeState = _g.shift
     var out: Array[String] = [tr("UI_WAITING").format({"n": s.waiting, "cap": int(GradeRules.value(s, &"works_storage", 24.0))})]
     if route.is_empty():
-        out.append(tr("UI_ROUTE_BUSY" if not PlanetRules.route(links(), s, false).is_empty() else "UI_NO_ROUTE"))
+        var lit := PlanetRules.route(links(), s, false)
+        var shut := PlanetNetwork.closed_links(links(), s)
+        out.append(tr("UI_NO_ROUTE" if lit.is_empty() else ("UI_ROUTE_CLOSED" if lit.any(func(l: Dictionary) -> bool: return shut.has(l.id)) else "UI_ROUTE_BUSY")))
     else:
         out.append(tr("UI_ROUTE").format({"route": route_names(route), "time": roundi(PlanetRules.route_time(route, s)),
             "cost": roundi(PlanetRules.route_cost(route))}))
@@ -62,8 +66,10 @@ func _process(_delta: float) -> void:
         return
     route = PlanetRules.route(links(), _g.shift)
     var on := route.map(func(l: Dictionary) -> StringName: return l.id)
+    var shut := PlanetNetwork.closed_links(links(), _g.shift)
     for id in _links:
         _links[id].on_route = id in on
+        _links[id].closed = shut.has(id)
     $Places/works/Count.text = str(_g.shift.waiting)
     _draw_markers()
 
@@ -89,10 +95,10 @@ func _where(sh: Dictionary) -> Vector3:
 func _along(ids: Array, f: float) -> Vector3:
     var pts: Array[Vector3] = []
     for id in ids:
-        var d: Dictionary = _links[id].data()
-        if pts.is_empty():
-            pts.append($Places.get_node(String(d.from)).position)
-        pts.append($Places.get_node(String(d.to)).position)
+        var way: Array[Vector3] = _links[id].points()
+        if not pts.is_empty():
+            way.pop_front()
+        pts.append_array(way)
     var total := 0.0
     for i in pts.size() - 1:
         total += pts[i].distance_to(pts[i + 1])
@@ -117,3 +123,10 @@ func _new_marker() -> MeshInstance3D:
     m.mesh = s
     $Markers.add_child(m)
     return m
+
+## The confession: the board dims by itself, every link going dark (and lights
+## again after).
+func dim(on: bool) -> void:
+    dimmed = on
+    var mat: StandardMaterial3D = $Sea.mesh.material
+    create_tween().tween_property(mat, "emission_energy_multiplier", 0.05 if on else 0.4, 1.5)

@@ -10,6 +10,8 @@
 [ext_resource type="PackedScene" path="res://scenes/grades/Grade05Blockout.tscn" id="8_blockout"]
 [ext_resource type="Script" path="res://scripts/defs/stat_effect.gd" id="9_effect"]
 [ext_resource type="Resource" path="res://data/cutscenes/cutscene_07.tres" id="10_secret"]
+[ext_resource type="Script" path="res://scripts/defs/plan_def.gd" id="11_plan"]
+[ext_resource type="Script" path="res://scripts/systems/planet_offline.gd" id="12_offline"]
 
 [sub_resource type="Resource" id="product"]
 script = ExtResource("2_product")
@@ -22,6 +24,24 @@ inflow = 10.0
 quality = 0.5
 quality_spread = 0.2
 contamination = 0.0
+
+[sub_resource type="Resource" id="plan_0"]
+script = ExtResource("11_plan")
+title = "UI_PLAN_STANDARD"
+units = 60
+bonus = 60.0
+
+[sub_resource type="Resource" id="plan_1"]
+script = ExtResource("11_plan")
+title = "UI_PLAN_EXTRA"
+units = 150
+bonus = 150.0
+
+[sub_resource type="Resource" id="plan_2"]
+script = ExtResource("11_plan")
+title = "UI_PLAN_OVERTIME"
+units = 300
+bonus = 300.0
 
 [sub_resource type="Resource" id="room_n"]
 script = ExtResource("4_room")
@@ -51,7 +71,7 @@ mode = 0
 script = ExtResource("5_upgrade")
 id = &"second_truck"
 title = "UPG_SECOND_TRUCK"
-cost = 33.0
+cost = 16.0
 description = "UPG_SECOND_TRUCK_DESC"
 effects = Array[ExtResource("9_effect")]([SubResource("second_truck_e0")])
 
@@ -65,9 +85,51 @@ mode = 2
 script = ExtResource("5_upgrade")
 id = &"faster_trucks"
 title = "UPG_FASTER_TRUCKS"
-cost = 77.0
+cost = 38.0
 description = "UPG_FASTER_TRUCKS_DESC"
 effects = Array[ExtResource("9_effect")]([SubResource("faster_trucks_e0")])
+
+[sub_resource type="Resource" id="truck_convoy_e0"]
+script = ExtResource("9_effect")
+stat = &"trucks"
+value = 4.0
+mode = 0
+
+[sub_resource type="Resource" id="truck_convoy"]
+script = ExtResource("5_upgrade")
+id = &"truck_convoy"
+title = "UPG_TRUCK_CONVOY"
+cost = 103.0
+description = "UPG_TRUCK_CONVOY_DESC"
+effects = Array[ExtResource("9_effect")]([SubResource("truck_convoy_e0")])
+
+[sub_resource type="Resource" id="heavy_trucks_e0"]
+script = ExtResource("9_effect")
+stat = &"truck_cap"
+value = 10.0
+mode = 0
+
+[sub_resource type="Resource" id="heavy_trucks"]
+script = ExtResource("5_upgrade")
+id = &"heavy_trucks"
+title = "UPG_HEAVY_TRUCKS"
+cost = 189.0
+description = "UPG_HEAVY_TRUCKS_DESC"
+effects = Array[ExtResource("9_effect")]([SubResource("heavy_trucks_e0")])
+
+[sub_resource type="Resource" id="automated_convoys_e0"]
+script = ExtResource("9_effect")
+stat = &"auto_dispatch"
+value = 1.0
+mode = 0
+
+[sub_resource type="Resource" id="automated_convoys"]
+script = ExtResource("5_upgrade")
+id = &"automated_convoys"
+title = "UPG_AUTOMATED_CONVOYS"
+cost = 243.0
+description = "UPG_AUTOMATED_CONVOYS_DESC"
+effects = Array[ExtResource("9_effect")]([SubResource("automated_convoys_e0")])
 
 [sub_resource type="Resource" id="faster_cranes_e0"]
 script = ExtResource("9_effect")
@@ -79,9 +141,51 @@ mode = 2
 script = ExtResource("5_upgrade")
 id = &"faster_cranes"
 title = "UPG_FASTER_CRANES"
-cost = 28.0
+cost = 14.0
 description = "UPG_FASTER_CRANES_DESC"
 effects = Array[ExtResource("9_effect")]([SubResource("faster_cranes_e0")])
+
+[sub_resource type="Resource" id="second_berth_e0"]
+script = ExtResource("9_effect")
+stat = &"lane_cap"
+value = 1.0
+mode = 1
+
+[sub_resource type="Resource" id="second_berth"]
+script = ExtResource("5_upgrade")
+id = &"second_berth"
+title = "UPG_SECOND_BERTH"
+cost = 81.0
+description = "UPG_SECOND_BERTH_DESC"
+effects = Array[ExtResource("9_effect")]([SubResource("second_berth_e0")])
+
+[sub_resource type="Resource" id="crane_line_e0"]
+script = ExtResource("9_effect")
+stat = &"port_time"
+value = 0.5
+mode = 2
+
+[sub_resource type="Resource" id="crane_line"]
+script = ExtResource("5_upgrade")
+id = &"crane_line"
+title = "UPG_CRANE_LINE"
+cost = 122.0
+description = "UPG_CRANE_LINE_DESC"
+effects = Array[ExtResource("9_effect")]([SubResource("crane_line_e0")])
+
+[sub_resource type="Resource" id="automated_transfer_e0"]
+script = ExtResource("9_effect")
+stat = &"port_time"
+value = 0.4
+mode = 2
+
+[sub_resource type="Resource" id="automated_transfer"]
+script = ExtResource("5_upgrade")
+id = &"automated_transfer"
+title = "UPG_AUTOMATED_TRANSFER"
+cost = 216.0
+description = "UPG_AUTOMATED_TRANSFER_DESC"
+effects = Array[ExtResource("9_effect")]([SubResource("automated_transfer_e0")])
 
 [sub_resource type="Resource" id="larger_ship_e0"]
 script = ExtResource("9_effect")
@@ -93,7 +197,7 @@ mode = 0
 script = ExtResource("5_upgrade")
 id = &"larger_ship"
 title = "UPG_LARGER_SHIP"
-cost = 88.0
+cost = 43.0
 description = "UPG_LARGER_SHIP_DESC"
 effects = Array[ExtResource("9_effect")]([SubResource("larger_ship_e0")])
 
@@ -107,9 +211,65 @@ mode = 2
 script = ExtResource("5_upgrade")
 id = &"faster_ships"
 title = "UPG_FASTER_SHIPS"
-cost = 121.0
+cost = 59.0
 description = "UPG_FASTER_SHIPS_DESC"
 effects = Array[ExtResource("9_effect")]([SubResource("faster_ships_e0")])
+
+[sub_resource type="Resource" id="second_ship_e0"]
+script = ExtResource("9_effect")
+stat = &"ships"
+value = 2.0
+mode = 0
+
+[sub_resource type="Resource" id="second_ship"]
+script = ExtResource("5_upgrade")
+id = &"second_ship"
+title = "UPG_SECOND_SHIP"
+cost = 108.0
+description = "UPG_SECOND_SHIP_DESC"
+effects = Array[ExtResource("9_effect")]([SubResource("second_ship_e0")])
+
+[sub_resource type="Resource" id="storm_hulls_e0"]
+script = ExtResource("9_effect")
+stat = &"disruption_rate"
+value = 0.6
+mode = 2
+
+[sub_resource type="Resource" id="storm_hulls"]
+script = ExtResource("5_upgrade")
+id = &"storm_hulls"
+title = "UPG_STORM_HULLS"
+cost = 176.0
+description = "UPG_STORM_HULLS_DESC"
+effects = Array[ExtResource("9_effect")]([SubResource("storm_hulls_e0")])
+
+[sub_resource type="Resource" id="cargo_liner_e0"]
+script = ExtResource("9_effect")
+stat = &"ship_cap"
+value = 48.0
+mode = 0
+
+[sub_resource type="Resource" id="cargo_liner"]
+script = ExtResource("5_upgrade")
+id = &"cargo_liner"
+title = "UPG_CARGO_LINER"
+cost = 270.0
+description = "UPG_CARGO_LINER_DESC"
+effects = Array[ExtResource("9_effect")]([SubResource("cargo_liner_e0")])
+
+[sub_resource type="Resource" id="ship_convoy_e0"]
+script = ExtResource("9_effect")
+stat = &"ships"
+value = 3.0
+mode = 0
+
+[sub_resource type="Resource" id="ship_convoy"]
+script = ExtResource("5_upgrade")
+id = &"ship_convoy"
+title = "UPG_SHIP_CONVOY"
+cost = 378.0
+description = "UPG_SHIP_CONVOY_DESC"
+effects = Array[ExtResource("9_effect")]([SubResource("ship_convoy_e0")])
 
 [sub_resource type="Resource" id="works_yard_e0"]
 script = ExtResource("9_effect")
@@ -127,9 +287,77 @@ mode = 2
 script = ExtResource("5_upgrade")
 id = &"works_yard"
 title = "UPG_WORKS_YARD"
-cost = 55.0
+cost = 27.0
 description = "UPG_WORKS_YARD_DESC"
 effects = Array[ExtResource("9_effect")]([SubResource("works_yard_e0"), SubResource("works_yard_e1")])
+
+[sub_resource type="Resource" id="second_works_e0"]
+script = ExtResource("9_effect")
+stat = &"inflow"
+value = 1.6
+mode = 2
+
+[sub_resource type="Resource" id="second_works_e1"]
+script = ExtResource("9_effect")
+stat = &"quota"
+value = 1.5
+mode = 2
+
+[sub_resource type="Resource" id="second_works"]
+script = ExtResource("5_upgrade")
+id = &"second_works"
+title = "UPG_SECOND_WORKS"
+cost = 70.0
+description = "UPG_SECOND_WORKS_DESC"
+effects = Array[ExtResource("9_effect")]([SubResource("second_works_e0"), SubResource("second_works_e1")])
+
+[sub_resource type="Resource" id="large_hubs_e0"]
+script = ExtResource("9_effect")
+stat = &"works_storage"
+value = 96.0
+mode = 0
+
+[sub_resource type="Resource" id="large_hubs_e1"]
+script = ExtResource("9_effect")
+stat = &"inflow"
+value = 1.3
+mode = 2
+
+[sub_resource type="Resource" id="large_hubs"]
+script = ExtResource("5_upgrade")
+id = &"large_hubs"
+title = "UPG_LARGE_HUBS"
+cost = 162.0
+description = "UPG_LARGE_HUBS_DESC"
+effects = Array[ExtResource("9_effect")]([SubResource("large_hubs_e0"), SubResource("large_hubs_e1")])
+
+[sub_resource type="Resource" id="port_buffer_e0"]
+script = ExtResource("9_effect")
+stat = &"disruption_time"
+value = 0.6
+mode = 2
+
+[sub_resource type="Resource" id="port_buffer"]
+script = ExtResource("5_upgrade")
+id = &"port_buffer"
+title = "UPG_PORT_BUFFER"
+cost = 202.0
+description = "UPG_PORT_BUFFER_DESC"
+effects = Array[ExtResource("9_effect")]([SubResource("port_buffer_e0")])
+
+[sub_resource type="Resource" id="auto_allocation_e0"]
+script = ExtResource("9_effect")
+stat = &"battery_value"
+value = 2.0
+mode = 1
+
+[sub_resource type="Resource" id="auto_allocation"]
+script = ExtResource("5_upgrade")
+id = &"auto_allocation"
+title = "UPG_AUTO_ALLOCATION"
+cost = 297.0
+description = "UPG_AUTO_ALLOCATION_DESC"
+effects = Array[ExtResource("9_effect")]([SubResource("auto_allocation_e0")])
 
 [sub_resource type="Resource" id="coast_road_e0"]
 script = ExtResource("9_effect")
@@ -141,9 +369,37 @@ mode = 0
 script = ExtResource("5_upgrade")
 id = &"coast_road"
 title = "UPG_COAST_ROAD"
-cost = 66.0
+cost = 32.0
 description = "UPG_COAST_ROAD_DESC"
 effects = Array[ExtResource("9_effect")]([SubResource("coast_road_e0")])
+
+[sub_resource type="Resource" id="harbor_road_e0"]
+script = ExtResource("9_effect")
+stat = &"routes"
+value = 2.0
+mode = 0
+
+[sub_resource type="Resource" id="harbor_road"]
+script = ExtResource("5_upgrade")
+id = &"harbor_road"
+title = "UPG_HARBOR_ROAD"
+cost = 135.0
+description = "UPG_HARBOR_ROAD_DESC"
+effects = Array[ExtResource("9_effect")]([SubResource("harbor_road_e0")])
+
+[sub_resource type="Resource" id="southern_lane_e0"]
+script = ExtResource("9_effect")
+stat = &"routes"
+value = 3.0
+mode = 0
+
+[sub_resource type="Resource" id="southern_lane"]
+script = ExtResource("5_upgrade")
+id = &"southern_lane"
+title = "UPG_SOUTHERN_LANE"
+cost = 243.0
+description = "UPG_SOUTHERN_LANE_DESC"
+effects = Array[ExtResource("9_effect")]([SubResource("southern_lane_e0")])
 
 [sub_resource type="Resource" id="route_hints_e0"]
 script = ExtResource("9_effect")
@@ -155,15 +411,169 @@ mode = 0
 script = ExtResource("5_upgrade")
 id = &"route_hints"
 title = "UPG_ROUTE_HINTS"
-cost = 16.0
+cost = 8.0
 description = "UPG_ROUTE_HINTS_DESC"
 effects = Array[ExtResource("9_effect")]([SubResource("route_hints_e0")])
+
+[sub_resource type="Resource" id="auto_routing_e0"]
+script = ExtResource("9_effect")
+stat = &"auto_route"
+value = 1.0
+mode = 0
+
+[sub_resource type="Resource" id="auto_routing"]
+script = ExtResource("5_upgrade")
+id = &"auto_routing"
+title = "UPG_AUTO_ROUTING"
+cost = 94.0
+description = "UPG_AUTO_ROUTING_DESC"
+effects = Array[ExtResource("9_effect")]([SubResource("auto_routing_e0")])
+
+[sub_resource type="Resource" id="radio_net_e0"]
+script = ExtResource("9_effect")
+stat = &"auto_route_delay"
+value = 0.4
+mode = 2
+
+[sub_resource type="Resource" id="radio_net"]
+script = ExtResource("5_upgrade")
+id = &"radio_net"
+title = "UPG_RADIO_NET"
+cost = 148.0
+description = "UPG_RADIO_NET_DESC"
+effects = Array[ExtResource("9_effect")]([SubResource("radio_net_e0")])
+
+[sub_resource type="Resource" id="predictive_planning_e0"]
+script = ExtResource("9_effect")
+stat = &"predictive"
+value = 1.0
+mode = 0
+
+[sub_resource type="Resource" id="predictive_planning"]
+script = ExtResource("5_upgrade")
+id = &"predictive_planning"
+title = "UPG_PREDICTIVE_PLANNING"
+cost = 230.0
+description = "UPG_PREDICTIVE_PLANNING_DESC"
+effects = Array[ExtResource("9_effect")]([SubResource("predictive_planning_e0")])
+
+[sub_resource type="Resource" id="express_contracts_e0"]
+script = ExtResource("9_effect")
+stat = &"battery_value"
+value = 3.0
+mode = 1
+
+[sub_resource type="Resource" id="express_contracts"]
+script = ExtResource("5_upgrade")
+id = &"express_contracts"
+title = "UPG_EXPRESS_CONTRACTS"
+cost = 351.0
+description = "UPG_EXPRESS_CONTRACTS_DESC"
+effects = Array[ExtResource("9_effect")]([SubResource("express_contracts_e0")])
+
+[sub_resource type="Resource" id="patch_mechanic_e0"]
+script = ExtResource("9_effect")
+stat = &"repair_time"
+value = 0.5
+mode = 2
+
+[sub_resource type="Resource" id="patch_mechanic"]
+script = ExtResource("5_upgrade")
+id = &"patch_mechanic"
+title = "UPG_PATCH_MECHANIC"
+cost = 32.0
+description = "UPG_PATCH_MECHANIC_DESC"
+effects = Array[ExtResource("9_effect")]([SubResource("patch_mechanic_e0")])
+
+[sub_resource type="Resource" id="patch_watch_e0"]
+script = ExtResource("9_effect")
+stat = &"patch_auto"
+value = 1.0
+mode = 0
+
+[sub_resource type="Resource" id="patch_watch"]
+script = ExtResource("5_upgrade")
+id = &"patch_watch"
+title = "UPG_PATCH_WATCH"
+cost = 68.0
+description = "UPG_PATCH_WATCH_DESC"
+effects = Array[ExtResource("9_effect")]([SubResource("patch_watch_e0")])
+
+[sub_resource type="Resource" id="patch_weather_e0"]
+script = ExtResource("9_effect")
+stat = &"forecast"
+value = 1.0
+mode = 0
+
+[sub_resource type="Resource" id="patch_weather"]
+script = ExtResource("5_upgrade")
+id = &"patch_weather"
+title = "UPG_PATCH_WEATHER"
+cost = 89.0
+description = "UPG_PATCH_WEATHER_DESC"
+effects = Array[ExtResource("9_effect")]([SubResource("patch_weather_e0")])
+
+[sub_resource type="Resource" id="patch_summary_e0"]
+script = ExtResource("9_effect")
+stat = &"summary"
+value = 1.0
+mode = 0
+
+[sub_resource type="Resource" id="patch_summary"]
+script = ExtResource("5_upgrade")
+id = &"patch_summary"
+title = "UPG_PATCH_SUMMARY"
+cost = 113.0
+description = "UPG_PATCH_SUMMARY_DESC"
+effects = Array[ExtResource("9_effect")]([SubResource("patch_summary_e0")])
+
+[sub_resource type="Resource" id="patch_observation_e0"]
+script = ExtResource("9_effect")
+stat = &"observation"
+value = 1.0
+mode = 0
+
+[sub_resource type="Resource" id="patch_observation"]
+script = ExtResource("5_upgrade")
+id = &"patch_observation"
+title = "UPG_PATCH_OBSERVATION"
+cost = 189.0
+description = "UPG_PATCH_OBSERVATION_DESC"
+effects = Array[ExtResource("9_effect")]([SubResource("patch_observation_e0")])
+
+[sub_resource type="Resource" id="patch_log_e0"]
+script = ExtResource("9_effect")
+stat = &"hand_log"
+value = 1.0
+mode = 0
+
+[sub_resource type="Resource" id="patch_log"]
+script = ExtResource("5_upgrade")
+id = &"patch_log"
+title = "UPG_PATCH_LOG"
+cost = 270.0
+description = "UPG_PATCH_LOG_DESC"
+effects = Array[ExtResource("9_effect")]([SubResource("patch_log_e0")])
+
+[sub_resource type="Resource" id="patch_honest_forecast_e0"]
+script = ExtResource("9_effect")
+stat = &"honest_forecast"
+value = 1.0
+mode = 0
+
+[sub_resource type="Resource" id="patch_honest_forecast"]
+script = ExtResource("5_upgrade")
+id = &"patch_honest_forecast"
+title = "UPG_PATCH_HONEST_FORECAST"
+cost = 351.0
+description = "UPG_PATCH_HONEST_FORECAST_DESC"
+effects = Array[ExtResource("9_effect")]([SubResource("patch_honest_forecast_e0")])
 
 [sub_resource type="Resource" id="final_acceleration"]
 script = ExtResource("5_upgrade")
 id = &"final_acceleration"
 title = "UPG_FINAL_ACCELERATION"
-cost = 660.0
+cost = 1620.0
 description = "UPG_FINAL_ACCELERATION_DESC"
 is_key = true
 effects = Array[ExtResource("9_effect")]([])
@@ -171,37 +581,65 @@ effects = Array[ExtResource("9_effect")]([])
 [sub_resource type="Resource" id="branch_0"]
 script = ExtResource("6_branch")
 title = "Land"
-steps = Array[ExtResource("5_upgrade")]([SubResource("second_truck"), SubResource("faster_trucks")])
+steps = Array[ExtResource("5_upgrade")]([SubResource("second_truck"), SubResource("faster_trucks"), SubResource("truck_convoy"), SubResource("heavy_trucks"), SubResource("automated_convoys")])
+opens_on = ""
+closes_on = ""
 
 [sub_resource type="Resource" id="branch_1"]
 script = ExtResource("6_branch")
 title = "Ports"
-steps = Array[ExtResource("5_upgrade")]([SubResource("faster_cranes")])
+steps = Array[ExtResource("5_upgrade")]([SubResource("faster_cranes"), SubResource("second_berth"), SubResource("crane_line"), SubResource("automated_transfer")])
+opens_on = ""
+closes_on = ""
 
 [sub_resource type="Resource" id="branch_2"]
 script = ExtResource("6_branch")
 title = "Fleet"
-steps = Array[ExtResource("5_upgrade")]([SubResource("larger_ship"), SubResource("faster_ships")])
+steps = Array[ExtResource("5_upgrade")]([SubResource("larger_ship"), SubResource("faster_ships"), SubResource("second_ship"), SubResource("storm_hulls"), SubResource("cargo_liner"), SubResource("ship_convoy")])
+opens_on = ""
+closes_on = ""
 
 [sub_resource type="Resource" id="branch_3"]
 script = ExtResource("6_branch")
 title = "Storage"
-steps = Array[ExtResource("5_upgrade")]([SubResource("works_yard")])
+steps = Array[ExtResource("5_upgrade")]([SubResource("works_yard"), SubResource("second_works"), SubResource("large_hubs"), SubResource("port_buffer"), SubResource("auto_allocation")])
+opens_on = ""
+closes_on = ""
 
 [sub_resource type="Resource" id="branch_4"]
 script = ExtResource("6_branch")
 title = "Routes"
-steps = Array[ExtResource("5_upgrade")]([SubResource("coast_road")])
+steps = Array[ExtResource("5_upgrade")]([SubResource("coast_road"), SubResource("harbor_road"), SubResource("southern_lane")])
+opens_on = ""
+closes_on = ""
 
 [sub_resource type="Resource" id="branch_5"]
 script = ExtResource("6_branch")
 title = "Dispatch room"
-steps = Array[ExtResource("5_upgrade")]([SubResource("route_hints")])
+steps = Array[ExtResource("5_upgrade")]([SubResource("route_hints"), SubResource("auto_routing"), SubResource("radio_net"), SubResource("predictive_planning"), SubResource("express_contracts")])
+opens_on = ""
+closes_on = ""
 
 [sub_resource type="Resource" id="branch_6"]
 script = ExtResource("6_branch")
+title = "PATCH (network)"
+steps = Array[ExtResource("5_upgrade")]([SubResource("patch_mechanic"), SubResource("patch_watch"), SubResource("patch_weather"), SubResource("patch_summary")])
+opens_on = ""
+closes_on = "confession"
+
+[sub_resource type="Resource" id="branch_7"]
+script = ExtResource("6_branch")
+title = "PATCH (alone)"
+steps = Array[ExtResource("5_upgrade")]([SubResource("patch_observation"), SubResource("patch_log"), SubResource("patch_honest_forecast")])
+opens_on = "confession"
+closes_on = ""
+
+[sub_resource type="Resource" id="branch_8"]
+script = ExtResource("6_branch")
 title = "Final"
 steps = Array[ExtResource("5_upgrade")]([SubResource("final_acceleration")])
+opens_on = ""
+closes_on = ""
 
 [resource]
 script = ExtResource("1_script")
@@ -212,7 +650,7 @@ scale = 1.0
 product = SubResource("product")
 source = SubResource("source")
 rooms = Array[ExtResource("4_room")]([SubResource("room_n"), SubResource("room_e"), SubResource("room_w")])
-branches = Array[ExtResource("6_branch")]([SubResource("branch_0"), SubResource("branch_1"), SubResource("branch_2"), SubResource("branch_3"), SubResource("branch_4"), SubResource("branch_5"), SubResource("branch_6")])
+branches = Array[ExtResource("6_branch")]([SubResource("branch_0"), SubResource("branch_1"), SubResource("branch_2"), SubResource("branch_3"), SubResource("branch_4"), SubResource("branch_5"), SubResource("branch_6"), SubResource("branch_7"), SubResource("branch_8")])
 key_upgrade = SubResource("final_acceleration")
 classification = "waste"
 blockout_scene = ExtResource("8_blockout")
@@ -220,14 +658,35 @@ handin_seconds = 1.5
 cutscene = ExtResource("7_cut")
 secret_cutscene = ExtResource("10_secret")
 beats = {
+"bought_auto_routing": PackedStringArray("PATCH_5_4_1", "PATCH_5_4_2", "PATCH_5_4_3"),
+"bought_patch_honest_forecast": PackedStringArray("MGMT_5_5_1", "PATCH_5_8_1", "PATCH_5_8_2", "PATCH_5_8_3"),
+"bought_second_works": PackedStringArray("MGMT_5_3_1", "MGMT_5_3_2", "PATCH_5_3_1", "PATCH_5_3_2"),
+"confession": PackedStringArray("PATCH_5_5_1", "PATCH_5_5_2", "PATCH_5_5_3", "PATCH_5_5_4", "PATCH_5_5_5", "PATCH_5_5_6", "PATCH_5_5_7", "PATCH_5_5_8", "PATCH_5_5_9", "PATCH_5_5_10", "PATCH_5_5_11", "MGMT_5_4_1", "MGMT_5_4_2", "MGMT_5_4_3"),
 "first_delivery": PackedStringArray("MGMT_5_2_1", "MGMT_5_2_2", "PATCH_5_2_1", "PATCH_5_2_2", "PATCH_5_2_3"),
-"key_bought": PackedStringArray("MGMT_5_6_1", "MGMT_5_6_2"),
+"honest_forecast": PackedStringArray("PATCH_5_7_1", "PATCH_5_7_2", "PATCH_5_7_3"),
+"key_bought": PackedStringArray("MGMT_5_A1"),
 "start": PackedStringArray("MGMT_5_1_1", "MGMT_5_1_2", "MGMT_PATH", "PATCH_5_1_1", "PATCH_5_1_2")
 }
 music = &"music_planet"
+plans = Array[ExtResource("11_plan")]([SubResource("plan_0"), SubResource("plan_1"), SubResource("plan_2")])
+plan_growth = 2.0
+offline_model = ExtResource("12_offline")
 base_stats = {
+"auto_route_delay": 6.0,
 "battery_value": 5.0,
+"confession_at": 22.0,
+"disruption_rate": 0.6,
+"disruption_time": 25.0,
+"fault_chance": 0.04,
+"forecast_lead": 20.0,
+"honest_lead": 10.0,
+"lane_cap": 0.0,
+"manual_bonus": 0.1,
+"manual_clear": 0.1,
+"max_disruptions": 1.0,
+"observation_lead": 4.0,
 "port_time": 3.0,
+"repair_time": 8.0,
 "route_hints": 0.0,
 "routes": 0.0,
 "ship_cap": 12.0,

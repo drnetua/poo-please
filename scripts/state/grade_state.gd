@@ -27,6 +27,9 @@ var stand := &""                    ## Assembly: "", testing, passed, sealed (no
 var waiting := 0                    ## Planet: batteries waiting at the Works.
 var links_on: Dictionary = {}       ## Planet: board link id -> true when its switch is lit.
 var shipments: Array[Dictionary] = []   ## Planet: shipments under way (PlanetRules shipment dicts).
+var disruptions: Array[Dictionary] = []  ## Planet: storms, road works, congested ports (PlanetNetwork).
+var delivered := 0                       ## Planet: batteries delivered this shift.
+var broken := &""                        ## Planet: truck, ship or crane down (not saved: fixed on resume).
 
 ## Unsold product on hand (pieces in the box).
 var stock: int:
@@ -90,6 +93,9 @@ func to_save() -> ShiftSave:
             s.links_on.append(String(id))
     for sh in shipments:
         s.shipments.append(sh.duplicate(true))
+    for d in disruptions:
+        s.disruptions.append(d.duplicate(true))
+    s.delivered = delivered
     return s
 
 static func from_save(grade_def: GradeDef, s: ShiftSave) -> GradeState:
@@ -119,6 +125,9 @@ static func from_save(grade_def: GradeDef, s: ShiftSave) -> GradeState:
         g.links_on[StringName(id)] = true
     for sh in s.shipments:
         g.shipments.append(sh.duplicate(true))
+    for d in s.disruptions:
+        g.disruptions.append(d.duplicate(true))
+    g.delivered = s.delivered
     g.plans_issued = s.plans_issued
     g.plan_round = s.plan_round
     g.plan_units = s.plan_units

@@ -7,6 +7,8 @@ extends Node
 ## status lines of nodes in the "status_lines" group, and runs the key-upgrade ending
 ## (staged in the room by a "grade_ending" node when the grade has one).
 
+signal line(id: StringName)   ## Each visor line of a beat as it shows (staged scenes follow it).
+
 const DIALOGUE := preload("res://scripts/systems/dialogue.gd")
 const LINE_SECONDS := 3.0   ## Auto-advance for visor lines during play.
 const AUTOSAVE_SECONDS := 30.0
@@ -22,6 +24,7 @@ func setup(gameplay: Node) -> void:
     _g = gameplay
     _dialogue = DIALOGUE.new()
     _g.visor.add_child(_dialogue)
+    _dialogue.line.connect(func(id: StringName) -> void: line.emit(id))
     _g.shop.purchased.connect(_on_purchased)
     EventLog.log_event("grade_start", {"grade": _g.shift.def.number})
     for name in _g.shift.seen:   # resumed shift: crayons already drawn stay drawn
@@ -42,7 +45,7 @@ func event(name: String) -> void:
     if def.crayons.has(name):
         _show_crayon(name, def.crayons[name])
         Sound.play(&"scratch")
-    if def.beats.has(name) and name != "key_bought":
+    if def.beats.has(name) and name != "key_bought" and name != "confession":
         _dialogue.play(_beats(def.beats[name]), LINE_SECONDS)
 
 func on_hand_in(report: Dictionary) -> void:
@@ -66,6 +69,23 @@ func _plans_done(done: Array[PlanDef]) -> void:
             event("plan_done")
         else:
             _g.visor.show_message(tr("UI_PLAN_DONE").format({"plan": tr(p.title)}))
+
+## A scene in the middle of play (Grade 05's confession): play stops, the grade's beat
+## `name` plays click by click (each line goes out on `line`), then play resumes. Once
+## per shift; seen from its start (a branch may open on it). Await it.
+func stage(name: String) -> void:
+    if _g.shift.seen.has(name):
+        return
+    _g.shift.seen[name] = true
+    locked = true
+    _dialogue.play(_beats(_g.shift.def.beats.get(name, PackedStringArray())))
+    await _dialogue.finished
+    locked = false
+    Game.save()
+
+## True while a beat is on the visor.
+func talking() -> bool:
+    return _dialogue.is_active()
 
 ## A line on the visor outside the scripted beats (PATCH's report); dropped while
 ## a beat is playing so it never cuts one off.
@@ -164,10 +184,11 @@ func _end_grade() -> void:
     locked = true
     _g.visor.show_status("")   # only the key lines from here on
     _g.visor.show_readings("")
-    Sound.stop_music(2.5)   # the tune drags and cuts out (style-and-music.md)
+    var ending := get_tree().get_first_node_in_group("grade_ending")   # the in-room ending, if any
+    if ending == null or not ending.keeps_music:
+        Sound.stop_music(2.5)   # the tune drags and cuts out (style-and-music.md)
     _g.shift.seen["key_bought"] = true
     var keys: PackedStringArray = _g.shift.def.beats.get("key_bought", PackedStringArray())
-    var ending := get_tree().get_first_node_in_group("grade_ending")   # the in-room ending, if any
     if ending != null:
         _dialogue.line.connect(ending.on_line)
         _dialogue.finished.connect(func() -> void:

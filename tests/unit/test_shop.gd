@@ -1,5 +1,6 @@
 extends RefCounted
-## Shop step gating: a step is locked until the previous step in its branch is bought.
+## Shop step gating: a step is locked until the previous step in its branch is bought;
+## a branch can open or close on a one-time event.
 
 func run(t: Callable) -> void:
     var step1 := UpgradeDef.new()
@@ -40,3 +41,21 @@ func run(t: Callable) -> void:
     var gshop := Shop.new(gated, gs)
     t.call(gshop.available_steps() == [visor] and not gshop.can_buy(other), "only the visor is offered before it is bought")
     t.call(gshop.buy(visor) and other in gshop.available_steps(), "the catalog opens after the visor")
+
+    var before := UpgradeDef.new()
+    before.id = &"before"
+    var after := UpgradeDef.new()
+    after.id = &"after"
+    var closing := BranchDef.new()
+    closing.steps = [before]
+    closing.closes_on = "confession"
+    var opening := BranchDef.new()
+    opening.steps = [after]
+    opening.opens_on = "confession"
+    var story := GradeDef.new()
+    story.branches = [closing, opening]
+    var ss := GradeState.new(story)
+    var sshop := Shop.new(story, ss)
+    t.call(sshop.available_steps() == [before], "a branch that opens on an event is hidden before it")
+    ss.seen["confession"] = true
+    t.call(sshop.available_steps() == [after], "after the event it opens, and a closing branch is gone")

@@ -13,6 +13,7 @@ signal done
 const CAT_SECONDS := 2.6
 const FADE_SECONDS := 1.0
 
+var keeps_music := false   ## The tune plays on into the staging (FINAL ACCELERATION speeds it up).
 var _g: Node
 var _finale := false
 var _over := false
@@ -54,13 +55,17 @@ func cat_and_fade() -> void:
     tw.tween_property(cat, "global_position", cam.global_position + cam.global_basis * Vector3(0.55, -0.05, -0.4), CAT_SECONDS)
     tw.tween_property(cat, "rotation_degrees:z", 200.0, CAT_SECONDS)
     await tw.finished
-    var fade := ColorRect.new()
-    fade.color = Color(0, 0, 0, 0)
-    fade.set_anchors_preset(Control.PRESET_FULL_RECT)
+    await fade()
+
+## Black over everything, then `done` (the card follows).
+func fade() -> void:
+    var rect := ColorRect.new()
+    rect.color = Color(0, 0, 0, 0)
+    rect.set_anchors_preset(Control.PRESET_FULL_RECT)
     var layer := CanvasLayer.new()
     layer.layer = 50
-    layer.add_child(fade)
+    layer.add_child(rect)
     add_child(layer)
-    await create_tween().tween_property(fade, "color:a", 1.0, FADE_SECONDS).finished
+    await create_tween().tween_property(rect, "color:a", 1.0, FADE_SECONDS).finished
     _over = true
     done.emit()

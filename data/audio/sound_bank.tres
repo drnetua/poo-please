@@ -331,6 +331,52 @@ volume_db = -16.0
 notes = PackedFloat32Array(261.63, 329.63, 392.0, 329.63, 293.66, 392.0, 440.0, 392.0, 261.63, 329.63, 392.0, 523.25, 440.0, 392.0, 329.63, 293.66)
 bpm = 120.0
 
+[sub_resource type="Resource" id="gull"]
+script = ExtResource("2_cue")
+id = &"gull"
+bus = &"SFX"
+volume_db = -14.0
+hz = 1800.0
+seconds = 0.35
+sweep = -0.5
+noise = 0.1
+
+[sub_resource type="Resource" id="wind"]
+script = ExtResource("2_cue")
+id = &"wind"
+bus = &"SFX"
+volume_db = -18.0
+hz = 200.0
+seconds = 2.0
+sweep = 0.2
+noise = 0.9
+
+[sub_resource type="Resource" id="clunk"]
+script = ExtResource("2_cue")
+id = &"clunk"
+bus = &"SFX"
+volume_db = -6.0
+hz = 90.0
+seconds = 0.18
+sweep = -0.4
+noise = 0.4
+
+[sub_resource type="Resource" id="slot_win"]
+script = ExtResource("2_cue")
+id = &"slot_win"
+bus = &"Music"
+volume_db = -10.0
+notes = PackedFloat32Array(1046.5, 1318.5, 1568.0, 2093.0, 1568.0, 2093.0, 2637.0, 2093.0)
+bpm = 600.0
+
+[sub_resource type="Resource" id="music_planet_broken"]
+script = ExtResource("2_cue")
+id = &"music_planet_broken"
+bus = &"Music"
+volume_db = -18.0
+notes = PackedFloat32Array(261.63, 0.0, 0.0, 329.63, 0.0, 293.66, 0.0, 0.0, 0.0, 261.63, 0.0, 0.0)
+bpm = 70.0
+
 [resource]
 script = ExtResource("1_bank")
-cues = Array[ExtResource("2_cue")]([SubResource("meow"), SubResource("plop"), SubResource("rustle"), SubResource("crack"), SubResource("whoosh"), SubResource("lever"), SubResource("rumble"), SubResource("hatch"), SubResource("rattle"), SubResource("chime"), SubResource("visor"), SubResource("scratch"), SubResource("purr"), SubResource("shutters"), SubResource("music_habitat"), SubResource("belt"), SubResource("scan"), SubResource("music_hall"), SubResource("jam"), SubResource("repair"), SubResource("tracks"), SubResource("report"), SubResource("hydraulic"), SubResource("meow_slow"), SubResource("hum"), SubResource("music_refinery"), SubResource("crystal"), SubResource("press"), SubResource("click_test"), SubResource("stand_hum"), SubResource("music_assembly"), SubResource("send_horn"), SubResource("arrival_chime"), SubResource("music_planet")])
+cues = Array[ExtResource("2_cue")]([SubResource("meow"), SubResource("plop"), SubResource("rustle"), SubResource("crack"), SubResource("whoosh"), SubResource("lever"), SubResource("rumble"), SubResource("hatch"), SubResource("rattle"), SubResource("chime"), SubResource("visor"), SubResource("scratch"), SubResource("purr"), SubResource("shutters"), SubResource("music_habitat"), SubResource("belt"), SubResource("scan"), SubResource("music_hall"), SubResource("jam"), SubResource("repair"), SubResource("tracks"), SubResource("report"), SubResource("hydraulic"), SubResource("meow_slow"), SubResource("hum"), SubResource("music_refinery"), SubResource("crystal"), SubResource("press"), SubResource("click_test"), SubResource("stand_hum"), SubResource("music_assembly"), SubResource("send_horn"), SubResource("arrival_chime"), SubResource("music_planet"), SubResource("gull"), SubResource("wind"), SubResource("clunk"), SubResource("slot_win"), SubResource("music_planet_broken")])

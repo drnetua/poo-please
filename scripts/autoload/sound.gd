@@ -14,7 +14,8 @@ const CUES := [&"meow", &"plop", &"rustle", &"crack", &"whoosh", &"lever", &"rum
     &"hatch", &"rattle", &"chime", &"visor", &"scratch", &"purr", &"shutters", &"music_habitat",
     &"belt", &"scan", &"music_hall", &"jam", &"repair", &"tracks", &"report", &"hydraulic", &"meow_slow",
     &"hum", &"music_refinery", &"crystal", &"press", &"click_test", &"stand_hum", &"music_assembly",
-    &"send_horn", &"arrival_chime", &"music_planet"]
+    &"send_horn", &"arrival_chime", &"music_planet",
+    &"gull", &"wind", &"clunk", &"slot_win", &"music_planet_broken"]
 
 var _bank: SoundBank
 var _cache := {}
@@ -23,6 +24,7 @@ var _next := 0
 var _music: AudioStreamPlayer
 var _music_id: StringName = &""
 var _hum: AudioStreamPlayer
+var _music_tw: Tween   ## A running fade-out or speed change; a new tune cancels it.
 
 func _ready() -> void:
     _bank = load(BANK)
@@ -49,10 +51,16 @@ func play(id: StringName) -> void:
     played.emit(id)
 
 func music(id: StringName) -> void:
-    if id == &"" or (_music.playing and _music_id == id):
+    if id == &"":
         return
+    if _music_tw != null and _music_tw.is_valid():
+        _music_tw.kill()   # a fade-out still running must not stop this tune
     var cue := _cue(id)
     if cue == null:
+        return
+    if _music.playing and _music_id == id:   # already on: just undo any fade
+        _music.volume_db = cue.volume_db
+        _music.pitch_scale = 1.0
         return
     _music_id = id
     _music.stream = _stream(cue)
@@ -61,6 +69,12 @@ func music(id: StringName) -> void:
     _music.pitch_scale = 1.0
     _music.play()
     played.emit(id)
+
+## Speed the tune up or slow it down (FINAL ACCELERATION: the rhythm doubles).
+func music_speed(scale: float, seconds: float = 1.0) -> void:
+    if _music.playing:
+        _music_tw = create_tween()
+        _music_tw.tween_property(_music, "pitch_scale", clampf(scale, 0.25, 4.0), seconds)
 
 ## The reactor hum: on/off, pitch_scale following how close the tuning is.
 func hum(on: bool, pitch: float = 1.0) -> void:
@@ -87,7 +101,10 @@ func music_playing() -> StringName:
 func stop_music(seconds: float = 1.0) -> void:
     if not _music.playing:
         return
-    var tw := create_tween().set_parallel()
+    if _music_tw != null and _music_tw.is_valid():
+        _music_tw.kill()
+    _music_tw = create_tween().set_parallel()
+    var tw := _music_tw
     tw.tween_property(_music, "pitch_scale", 0.5, seconds)
     tw.tween_property(_music, "volume_db", -40.0, seconds)
     tw.chain().tween_callback(func() -> void:

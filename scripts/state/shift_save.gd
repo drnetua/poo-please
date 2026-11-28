@@ -27,3 +27,5 @@ extends Resource
 @export var waiting: int = 0
 @export var links_on: Array[String] = []
 @export var shipments: Array[Dictionary] = []
+@export var disruptions: Array[Dictionary] = []   ## Planet: PlanetNetwork disruption dicts.
+@export var delivered: int = 0

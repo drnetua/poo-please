@@ -56,6 +56,7 @@ func send() -> bool:
         _g.rig.shake(0.6)
     _lever(LEVER_ANGLE)
     EventLog.log_event("send", {"count": sh.count, "pay": sh.pay})
+    get_tree().get_first_node_in_group("fault").maybe_break(sh.via)
     return true
 
 ## Why nothing can be signed or sent now ("" when it can).
