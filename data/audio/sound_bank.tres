@@ -179,6 +179,66 @@ volume_db = -16.0
 notes = PackedFloat32Array(110.0, 110.0, 130.81, 110.0, 98.0, 98.0, 116.54, 98.0, 87.31, 87.31, 103.83, 87.31, 82.41, 98.0, 110.0, 82.41)
 bpm = 96.0
 
+[sub_resource type="Resource" id="jam"]
+script = ExtResource("2_cue")
+id = &"jam"
+bus = &"SFX"
+volume_db = -6.0
+hz = 220.0
+seconds = 0.5
+sweep = -0.2
+noise = 0.35
+
+[sub_resource type="Resource" id="repair"]
+script = ExtResource("2_cue")
+id = &"repair"
+bus = &"SFX"
+volume_db = -10.0
+hz = 90.0
+seconds = 0.6
+sweep = 0.3
+noise = 0.7
+
+[sub_resource type="Resource" id="tracks"]
+script = ExtResource("2_cue")
+id = &"tracks"
+bus = &"SFX"
+volume_db = -14.0
+hz = 60.0
+seconds = 0.4
+sweep = 0.0
+noise = 0.8
+
+[sub_resource type="Resource" id="report"]
+script = ExtResource("2_cue")
+id = &"report"
+bus = &"SFX"
+volume_db = -10.0
+hz = 1320.0
+seconds = 0.18
+sweep = 0.15
+noise = 0.0
+
+[sub_resource type="Resource" id="hydraulic"]
+script = ExtResource("2_cue")
+id = &"hydraulic"
+bus = &"SFX"
+volume_db = -8.0
+hz = 70.0
+seconds = 1.1
+sweep = 0.5
+noise = 0.6
+
+[sub_resource type="Resource" id="meow_slow"]
+script = ExtResource("2_cue")
+id = &"meow_slow"
+bus = &"SFX"
+volume_db = -4.0
+hz = 420.0
+seconds = 2.4
+sweep = -0.5
+noise = 0.0
+
 [resource]
 script = ExtResource("1_bank")
-cues = Array[ExtResource("2_cue")]([SubResource("meow"), SubResource("plop"), SubResource("rustle"), SubResource("crack"), SubResource("whoosh"), SubResource("lever"), SubResource("rumble"), SubResource("hatch"), SubResource("rattle"), SubResource("chime"), SubResource("visor"), SubResource("scratch"), SubResource("purr"), SubResource("shutters"), SubResource("music_habitat"), SubResource("belt"), SubResource("scan"), SubResource("music_hall")])
+cues = Array[ExtResource("2_cue")]([SubResource("meow"), SubResource("plop"), SubResource("rustle"), SubResource("crack"), SubResource("whoosh"), SubResource("lever"), SubResource("rumble"), SubResource("hatch"), SubResource("rattle"), SubResource("chime"), SubResource("visor"), SubResource("scratch"), SubResource("purr"), SubResource("shutters"), SubResource("music_habitat"), SubResource("belt"), SubResource("scan"), SubResource("music_hall"), SubResource("jam"), SubResource("repair"), SubResource("tracks"), SubResource("report"), SubResource("hydraulic"), SubResource("meow_slow")])

@@ -27,6 +27,7 @@ func _init(grade_def: GradeDef = null) -> void:
     # The visor stays with the player for the whole game (glossary): a grade without
     # a gate step starts with the HUD on.
     visor_on = def != null and def.gate_upgrade == null
+    plans_issued = visor_on and not def.plans.is_empty()   # plans come with the visor
 
 func has(upgrade: UpgradeDef) -> bool:
     return bought.has(upgrade.id)

@@ -5,8 +5,9 @@ extends RefCounted
 ## are paid only at hand-in). After the last line a new round starts, scaled by
 ## GradeDef.plan_growth. Pure and autoload-free.
 
+## Target units, scaled by the round and by "quota" steps (M2.3: +25%).
 static func units_for(state: GradeState, plan: PlanDef) -> int:
-    return int(round(plan.units * pow(state.def.plan_growth, state.plan_round)))
+    return int(round(plan.units * pow(state.def.plan_growth, state.plan_round) * GradeRules.stat(state, &"quota", 1.0)))
 
 static func bonus_for(state: GradeState, plan: PlanDef) -> float:
     return plan.bonus * pow(state.def.plan_growth, state.plan_round) * GradeRules.plan_bonus(state)

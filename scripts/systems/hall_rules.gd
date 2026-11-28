@@ -54,3 +54,47 @@ static func clean(piece: PieceState, state: GradeState) -> void:
 ## Containers per minute arriving from all habitats.
 static func inflow(state: GradeState) -> float:
     return GradeRules.inflow(state) * GradeRules.value(state, &"habitats", 1.0)
+
+## What the automatic scanner reads: the true quality and contamination plus noise
+## of up to ±scan_noise (a manual scan reads exactly — the manual-action bonus).
+static func auto_read(piece: PieceState, state: GradeState, rng: RandomNumberGenerator) -> Vector2:
+    var n := GradeRules.value(state, &"scan_noise", 0.12)
+    return Vector2(clampf(piece.quality + rng.randf_range(-n, n), 0.0, 1.0),
+        clampf(piece.contamination + rng.randf_range(-n, n), 0.0, 1.0))
+
+## The automatic classifier's lane for a reading (x = quality, y = contamination):
+## fits go Premium, good-but-dirty go to Cleaning, the rest Standard.
+static func auto_lane(reading: Vector2, state: GradeState) -> StringName:
+    if reading.x < GradeRules.value(state, &"premium_q", 0.55):
+        return STANDARD
+    if reading.y <= GradeRules.value(state, &"premium_c", 0.3):
+        return PREMIUM
+    return CLEANING
+
+## Is an automatic reading too close to a Premium threshold to trust? (PATCH's rescan)
+static func doubtful(reading: Vector2, state: GradeState) -> bool:
+    var n := GradeRules.value(state, &"scan_noise", 0.12)
+    return absf(reading.x - GradeRules.value(state, &"premium_q", 0.55)) < n \
+        or absf(reading.y - GradeRules.value(state, &"premium_c", 0.3)) < n
+
+## A pulled DISPATCH pays a speed bonus over auto-dispatch once auto-dispatch exists.
+static func dispatch_payout(payout: float, manual: bool, state: GradeState) -> float:
+    if manual and GradeRules.has(state, &"auto_dispatch"):
+        return payout * (1.0 + GradeRules.value(state, &"manual_bonus", 0.1))
+    return payout
+
+## PATCH's diagnostics: where the flow is stuck right now. `snap` holds belt (units
+## waiting), buffer, jammed, cleaning (containers queued or in the wash) and
+## crates_blocked (a crate full or sealed, waiting for DISPATCH).
+static func bottleneck(snap: Dictionary) -> StringName:
+    if snap.jammed:
+        return &"jam"
+    if snap.crates_blocked:
+        return &"dispatch"
+    if snap.cleaning >= 2:
+        return &"cleaning"
+    if snap.belt >= snap.buffer - 1:
+        return &"inspection"
+    if snap.belt <= 1:
+        return &"inflow"
+    return &"none"

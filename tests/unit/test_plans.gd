@@ -12,6 +12,8 @@ func run(t: Callable) -> void:
     var def := GradeDef.new()
     def.plans = [_plan(20, 30.0), _plan(35, 60.0), _plan(50, 100.0)]
     def.plan_growth = 2.0
+    t.call(GradeState.new(def).plans_issued, "a grade with no visor gate issues plans from the start")
+    def.gate_upgrade = UpgradeDef.new()   # Grade 01: plans come with the visor
     var s := GradeState.new(def)
     t.call(Plans.on_hand_in(s, 25).is_empty() and s.plan_units == 0, "no plans before they are issued")
     s.plans_issued = true
@@ -25,3 +27,16 @@ func run(t: Callable) -> void:
     t.call(s.plan_round == 1 and s.plan_units == 0, "after overtime a new round starts")
     t.call(Plans.units_for(s, def.plans[0]) == 40 and is_equal_approx(Plans.bonus_for(s, def.plans[0]), 60.0),
         "the next round doubles targets and bonuses")
+    var quota := UpgradeDef.new()
+    quota.id = &"quota"
+    var e := StatEffect.new()
+    e.stat = &"quota"
+    e.value = 1.25
+    e.mode = StatEffect.Mode.MUL
+    quota.effects.assign([e])
+    var b := BranchDef.new()
+    b.steps = [quota]
+    def.branches = [b]
+    s.plan_round = 0
+    s.bought[&"quota"] = true
+    t.call(Plans.units_for(s, def.plans[0]) == 25, "a quota step raises targets by 25% (M2.3)")

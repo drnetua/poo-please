@@ -3,7 +3,9 @@ extends Node
 ## and visor lines (after), all keyed in GradeDef data; every purchase fires
 ## "bought_<id>". Issues plans with the visor, keeps the visor status lines (plan,
 ## estimate, QC, box monitor), saves the shift (every 30 s, on hand-in and purchase,
-## on Esc), applies offline progress on resume, and runs the key-upgrade ending.
+## on Esc), applies offline progress on resume (GradeDef.offline_model), adds the
+## status lines of nodes in the "status_lines" group, and runs the key-upgrade ending
+## (staged in the room by a "grade_ending" node when the grade has one).
 
 const DIALOGUE := preload("res://scripts/systems/dialogue.gd")
 const LINE_SECONDS := 3.0   ## Auto-advance for visor lines during play.
@@ -45,8 +47,7 @@ func event(name: String) -> void:
 
 func on_hand_in(report: Dictionary) -> void:
     EventLog.log_event("hand_in", report)
-    for p in Plans.on_hand_in(_g.shift, report.samples):
-        _g.visor.show_message(tr("UI_PLAN_DONE").format({"plan": tr(p.title)}))
+    _plans_done(Plans.on_hand_in(_g.shift, report.samples))
     if report.samples > 0:
         event("first_payout")
     Game.save()
@@ -54,9 +55,25 @@ func on_hand_in(report: Dictionary) -> void:
 ## A Hall crate went out (Grade 02): log, fire "dispatch_<n>", count plan units, save.
 func on_dispatch(report: Dictionary) -> void:
     EventLog.log_event("dispatch", report)
-    Plans.on_hand_in(_g.shift, report.containers)
+    _plans_done(Plans.on_hand_in(_g.shift, report.containers))
     event("dispatch_%d" % _g.shift.dispatches)
     Game.save()
+
+## A completed plan: the grade's "plan_done" beat the first time (M2.4), else a line.
+func _plans_done(done: Array[PlanDef]) -> void:
+    for p in done:
+        if _g.shift.def.beats.has("plan_done") and not _g.shift.seen.has("plan_done"):
+            event("plan_done")
+        else:
+            _g.visor.show_message(tr("UI_PLAN_DONE").format({"plan": tr(p.title)}))
+
+## A line on the visor outside the scripted beats (PATCH's report); dropped while
+## a beat is playing so it never cuts one off.
+func say(text: String) -> bool:
+    if _dialogue.is_active():
+        return false
+    _g.visor.show_message(text)
+    return true
 
 ## The plan line for the visor and the CRT ("" before plans are issued).
 func plan_text() -> String:
@@ -110,6 +127,8 @@ func _update_status() -> void:
         lines.append(tr("UI_QC").format({"quality": roundi(r.quality * 100.0), "clean": roundi((1.0 - dirt / s.box.size()) * 100.0)}))
     if GradeRules.has(s, &"arms") and s.arm_wind > 0.0:
         lines.append(tr("UI_ARM").format({"seconds": ceili(s.arm_wind)}))
+    for n in get_tree().get_nodes_in_group("status_lines"):   # the grade's own machines
+        lines.append_array(n.status_lines())
     _g.visor.show_status("\n".join(lines))
     _g.visor.show_box_monitor(GradeRules.has(s, &"box_monitor"), s.box.size(), GradeRules.box_capacity(s))
 
@@ -134,17 +153,29 @@ func _on_purchased(step: UpgradeDef) -> void:
 func _offline(seconds: float) -> void:
     var rng := RandomNumberGenerator.new()
     rng.randomize()
-    var r := OfflineShift.apply(_g.shift, seconds, rng)
+    var model: Script = _g.shift.def.offline_model if _g.shift.def.offline_model != null else OfflineShift
+    var r: Dictionary = model.apply(_g.shift, seconds, rng)
     EventLog.log_event("offline", r)
-    if r.pieces > 0:
-        _g.visor.show_message(tr("UI_OFFLINE").format({"pieces": r.pieces, "handins": r.handins, "payout": roundi(r.payout)}))
+    if r.get("pieces", r.get("containers", 0)) > 0:
+        r.payout = roundi(r.payout)
+        _g.visor.show_message(tr(r.get("key", "UI_OFFLINE")).format(r))
 
 func _end_grade() -> void:
     locked = true
+    _g.visor.show_status("")   # only the key lines from here on
+    _g.visor.show_readings("")
     Sound.stop_music(2.5)   # the tune drags and cuts out (style-and-music.md)
     _g.shift.seen["key_bought"] = true
     var keys: PackedStringArray = _g.shift.def.beats.get("key_bought", PackedStringArray())
-    _dialogue.finished.connect(_after_key_lines, CONNECT_ONE_SHOT)
+    var ending := get_tree().get_first_node_in_group("grade_ending")   # the in-room ending, if any
+    if ending != null:
+        _dialogue.line.connect(ending.on_line)
+        _dialogue.finished.connect(func() -> void:
+            await ending.finish()
+            _after_key_lines(), CONNECT_ONE_SHOT)
+        ending.begin()
+    else:
+        _dialogue.finished.connect(_after_key_lines, CONNECT_ONE_SHOT)
     _dialogue.play(_beats(keys))
 
 func _after_key_lines() -> void:

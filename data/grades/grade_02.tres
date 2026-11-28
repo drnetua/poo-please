@@ -9,6 +9,8 @@
 [ext_resource type="Resource" path="res://data/cutscenes/cutscene_02.tres" id="7_cut"]
 [ext_resource type="PackedScene" path="res://scenes/grades/Grade02Blockout.tscn" id="8_blockout"]
 [ext_resource type="Script" path="res://scripts/defs/stat_effect.gd" id="9_effect"]
+[ext_resource type="Script" path="res://scripts/defs/plan_def.gd" id="10_plan"]
+[ext_resource type="Script" path="res://scripts/systems/hall_offline.gd" id="11_offline"]
 
 [sub_resource type="Resource" id="product"]
 script = ExtResource("2_product")
@@ -21,6 +23,24 @@ inflow = 4.0
 quality = 0.45
 quality_spread = 0.25
 contamination = 0.4
+
+[sub_resource type="Resource" id="plan_0"]
+script = ExtResource("10_plan")
+title = "UI_PLAN_STANDARD"
+units = 30
+bonus = 60.0
+
+[sub_resource type="Resource" id="plan_1"]
+script = ExtResource("10_plan")
+title = "UI_PLAN_EXTRA"
+units = 70
+bonus = 120.0
+
+[sub_resource type="Resource" id="plan_2"]
+script = ExtResource("10_plan")
+title = "UI_PLAN_OVERTIME"
+units = 120
+bonus = 200.0
 
 [sub_resource type="Resource" id="room_n"]
 script = ExtResource("4_room")
@@ -50,9 +70,23 @@ mode = 0
 script = ExtResource("5_upgrade")
 id = &"habitats_2"
 title = "UPG_HABITATS_2"
-cost = 60.0
+cost = 27.0
 description = "UPG_HABITATS_2_DESC"
 effects = Array[ExtResource("9_effect")]([SubResource("habitats_2_e0")])
+
+[sub_resource type="Resource" id="fresh_bedding_e0"]
+script = ExtResource("9_effect")
+stat = &"contamination"
+value = -0.05
+mode = 1
+
+[sub_resource type="Resource" id="fresh_bedding"]
+script = ExtResource("5_upgrade")
+id = &"fresh_bedding"
+title = "UPG_FRESH_BEDDING"
+cost = 40.0
+description = "UPG_FRESH_BEDDING_DESC"
+effects = Array[ExtResource("9_effect")]([SubResource("fresh_bedding_e0")])
 
 [sub_resource type="Resource" id="habitats_4_e0"]
 script = ExtResource("9_effect")
@@ -60,13 +94,81 @@ stat = &"habitats"
 value = 4.0
 mode = 0
 
+[sub_resource type="Resource" id="habitats_4_e1"]
+script = ExtResource("9_effect")
+stat = &"quota"
+value = 1.25
+mode = 2
+
 [sub_resource type="Resource" id="habitats_4"]
 script = ExtResource("5_upgrade")
 id = &"habitats_4"
 title = "UPG_HABITATS_4"
-cost = 200.0
+cost = 90.0
 description = "UPG_HABITATS_4_DESC"
-effects = Array[ExtResource("9_effect")]([SubResource("habitats_4_e0")])
+effects = Array[ExtResource("9_effect")]([SubResource("habitats_4_e0"), SubResource("habitats_4_e1")])
+
+[sub_resource type="Resource" id="better_diet_e0"]
+script = ExtResource("9_effect")
+stat = &"quality"
+value = 0.05
+mode = 1
+
+[sub_resource type="Resource" id="better_diet"]
+script = ExtResource("5_upgrade")
+id = &"better_diet"
+title = "UPG_BETTER_DIET"
+cost = 117.0
+description = "UPG_BETTER_DIET_DESC"
+effects = Array[ExtResource("9_effect")]([SubResource("better_diet_e0")])
+
+[sub_resource type="Resource" id="habitats_8_e0"]
+script = ExtResource("9_effect")
+stat = &"habitats"
+value = 8.0
+mode = 0
+
+[sub_resource type="Resource" id="habitats_8"]
+script = ExtResource("5_upgrade")
+id = &"habitats_8"
+title = "UPG_HABITATS_8"
+cost = 270.0
+description = "UPG_HABITATS_8_DESC"
+effects = Array[ExtResource("9_effect")]([SubResource("habitats_8_e0")])
+
+[sub_resource type="Resource" id="climate_control_e0"]
+script = ExtResource("9_effect")
+stat = &"quality"
+value = 0.04
+mode = 1
+
+[sub_resource type="Resource" id="climate_control_e1"]
+script = ExtResource("9_effect")
+stat = &"contamination"
+value = -0.05
+mode = 1
+
+[sub_resource type="Resource" id="climate_control"]
+script = ExtResource("5_upgrade")
+id = &"climate_control"
+title = "UPG_CLIMATE_CONTROL"
+cost = 360.0
+description = "UPG_CLIMATE_CONTROL_DESC"
+effects = Array[ExtResource("9_effect")]([SubResource("climate_control_e0"), SubResource("climate_control_e1")])
+
+[sub_resource type="Resource" id="habitats_16_e0"]
+script = ExtResource("9_effect")
+stat = &"habitats"
+value = 16.0
+mode = 0
+
+[sub_resource type="Resource" id="habitats_16"]
+script = ExtResource("5_upgrade")
+id = &"habitats_16"
+title = "UPG_HABITATS_16"
+cost = 810.0
+description = "UPG_HABITATS_16_DESC"
+effects = Array[ExtResource("9_effect")]([SubResource("habitats_16_e0")])
 
 [sub_resource type="Resource" id="belt_fast_e0"]
 script = ExtResource("9_effect")
@@ -78,9 +180,71 @@ mode = 2
 script = ExtResource("5_upgrade")
 id = &"belt_fast"
 title = "UPG_BELT_FAST"
-cost = 80.0
+cost = 36.0
 description = "UPG_BELT_FAST_DESC"
 effects = Array[ExtResource("9_effect")]([SubResource("belt_fast_e0")])
+
+[sub_resource type="Resource" id="belt_buffer_e0"]
+script = ExtResource("9_effect")
+stat = &"belt_buffer"
+value = 12.0
+mode = 0
+
+[sub_resource type="Resource" id="belt_buffer"]
+script = ExtResource("5_upgrade")
+id = &"belt_buffer"
+title = "UPG_BELT_BUFFER"
+cost = 68.0
+description = "UPG_BELT_BUFFER_DESC"
+effects = Array[ExtResource("9_effect")]([SubResource("belt_buffer_e0")])
+
+[sub_resource type="Resource" id="belt_guides_e0"]
+script = ExtResource("9_effect")
+stat = &"jam_chance"
+value = 0.7
+mode = 2
+
+[sub_resource type="Resource" id="belt_guides"]
+script = ExtResource("5_upgrade")
+id = &"belt_guides"
+title = "UPG_BELT_GUIDES"
+cost = 135.0
+description = "UPG_BELT_GUIDES_DESC"
+effects = Array[ExtResource("9_effect")]([SubResource("belt_guides_e0")])
+
+[sub_resource type="Resource" id="belt_fast_2_e0"]
+script = ExtResource("9_effect")
+stat = &"belt_speed"
+value = 1.5
+mode = 2
+
+[sub_resource type="Resource" id="belt_fast_2"]
+script = ExtResource("5_upgrade")
+id = &"belt_fast_2"
+title = "UPG_BELT_FAST_2"
+cost = 225.0
+description = "UPG_BELT_FAST_2_DESC"
+effects = Array[ExtResource("9_effect")]([SubResource("belt_fast_2_e0")])
+
+[sub_resource type="Resource" id="belt_parallel_e0"]
+script = ExtResource("9_effect")
+stat = &"release_time"
+value = 0.5
+mode = 2
+
+[sub_resource type="Resource" id="belt_parallel_e1"]
+script = ExtResource("9_effect")
+stat = &"belt_buffer"
+value = 6.0
+mode = 1
+
+[sub_resource type="Resource" id="belt_parallel"]
+script = ExtResource("5_upgrade")
+id = &"belt_parallel"
+title = "UPG_BELT_PARALLEL"
+cost = 630.0
+description = "UPG_BELT_PARALLEL_DESC"
+effects = Array[ExtResource("9_effect")]([SubResource("belt_parallel_e0"), SubResource("belt_parallel_e1")])
 
 [sub_resource type="Resource" id="scanner_fast_e0"]
 script = ExtResource("9_effect")
@@ -92,9 +256,107 @@ mode = 2
 script = ExtResource("5_upgrade")
 id = &"scanner_fast"
 title = "UPG_SCANNER_FAST"
-cost = 70.0
+cost = 32.0
 description = "UPG_SCANNER_FAST_DESC"
 effects = Array[ExtResource("9_effect")]([SubResource("scanner_fast_e0")])
+
+[sub_resource type="Resource" id="scanner_faster_e0"]
+script = ExtResource("9_effect")
+stat = &"scan_time"
+value = 0.6
+mode = 2
+
+[sub_resource type="Resource" id="scanner_faster"]
+script = ExtResource("5_upgrade")
+id = &"scanner_faster"
+title = "UPG_SCANNER_FASTER"
+cost = 99.0
+description = "UPG_SCANNER_FASTER_DESC"
+effects = Array[ExtResource("9_effect")]([SubResource("scanner_faster_e0")])
+
+[sub_resource type="Resource" id="scanner_auto_e0"]
+script = ExtResource("9_effect")
+stat = &"auto_scan"
+value = 1.0
+mode = 0
+
+[sub_resource type="Resource" id="scanner_auto"]
+script = ExtResource("5_upgrade")
+id = &"scanner_auto"
+title = "UPG_SCANNER_AUTO"
+cost = 202.0
+description = "UPG_SCANNER_AUTO_DESC"
+effects = Array[ExtResource("9_effect")]([SubResource("scanner_auto_e0")])
+
+[sub_resource type="Resource" id="scanner_calibrated_e0"]
+script = ExtResource("9_effect")
+stat = &"scan_noise"
+value = 0.4
+mode = 2
+
+[sub_resource type="Resource" id="scanner_calibrated"]
+script = ExtResource("5_upgrade")
+id = &"scanner_calibrated"
+title = "UPG_SCANNER_CALIBRATED"
+cost = 405.0
+description = "UPG_SCANNER_CALIBRATED_DESC"
+effects = Array[ExtResource("9_effect")]([SubResource("scanner_calibrated_e0")])
+
+[sub_resource type="Resource" id="diverter_powered_e0"]
+script = ExtResource("9_effect")
+stat = &"auto_release"
+value = 1.0
+mode = 0
+
+[sub_resource type="Resource" id="diverter_powered"]
+script = ExtResource("5_upgrade")
+id = &"diverter_powered"
+title = "UPG_DIVERTER_POWERED"
+cost = 158.0
+description = "UPG_DIVERTER_POWERED_DESC"
+effects = Array[ExtResource("9_effect")]([SubResource("diverter_powered_e0")])
+
+[sub_resource type="Resource" id="sort_auto_e0"]
+script = ExtResource("9_effect")
+stat = &"auto_sort"
+value = 1.0
+mode = 0
+
+[sub_resource type="Resource" id="sort_auto"]
+script = ExtResource("5_upgrade")
+id = &"sort_auto"
+title = "UPG_SORT_AUTO"
+cost = 315.0
+description = "UPG_SORT_AUTO_DESC"
+effects = Array[ExtResource("9_effect")]([SubResource("sort_auto_e0")])
+
+[sub_resource type="Resource" id="sort_fast_e0"]
+script = ExtResource("9_effect")
+stat = &"release_time"
+value = 0.6
+mode = 2
+
+[sub_resource type="Resource" id="sort_fast"]
+script = ExtResource("5_upgrade")
+id = &"sort_fast"
+title = "UPG_SORT_FAST"
+cost = 495.0
+description = "UPG_SORT_FAST_DESC"
+effects = Array[ExtResource("9_effect")]([SubResource("sort_fast_e0")])
+
+[sub_resource type="Resource" id="grading_table_e0"]
+script = ExtResource("9_effect")
+stat = &"premium_mult"
+value = 0.3
+mode = 1
+
+[sub_resource type="Resource" id="grading_table"]
+script = ExtResource("5_upgrade")
+id = &"grading_table"
+title = "UPG_GRADING_TABLE"
+cost = 675.0
+description = "UPG_GRADING_TABLE_DESC"
+effects = Array[ExtResource("9_effect")]([SubResource("grading_table_e0")])
 
 [sub_resource type="Resource" id="cleaning_2_e0"]
 script = ExtResource("9_effect")
@@ -106,9 +368,57 @@ mode = 2
 script = ExtResource("5_upgrade")
 id = &"cleaning_2"
 title = "UPG_CLEANING_2"
-cost = 90.0
+cost = 40.0
 description = "UPG_CLEANING_2_DESC"
 effects = Array[ExtResource("9_effect")]([SubResource("cleaning_2_e0")])
+
+[sub_resource type="Resource" id="wash_strong_e0"]
+script = ExtResource("9_effect")
+stat = &"clean_amount"
+value = 0.1
+mode = 1
+
+[sub_resource type="Resource" id="wash_strong"]
+script = ExtResource("5_upgrade")
+id = &"wash_strong"
+title = "UPG_WASH_STRONG"
+cost = 108.0
+description = "UPG_WASH_STRONG_DESC"
+effects = Array[ExtResource("9_effect")]([SubResource("wash_strong_e0")])
+
+[sub_resource type="Resource" id="cleaning_3_e0"]
+script = ExtResource("9_effect")
+stat = &"clean_time"
+value = 0.6
+mode = 2
+
+[sub_resource type="Resource" id="cleaning_3"]
+script = ExtResource("5_upgrade")
+id = &"cleaning_3"
+title = "UPG_CLEANING_3"
+cost = 234.0
+description = "UPG_CLEANING_3_DESC"
+effects = Array[ExtResource("9_effect")]([SubResource("cleaning_3_e0")])
+
+[sub_resource type="Resource" id="cleaning_continuous_e0"]
+script = ExtResource("9_effect")
+stat = &"clean_time"
+value = 0.4
+mode = 2
+
+[sub_resource type="Resource" id="cleaning_continuous_e1"]
+script = ExtResource("9_effect")
+stat = &"clean_amount"
+value = 0.1
+mode = 1
+
+[sub_resource type="Resource" id="cleaning_continuous"]
+script = ExtResource("5_upgrade")
+id = &"cleaning_continuous"
+title = "UPG_CLEANING_CONTINUOUS"
+cost = 450.0
+description = "UPG_CLEANING_CONTINUOUS_DESC"
+effects = Array[ExtResource("9_effect")]([SubResource("cleaning_continuous_e0"), SubResource("cleaning_continuous_e1")])
 
 [sub_resource type="Resource" id="crate_small_e0"]
 script = ExtResource("9_effect")
@@ -120,7 +430,7 @@ mode = 0
 script = ExtResource("5_upgrade")
 id = &"crate_small"
 title = "UPG_CRATE_SMALL"
-cost = 100.0
+cost = 45.0
 description = "UPG_CRATE_SMALL_DESC"
 effects = Array[ExtResource("9_effect")]([SubResource("crate_small_e0")])
 
@@ -134,43 +444,179 @@ mode = 0
 script = ExtResource("5_upgrade")
 id = &"crate_large"
 title = "UPG_CRATE_LARGE"
-cost = 250.0
+cost = 112.0
 description = "UPG_CRATE_LARGE_DESC"
 effects = Array[ExtResource("9_effect")]([SubResource("crate_large_e0")])
+
+[sub_resource type="Resource" id="auto_seal_e0"]
+script = ExtResource("9_effect")
+stat = &"auto_seal"
+value = 1.0
+mode = 0
+
+[sub_resource type="Resource" id="auto_seal"]
+script = ExtResource("5_upgrade")
+id = &"auto_seal"
+title = "UPG_AUTO_SEAL"
+cost = 180.0
+description = "UPG_AUTO_SEAL_DESC"
+effects = Array[ExtResource("9_effect")]([SubResource("auto_seal_e0")])
+
+[sub_resource type="Resource" id="hatch_fast_e0"]
+script = ExtResource("9_effect")
+stat = &"dispatch_time"
+value = 0.5
+mode = 2
+
+[sub_resource type="Resource" id="hatch_fast"]
+script = ExtResource("5_upgrade")
+id = &"hatch_fast"
+title = "UPG_HATCH_FAST"
+cost = 248.0
+description = "UPG_HATCH_FAST_DESC"
+effects = Array[ExtResource("9_effect")]([SubResource("hatch_fast_e0")])
+
+[sub_resource type="Resource" id="auto_dispatch_e0"]
+script = ExtResource("9_effect")
+stat = &"auto_dispatch"
+value = 1.0
+mode = 0
+
+[sub_resource type="Resource" id="auto_dispatch"]
+script = ExtResource("5_upgrade")
+id = &"auto_dispatch"
+title = "UPG_AUTO_DISPATCH"
+cost = 540.0
+description = "UPG_AUTO_DISPATCH_DESC"
+effects = Array[ExtResource("9_effect")]([SubResource("auto_dispatch_e0")])
+
+[sub_resource type="Resource" id="crate_freight_e0"]
+script = ExtResource("9_effect")
+stat = &"crate_capacity"
+value = 24.0
+mode = 0
+
+[sub_resource type="Resource" id="crate_freight"]
+script = ExtResource("5_upgrade")
+id = &"crate_freight"
+title = "UPG_CRATE_FREIGHT"
+cost = 900.0
+description = "UPG_CRATE_FREIGHT_DESC"
+effects = Array[ExtResource("9_effect")]([SubResource("crate_freight_e0")])
 
 [sub_resource type="Resource" id="clear_floor"]
 script = ExtResource("5_upgrade")
 id = &"clear_floor"
 title = "UPG_CLEAR_FLOOR"
-cost = 800.0
+cost = 2700.0
 description = "UPG_CLEAR_FLOOR_DESC"
 is_key = true
 effects = Array[ExtResource("9_effect")]([])
 
+[sub_resource type="Resource" id="patch_repair_fast_e0"]
+script = ExtResource("9_effect")
+stat = &"repair_time"
+value = 0.5
+mode = 2
+
+[sub_resource type="Resource" id="patch_repair_fast"]
+script = ExtResource("5_upgrade")
+id = &"patch_repair_fast"
+title = "UPG_PATCH_REPAIR_FAST"
+cost = 54.0
+description = "UPG_PATCH_REPAIR_FAST_DESC"
+effects = Array[ExtResource("9_effect")]([SubResource("patch_repair_fast_e0")])
+
+[sub_resource type="Resource" id="patch_auto_e0"]
+script = ExtResource("9_effect")
+stat = &"patch_auto"
+value = 1.0
+mode = 0
+
+[sub_resource type="Resource" id="patch_auto"]
+script = ExtResource("5_upgrade")
+id = &"patch_auto"
+title = "UPG_PATCH_AUTO"
+cost = 135.0
+description = "UPG_PATCH_AUTO_DESC"
+effects = Array[ExtResource("9_effect")]([SubResource("patch_auto_e0")])
+
+[sub_resource type="Resource" id="patch_diagnostics_e0"]
+script = ExtResource("9_effect")
+stat = &"diagnostics"
+value = 1.0
+mode = 0
+
+[sub_resource type="Resource" id="patch_diagnostics"]
+script = ExtResource("5_upgrade")
+id = &"patch_diagnostics"
+title = "UPG_PATCH_DIAGNOSTICS"
+cost = 81.0
+description = "UPG_PATCH_DIAGNOSTICS_DESC"
+effects = Array[ExtResource("9_effect")]([SubResource("patch_diagnostics_e0")])
+
+[sub_resource type="Resource" id="patch_preventive_e0"]
+script = ExtResource("9_effect")
+stat = &"jam_chance"
+value = 0.5
+mode = 2
+
+[sub_resource type="Resource" id="patch_preventive"]
+script = ExtResource("5_upgrade")
+id = &"patch_preventive"
+title = "UPG_PATCH_PREVENTIVE"
+cost = 292.0
+description = "UPG_PATCH_PREVENTIVE_DESC"
+effects = Array[ExtResource("9_effect")]([SubResource("patch_preventive_e0")])
+
+[sub_resource type="Resource" id="patch_rescan_e0"]
+script = ExtResource("9_effect")
+stat = &"rescan"
+value = 1.0
+mode = 0
+
+[sub_resource type="Resource" id="patch_rescan"]
+script = ExtResource("5_upgrade")
+id = &"patch_rescan"
+title = "UPG_PATCH_RESCAN"
+cost = 450.0
+description = "UPG_PATCH_RESCAN_DESC"
+effects = Array[ExtResource("9_effect")]([SubResource("patch_rescan_e0")])
+
 [sub_resource type="Resource" id="branch_0"]
 script = ExtResource("6_branch")
 title = "Habitats"
-steps = Array[ExtResource("5_upgrade")]([SubResource("habitats_2"), SubResource("habitats_4")])
+steps = Array[ExtResource("5_upgrade")]([SubResource("habitats_2"), SubResource("fresh_bedding"), SubResource("habitats_4"), SubResource("better_diet"), SubResource("habitats_8"), SubResource("climate_control"), SubResource("habitats_16")])
 
 [sub_resource type="Resource" id="branch_1"]
 script = ExtResource("6_branch")
 title = "Belt"
-steps = Array[ExtResource("5_upgrade")]([SubResource("belt_fast")])
+steps = Array[ExtResource("5_upgrade")]([SubResource("belt_fast"), SubResource("belt_buffer"), SubResource("belt_guides"), SubResource("belt_fast_2"), SubResource("belt_parallel")])
 
 [sub_resource type="Resource" id="branch_2"]
 script = ExtResource("6_branch")
 title = "Inspection"
-steps = Array[ExtResource("5_upgrade")]([SubResource("scanner_fast")])
+steps = Array[ExtResource("5_upgrade")]([SubResource("scanner_fast"), SubResource("scanner_faster"), SubResource("scanner_auto"), SubResource("scanner_calibrated")])
 
 [sub_resource type="Resource" id="branch_3"]
 script = ExtResource("6_branch")
-title = "Cleaning"
-steps = Array[ExtResource("5_upgrade")]([SubResource("cleaning_2")])
+title = "Sorting"
+steps = Array[ExtResource("5_upgrade")]([SubResource("diverter_powered"), SubResource("sort_auto"), SubResource("sort_fast"), SubResource("grading_table")])
 
 [sub_resource type="Resource" id="branch_4"]
 script = ExtResource("6_branch")
+title = "Cleaning"
+steps = Array[ExtResource("5_upgrade")]([SubResource("cleaning_2"), SubResource("wash_strong"), SubResource("cleaning_3"), SubResource("cleaning_continuous")])
+
+[sub_resource type="Resource" id="branch_5"]
+script = ExtResource("6_branch")
 title = "Dispatch"
-steps = Array[ExtResource("5_upgrade")]([SubResource("crate_small"), SubResource("crate_large"), SubResource("clear_floor")])
+steps = Array[ExtResource("5_upgrade")]([SubResource("crate_small"), SubResource("crate_large"), SubResource("auto_seal"), SubResource("hatch_fast"), SubResource("auto_dispatch"), SubResource("crate_freight"), SubResource("clear_floor")])
+
+[sub_resource type="Resource" id="branch_6"]
+script = ExtResource("6_branch")
+title = "PATCH"
+steps = Array[ExtResource("5_upgrade")]([SubResource("patch_repair_fast"), SubResource("patch_auto"), SubResource("patch_diagnostics"), SubResource("patch_preventive"), SubResource("patch_rescan")])
 
 [resource]
 script = ExtResource("1_script")
@@ -181,7 +627,7 @@ scale = 1.0
 product = SubResource("product")
 source = SubResource("source")
 rooms = Array[ExtResource("4_room")]([SubResource("room_n"), SubResource("room_e"), SubResource("room_w")])
-branches = Array[ExtResource("6_branch")]([SubResource("branch_0"), SubResource("branch_1"), SubResource("branch_2"), SubResource("branch_3"), SubResource("branch_4")])
+branches = Array[ExtResource("6_branch")]([SubResource("branch_0"), SubResource("branch_1"), SubResource("branch_2"), SubResource("branch_3"), SubResource("branch_4"), SubResource("branch_5"), SubResource("branch_6")])
 key_upgrade = SubResource("clear_floor")
 classification = "freight"
 blockout_scene = ExtResource("8_blockout")
@@ -189,21 +635,38 @@ handin_seconds = 1.5
 cutscene = ExtResource("7_cut")
 beats = {
 "bought_habitats_4": PackedStringArray("MGMT_2_3_1", "MGMT_2_3_2", "MGMT_THANK_YOU", "MGMT_POO_PLEASE", "PATCH_2_4_1", "PATCH_2_4_2", "PATCH_2_4_3"),
+"bought_habitats_8": PackedStringArray("MGMT_2_5_1", "MGMT_2_5_2", "MGMT_2_5_3", "MGMT_POO_PLEASE", "PATCH_2_5_1", "PATCH_2_5_2", "PATCH_2_5_3"),
+"bought_habitats_16": PackedStringArray("PATCH_2_8_1", "PATCH_2_8_2", "PATCH_2_8_3", "PATCH_2_8_4"),
+"bought_sort_auto": PackedStringArray("PATCH_2_6_1", "PATCH_2_6_2", "PATCH_2_6_3"),
+"card": PackedStringArray("PATCH_2_7_1", "PATCH_2_7_2"),
 "dispatch_3": PackedStringArray("PATCH_2_3_1", "PATCH_2_3_2", "PATCH_2_3_3", "PATCH_2_3_4"),
+"first_repair": PackedStringArray("PATCH_2_2_1"),
 "key_bought": PackedStringArray("MGMT_2_7_1", "PATCH_2_9_1", "MGMT_2_7_2", "PATCH_2_9_2", "MGMT_2_7_3", "MGMT_2_7_4", "PATCH_2_9_3", "MGMT_2_7_5"),
+"plan_done": PackedStringArray("MGMT_2_4_1", "MGMT_2_4_2", "MGMT_2_4_3", "MGMT_POO_PLEASE"),
 "start": PackedStringArray("MGMT_2_1_1", "MGMT_2_1_2", "MGMT_2_1_3", "MGMT_POO_PLEASE", "PATCH_2_1_1", "PATCH_2_1_2", "PATCH_2_1_3")
 }
+plans = Array[ExtResource("10_plan")]([SubResource("plan_0"), SubResource("plan_1"), SubResource("plan_2")])
+plan_growth = 2.0
+offline_model = ExtResource("11_offline")
 music = &"music_hall"
 base_stats = {
+"belt_buffer": 7.0,
 "belt_speed": 0.25,
 "clean_amount": 0.3,
 "clean_time": 4.0,
 "crate_capacity": 6.0,
+"dispatch_time": 1.5,
 "habitats": 1.0,
+"jam_chance": 0.04,
+"manual_bonus": 0.1,
+"manual_clear": 0.1,
 "misfit_mult": 0.6,
 "part_penalty": 0.2,
 "premium_c": 0.3,
 "premium_mult": 1.6,
 "premium_q": 0.55,
+"release_time": 2.0,
+"repair_time": 8.0,
+"scan_noise": 0.12,
 "scan_time": 1.0
 }

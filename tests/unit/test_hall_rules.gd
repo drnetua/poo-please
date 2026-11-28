@@ -1,6 +1,7 @@
 extends RefCounted
 ## HallRules: premium fit vs mis-sort, standard, part-full penalty, cleaning lowers
-## contamination only, lane cycling, inflow by habitats.
+## contamination only, lane cycling, inflow by habitats; automation: the classifier's
+## lanes, doubtful readings, the manual dispatch bonus, auto-read noise; diagnostics.
 
 func _p(q: float, c: float) -> PieceState:
     var p := PieceState.new()
@@ -37,3 +38,33 @@ func run(t: Callable) -> void:
     t.call(is_equal_approx(HallRules.inflow(s), def.source.inflow), "one habitat feeds the belt")
     s.bought[&"habitats_4"] = true
     t.call(is_equal_approx(HallRules.inflow(s), def.source.inflow * 4.0), "habitats multiply the inflow")
+
+    var a := GradeState.new(def)
+    t.call(HallRules.auto_lane(Vector2(0.7, 0.1), a) == HallRules.PREMIUM, "classifier: a fit goes Premium")
+    t.call(HallRules.auto_lane(Vector2(0.7, 0.5), a) == HallRules.CLEANING, "classifier: good but dirty goes to Cleaning")
+    t.call(HallRules.auto_lane(Vector2(0.3, 0.1), a) == HallRules.STANDARD, "classifier: poor goes Standard")
+    t.call(HallRules.doubtful(Vector2(0.6, 0.1), a) and not HallRules.doubtful(Vector2(0.9, 0.0), a),
+        "readings near a threshold are doubtful")
+    var rng := RandomNumberGenerator.new()
+    rng.seed = 7
+    var worst := 0.0
+    for i in 200:
+        var rd := HallRules.auto_read(good, a, rng)
+        worst = maxf(worst, maxf(absf(rd.x - good.quality), absf(rd.y - good.contamination)))
+    t.call(worst > 0.0 and worst <= 0.12 + 0.0001, "auto readings stay within scan_noise")
+    t.call(HallRules.dispatch_payout(100.0, true, a) == 100.0, "no manual bonus before auto-dispatch")
+    a.bought[&"auto_dispatch"] = true
+    t.call(is_equal_approx(HallRules.dispatch_payout(100.0, true, a), 110.0) and HallRules.dispatch_payout(100.0, false, a) == 100.0,
+        "a pull by hand pays +10% once auto-dispatch exists")
+    var snap := {"belt": 3, "buffer": 7, "jammed": false, "cleaning": 0, "crates_blocked": false}
+    t.call(HallRules.bottleneck(snap) == &"none", "diagnostics: flowing")
+    snap.belt = 7
+    t.call(HallRules.bottleneck(snap) == &"inspection", "diagnostics: a full belt points at inspection")
+    snap.cleaning = 3
+    t.call(HallRules.bottleneck(snap) == &"cleaning", "diagnostics: a cleaning queue")
+    snap.crates_blocked = true
+    t.call(HallRules.bottleneck(snap) == &"dispatch", "diagnostics: crates waiting for DISPATCH")
+    snap.jammed = true
+    t.call(HallRules.bottleneck(snap) == &"jam", "diagnostics: a jam first")
+    snap = {"belt": 0, "buffer": 7, "jammed": false, "cleaning": 0, "crates_blocked": false}
+    t.call(HallRules.bottleneck(snap) == &"inflow", "diagnostics: an empty belt points at inflow")

@@ -5,6 +5,7 @@ extends Node
 ## Expects to be a child of the Visor (which has show_message()).
 
 signal finished
+signal line(id: StringName)   ## Each line as it shows (the in-room ending follows them).
 
 @onready var _visor: Node = get_parent()
 var _queue: Array = []
@@ -35,6 +36,7 @@ func _next() -> void:
     if Game.profile != null:
         Game.profile.mark_scene(beat.id)
     _show("%s%s" % [_tag(beat.speaker), tr(beat.id)])
+    line.emit(beat.id)
     if _auto > 0.0:
         var serial := _serial
         get_tree().create_timer(_auto).timeout.connect(func() -> void:

@@ -34,3 +34,6 @@ const PATH := "res://data/grades/grade_%02d.tres"   ## % grade number (1-5).
 @export var music: StringName = &""       ## Sound cue looped while the grade is open.
 ## Base values of grade-specific stats (stat name -> number); see GradeRules.value().
 @export var base_stats: Dictionary = {}
+## Offline progress rule: a script with static apply(state, elapsed, rng) -> Dictionary
+## (OfflineShift when unset). The result's "key" names its visor report line.
+@export var offline_model: Script
