@@ -1,19 +1,22 @@
 extends SceneTree
 ## Headless balance sim for the Assembly Works (Grade 04). A modelled player fills one
-## frame at a time: tests cells from the rack (HANDLE s per move + test_time), keeps
-## the frame_slots most even of what was tested (the rest stay on the rack, tagged),
-## deep-checks a cell with CHECK_P (deep_check_time; a defect is discarded), balances
-## at RATE until the class the cells allow (A if all are A, else B, else just passing),
-## walks to E (TRIP), runs the stand, seals and dispatches. A failed battery comes back
-## and every cell in it is deep-checked. The cheapest affordable step is bought on each
-## shop trip. Prints the minute of each purchase.
-## Run: godot --headless -s res://tests/sim/assembly_sim.gd
+## frame at a time: tests cells from the rack (HANDLE s per move + test_time; nothing
+## with the automatic tester), deep-checks a cell with CHECK_P (defects are known with
+## PATCH's detection), fills the frame slot by slot with the cell nearest the line's
+## charge (by hand, with the matcher, or by the auto-sorter's blurred pick), balances at RATE to the class the
+## cells allow (the automatic balancer's target once it is bought), walks to E (TRIP;
+## not with continuous testing), runs the stand, seals (not with automatic passports)
+## and dispatches (not with auto-dispatch). A failed battery comes back and every cell
+## in it is deep-checked. Breakdowns cost PATCH's repair (or a call / hand clearing).
+## Plans pay. The cheapest affordable step is bought on each shop trip.
+## Prints the minute of each purchase. Run: godot --headless -s res://tests/sim/assembly_sim.gd
 
 const HANDLE := 0.6
 const CHECK_P := 0.3
 const RATE := 0.5
+const AUTO_RATE := 0.6
 const TRIP := 2.0
-const SPARE := 0.5   ## Extra cells tested per frame slot, to have some to match.
+const HAND_CLEAR := 4.0
 
 var s: GradeState
 var rng := RandomNumberGenerator.new()
@@ -31,24 +34,26 @@ func _init() -> void:
     var bought := 0
     var batteries := 0
     var fails := 0
+    var classes := [0, 0, 0]
     print("grade 4 (Assembly Works)")
     while not s.has(def.key_upgrade) and t < 3.0 * 3600.0:
         var frame := _fill(AssemblyRules.frame_slots(s))
-        var target := _target(frame)
-        while AssemblyRules.stability(frame) < target:
-            AssemblyRules.apply_charges(frame, AssemblyRules.balance_step(frame, RATE, 0.1, s))
-            _wait(0.1)
-        _wait(TRIP + HANDLE + 0.6 + GradeRules.value(s, &"stand_time", 3.0))
+        _balance(frame)
+        _fault()
+        _wait((0.0 if _has(&"auto_stand") else TRIP + HANDLE) + 0.6 + GradeRules.value(s, &"stand_time", 3.0))
         if not AssemblyRules.stand_passes(frame, s):
             fails += 1
             for c in frame:
                 c.suspect = true
                 rack.append(c)
-            _wait(TRIP)
+            _wait(0.0 if _has(&"auto_stand") else TRIP)
             continue
-        _wait(2.0 * HANDLE + GradeRules.value(s, &"dispatch_time", 1.5) + TRIP)
-        s.tokens += AssemblyRules.payout(frame, s)
+        var manual := not _has(&"auto_dispatch")
+        _wait((0.0 if _has(&"auto_passports") else HANDLE) + (HANDLE + TRIP if manual else 1.5) + GradeRules.value(s, &"dispatch_time", 1.5))
+        s.tokens += GradeRules.manual_payout(AssemblyRules.payout(frame, s), manual, s)
+        Plans.on_hand_in(s, frame.size())
         batteries += 1
+        classes[AssemblyRules.battery_class(frame, s)] += 1
         var avail := shop.available_steps()
         avail.sort_custom(func(a: UpgradeDef, b: UpgradeDef) -> bool: return a.cost < b.cost)
         if not avail.is_empty() and s.tokens >= avail[0].cost:
@@ -56,11 +61,15 @@ func _init() -> void:
             for step in avail:
                 if shop.buy(step):
                     bought += 1
-                    print("  %5.1f min  BOUGHT %-16s %6.0f  (balance %.0f, battery %d: %s, %d%%)" % [t / 60.0, step.id,
-                        step.cost, s.tokens, batteries, AssemblyRules.CLASSES[AssemblyRules.battery_class(frame, s)],
+                    print("  %5.1f min  BOUGHT %-20s %6.0f  (balance %.0f, battery %d: %d cells, %s, %d%%)" % [t / 60.0, step.id,
+                        step.cost, s.tokens, batteries, frame.size(), AssemblyRules.CLASSES[AssemblyRules.battery_class(frame, s)],
                         roundi(AssemblyRules.stability(frame) * 100.0)])
-    print("PERFECT BALANCE at %.1f min after %d purchases, %d batteries, %d stand failures" % [t / 60.0, bought, batteries, fails])
+    print("PERFECT BALANCE at %.1f min after %d purchases, %d batteries (C/B/A %s), %d stand failures" % [t / 60.0, bought,
+        batteries, classes, fails])
     quit(0)
+
+func _has(stat: StringName) -> bool:
+    return GradeRules.has(s, stat)
 
 ## Time passes; cells arrive on the rack.
 func _wait(dt: float) -> void:
@@ -71,50 +80,74 @@ func _wait(dt: float) -> void:
         if rack.size() < AssemblyRules.rack_capacity(s):
             rack.append(AssemblyRules.roll_cell(rng, s))
 
-## Test enough cells (deep-checking some), deep-check every suspect from a failed
-## battery, discard defects found, then keep the most even run of `slots` by charge;
-## the rest stay on the rack.
+## A breakdown after a use: PATCH by himself, or the player calls him.
+func _fault() -> void:
+    if rng.randf() < GradeRules.value(s, &"fault_chance", 0.04):
+        _wait(GradeRules.value(s, &"repair_time", 8.0) + (0.0 if _has(&"patch_auto") else HAND_CLEAR))
+
+## Fill the frame slot by slot: test cells as they come (deep-checking some), drop
+## defects found, deep-check every suspect from a failed battery, and place the usable
+## cell nearest the line's charge (the auto-sorter's pick is blurred by sort_error).
 func _fill(slots: int) -> Array:
-    var want := slots + int(ceil(slots * SPARE))
-    while true:
-        var tested := rack.filter(func(c: Dictionary) -> bool: return c.tested)
-        var fresh := rack.filter(func(c: Dictionary) -> bool: return not c.tested)
-        if tested.size() >= slots and (tested.size() >= want or fresh.is_empty()):
-            break
-        if fresh.is_empty():
-            _wait(1.0)
-            continue
-        var c: Dictionary = fresh[0]
-        _wait(2.0 * HANDLE + GradeRules.value(s, &"test_time", 1.0))
-        c.tested = true
-        if rng.randf() < CHECK_P:
+    var line := []
+    line.resize(slots)
+    line.fill({})
+    for i in slots:
+        while rack.filter(func(c: Dictionary) -> bool: return AssemblyRules.usable(c)).size() < mini(3, slots - i):
+            var fresh := rack.filter(func(c: Dictionary) -> bool: return not c.tested)
+            if fresh.is_empty():
+                if rack.any(func(c: Dictionary) -> bool: return AssemblyRules.usable(c)):
+                    break
+                _wait(1.0)
+                continue
+            _test(fresh[0])
+        for c in rack.filter(func(x: Dictionary) -> bool: return x.get("suspect", false) and not x.checked):
+            _wait(2.0 * HANDLE)
             _check(c)
-    for c in rack.filter(func(x: Dictionary) -> bool: return x.get("suspect", false) and not x.checked):
-        _wait(2.0 * HANDLE)
+            if c.defect:
+                rack.erase(c)
+        var auto := _has(&"auto_sort")
+        var pick := AssemblyRules.match_pick(line, rack, GradeRules.value(s, &"sort_error", 8.0) if auto else 0.0, rng)
+        if pick < 0:
+            _wait(1.0)
+            pick = -1
+        while pick < 0:
+            var fresh := rack.filter(func(c: Dictionary) -> bool: return not c.tested)
+            if fresh.is_empty():
+                _wait(1.0)
+            else:
+                _test(fresh[0])
+            pick = AssemblyRules.match_pick(line, rack)
+        line[i] = rack.pop_at(pick)
+        _wait(0.5 if auto else (HANDLE if _has(&"matcher") else 2.0 * HANDLE))
+    return line
+
+func _test(c: Dictionary) -> void:
+    var auto := _has(&"auto_test")
+    _wait(0.0 if auto else 2.0 * HANDLE + GradeRules.value(s, &"test_time", 1.0))
+    c.tested = true
+    if c.defect and AssemblyRules.quick_reveals(s, rng):
+        c.checked = true
+    elif not _has(&"defect_detection") and rng.randf() < CHECK_P:
         _check(c)
-    var tested := rack.filter(func(c: Dictionary) -> bool: return c.tested)
-    if tested.size() < slots:
-        return _fill(slots)
-    tested.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return a.charge < b.charge)
-    var best := 0
-    for i in tested.size() - slots + 1:
-        if tested[i + slots - 1].charge / tested[i].charge < tested[best + slots - 1].charge / tested[best].charge:
-            best = i
-    var frame := tested.slice(best, best + slots)
-    for c in frame:
+    if c.checked and c.defect:
         rack.erase(c)
-        _wait(2.0 * HANDLE)
-    return frame
+        _wait(0.0 if _has(&"auto_feed") else HANDLE)
 
 func _check(c: Dictionary) -> void:
     _wait(GradeRules.value(s, &"deep_check_time", 3.0))
     c.checked = true
-    if c.defect:
-        rack.erase(c)
-        _wait(HANDLE)
 
-## How even the player balances: A when every cell is A, B when the worst is B, else
-## just over the stand's bar.
+## By hand: A when every cell is A, B when the worst is B, else just over the stand's
+## bar. Once the line runs by itself (continuous testing), the automatic balancer's
+## target at its rate.
+func _balance(frame: Array) -> void:
+    var auto := _has(&"auto_balance") and _has(&"auto_stand")
+    var target := AssemblyRules.auto_target(s) if auto else _target(frame)
+    while AssemblyRules.stability(frame) < target:
+        AssemblyRules.apply_charges(frame, AssemblyRules.balance_step(frame, AUTO_RATE if auto else RATE, 0.1, s))
+        _wait(0.1)
+
 func _target(frame: Array) -> float:
     var worst := 2
     for c in frame:

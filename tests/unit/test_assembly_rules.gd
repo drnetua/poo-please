@@ -57,3 +57,33 @@ func run(t: Callable) -> void:
             return
     t.call(defects > 10 and defects < 80 and classes.min() > 50, "rolled cells: some defects, all classes (%d, %s)" % [defects, classes])
     t.call(AssemblyRules.frame_slots(s) == 4 and AssemblyRules.rack_capacity(s) == 8, "a 4-slot frame, an 8-cell rack")
+
+    var rack := [_c(80.0), _c(104.0), {"charge": 101.0, "cls": 2, "defect": true, "tested": true, "checked": true},
+        {"charge": 100.0, "cls": 2, "defect": false, "tested": false, "checked": false}, _c(120.0)]
+    var line := [_c(100.0), _c(102.0), {}, {}]
+    t.call(AssemblyRules.match_pick(line, rack) == 1, "the matcher takes the usable cell nearest the line's charge")
+    t.call(AssemblyRules.match_pick([{}, {}], rack) == 1, "an empty line starts from the middle of the usable cells")
+    t.call(AssemblyRules.match_pick(line, [rack[2], rack[3]]) == -1, "known defects and untested cells are never picked")
+    var off_spot := 0
+    var r2 := RandomNumberGenerator.new()
+    r2.seed = 7
+    for i in 200:
+        if AssemblyRules.match_pick(line, rack, 30.0, r2) != 1:
+            off_spot += 1
+    t.call(off_spot > 10, "the automatic sorter's error sometimes picks worse (%d of 200)" % off_spot)
+    var sorted := rack.duplicate()
+    AssemblyRules.sort_rack(sorted)
+    t.call(not sorted[0].tested and sorted[1].charge == 80.0 and sorted[-1].charge == 120.0, "sorting bins: untested first, then by charge")
+    t.call(AssemblyRules.auto_target(s) < GradeRules.value(s, &"class_a", 0.95), "the automatic balancer stops short of class A")
+    t.call(not AssemblyRules.quick_reveals(s, rng), "a plain quick test shows no defect")
+    s.bought[&"defect_detection"] = true
+    t.call(AssemblyRules.quick_reveals(s, rng), "PATCH's detection shows every defect")
+
+    var off := GradeState.new(def)
+    t.call(AssemblyOffline.apply(off, 3600.0, rng).batteries == 0, "offline: nothing without full automation")
+    for id in [&"auto_test", &"auto_sort", &"auto_balance", &"continuous_testing", &"auto_passports", &"auto_ship", &"patch_patrol"]:
+        off.bought[id] = true
+    var o := AssemblyOffline.apply(off, 3600.0, rng)
+    var once := AssemblyOffline.apply(GradeState.from_save(def, off.to_save()), 300.0, rng)
+    t.call(o.batteries > 0 and o.key == "UI_OFFLINE_ASSEMBLY" and is_equal_approx(off.tokens, o.payout), "offline: batteries shipped and paid (%d)" % o.batteries)
+    t.call(o.batteries <= once.batteries + 3, "offline is capped at %d s (%d vs %d)" % [AssemblyOffline.CAP, o.batteries, once.batteries])

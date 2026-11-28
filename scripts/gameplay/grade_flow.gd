@@ -156,7 +156,7 @@ func _offline(seconds: float) -> void:
     var model: Script = _g.shift.def.offline_model if _g.shift.def.offline_model != null else OfflineShift
     var r: Dictionary = model.apply(_g.shift, seconds, rng)
     EventLog.log_event("offline", r)
-    if r.get("pieces", r.get("containers", r.get("runs", 0))) > 0:   # anything happened while away
+    if r.get("pieces", r.get("containers", r.get("runs", r.get("batteries", 0)))) > 0:   # anything happened while away
         r.payout = roundi(r.payout)
         _g.visor.show_message(tr(r.get("key", "UI_OFFLINE")).format(r))
 

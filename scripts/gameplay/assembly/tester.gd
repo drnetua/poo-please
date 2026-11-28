@@ -3,15 +3,24 @@ extends Node3D
 ## (test_time) shows its CHARGE and CLASS on the visor and tags the cell. Press CHECK
 ## for the slow deep check (deep_check_time), which reveals a hidden defect, the
 ## risk the director may take or not. Click the plate with an empty hand to lift the
-## cell. Children: "Plate" and "Check" (each with an Area3D), "Spot" (where the cell
+## cell. A sharper tester (test_accuracy) or PATCH's defect detection shows a defect
+## in the quick test already. Each test may break the tester (MachineFault).
+## Children: "Plate" and "Check" (each with an Area3D), "Spot" (where the cell
 ## stands), "Lamp" (lit while working).
 
 var working := false
 var _g: Node
 var _shown := {}
+var _rng := RandomNumberGenerator.new()
 
 func setup(gameplay: Node) -> void:
     _g = gameplay
+    add_to_group("machine_tester")
+    _rng.randomize()
+
+func down() -> bool:
+    var f := get_tree().get_first_node_in_group("fault")
+    return f != null and f.is_down(&"tester")
 
 func on_press(collider: Node, _point: Vector3) -> void:
     var part := collider.get_parent()
@@ -27,6 +36,8 @@ func on_press(collider: Node, _point: Vector3) -> void:
         Sound.play(&"click_test")
         if _g.shift.tester.tested:
             _show()
+        elif down():
+            _g.flow.say(tr("UI_FAULT").format({"machine": tr("UI_MACHINE_TESTER")}))
         else:
             _work(GradeRules.value(_g.shift, &"test_time", 1.0), &"tested")
     elif not carry.holding() and not _g.shift.tester.is_empty():
@@ -39,7 +50,7 @@ func on_press(collider: Node, _point: Vector3) -> void:
 ## Start the deep check of the tested cell on the plate (false when refused).
 func deep_check() -> bool:
     var c: Dictionary = _g.shift.tester
-    if working or c.is_empty() or not c.tested or c.checked:
+    if working or c.is_empty() or not c.tested or c.checked or down():
         return false
     _work(GradeRules.value(_g.shift, &"deep_check_time", 3.0), &"checked")
     return true
@@ -57,8 +68,11 @@ func _work(seconds: float, mark: StringName) -> void:
         if _g.shift.tester.is_empty():
             return
         _g.shift.tester[mark] = true
+        if mark == &"tested" and _g.shift.tester.defect and AssemblyRules.quick_reveals(_g.shift, _rng):
+            _g.shift.tester.checked = true
         Sound.play(&"click_test")
-        _show())
+        _show()
+        get_tree().get_first_node_in_group("fault").maybe_break(&"tester"))
 
 func _show() -> void:
     var c: Dictionary = _g.shift.tester

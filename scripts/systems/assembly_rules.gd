@@ -84,15 +84,65 @@ static func stand_passes(frame: Array, state: GradeState) -> bool:
     return not cells_in(frame).any(func(c: Dictionary) -> bool: return c.defect) \
         and stability(frame) >= GradeRules.value(state, &"pass_stability", 0.75)
 
-## Tokens for a dispatched battery: base value per 100 capacity × the class multiplier.
+## Tokens for a dispatched battery: base value per 100 capacity × the class multiplier,
+## and longer lines are worth more (line_value, from the Frame steps).
 static func payout(frame: Array, state: GradeState) -> float:
     var mult := [1.0, GradeRules.value(state, &"mult_b", 1.5), GradeRules.value(state, &"mult_a", 2.2)]
-    return state.def.product.base_value * capacity(frame) / 100.0 * mult[battery_class(frame, state)]
+    return state.def.product.base_value * capacity(frame) / 100.0 * mult[battery_class(frame, state)] \
+        * (1.0 + GradeRules.value(state, &"line_value", 0.0))
 
 ## The M4.2 battery passport's values.
 static func passport(frame: Array, state: GradeState) -> Dictionary:
     return {"cells": cells_in(frame).size(), "capacity": roundi(capacity(frame)),
         "stability": roundi(stability(frame) * 100.0), "class": CLASSES[battery_class(frame, state)]}
+
+## Does a quick test show a hidden defect? Always with PATCH's defect detection,
+## else at the tester's accuracy (0 at first).
+static func quick_reveals(state: GradeState, rng: RandomNumberGenerator) -> bool:
+    return GradeRules.has(state, &"defect_detection") or rng.randf() < GradeRules.value(state, &"test_accuracy", 0.0)
+
+## Tested cells usable in a frame: not known to be defective.
+static func usable(c: Dictionary) -> bool:
+    return c.tested and not (c.checked and c.defect)
+
+## The rack cell (index) whose charge best matches the frame: the mean of what stands
+## in it, or the middle of the usable cells for an empty frame. `error` (charge units)
+## blurs the choice: the automatic sorter's, while a hand (the matcher) has none.
+## -1 when no usable cell waits.
+static func match_pick(frame: Array, rack: Array, error: float = 0.0, rng: RandomNumberGenerator = null) -> int:
+    var idx := []
+    for i in rack.size():
+        if usable(rack[i]):
+            idx.append(i)
+    if idx.is_empty():
+        return -1
+    var placed := cells_in(frame)
+    var target := 0.0
+    if placed.is_empty():
+        var charges := idx.map(func(i: int) -> float: return rack[i].charge)
+        charges.sort()
+        target = charges[charges.size() / 2]
+    else:
+        target = capacity(frame) / placed.size()
+    if rng != null and error > 0.0:
+        target += rng.randf_range(-error, error)
+    var best: int = idx[0]
+    for i in idx:
+        if absf(rack[i].charge - target) < absf(rack[best].charge - target):
+            best = i
+    return best
+
+## Sorting bins: untested cells first (in arrival order), then tested ones by charge.
+static func sort_rack(rack: Array) -> void:
+    var fresh := rack.filter(func(c: Dictionary) -> bool: return not c.tested)
+    var tested := rack.filter(func(c: Dictionary) -> bool: return c.tested)
+    tested.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return a.charge < b.charge)
+    rack.assign(fresh + tested)
+
+## The stability the automatic balancer stops at (below class A: fine balancing by
+## hand is the only way to the top class).
+static func auto_target(state: GradeState) -> float:
+    return GradeRules.value(state, &"auto_balance_cap", 0.9)
 
 static func frame_slots(state: GradeState) -> int:
     return int(GradeRules.value(state, &"frame_slots", 4.0))

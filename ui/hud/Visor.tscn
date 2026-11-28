@@ -15,6 +15,8 @@ mouse_filter = 2
 theme_override_constants/separation = 6
 
 [node name="Balance" type="Label" parent="Root"]
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.8)
+theme_override_constants/outline_size = 6
 layout_mode = 2
 theme_override_font_sizes/font_size = 22
 text = "TOKENS: 0"
@@ -26,6 +28,8 @@ mouse_filter = 2
 theme_override_constants/separation = 10
 
 [node name="Label" type="Label" parent="Root/Box"]
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.8)
+theme_override_constants/outline_size = 6
 layout_mode = 2
 
 [node name="Bar" type="ProgressBar" parent="Root/Box"]
@@ -36,12 +40,18 @@ mouse_filter = 2
 show_percentage = false
 
 [node name="Readings" type="Label" parent="Root"]
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.8)
+theme_override_constants/outline_size = 6
 layout_mode = 2
 
 [node name="Status" type="Label" parent="Root"]
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.8)
+theme_override_constants/outline_size = 6
 layout_mode = 2
 
 [node name="Message" type="Label" parent="Root"]
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.8)
+theme_override_constants/outline_size = 6
 layout_mode = 2
 autowrap_mode = 3
 

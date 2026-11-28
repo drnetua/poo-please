@@ -3,11 +3,12 @@ extends Node3D
 ## at the grade's inflow, up to rack_capacity; the flow waits, nothing is lost. Click a
 ## cell to lift it; click the rack with a cell in hand to put it back. Tested cells
 ## show their class colour and charge (CellLook), so like can be matched with like.
-## Four cells wait when the director arrives. Children: "Grip" (Area3D over the rack),
-## "Cells" (built here, a row of COLUMNS per shelf).
+## Four cells wait when the director arrives. With sorting bins ("sort_bins") tested
+## cells stand ordered by charge. Children: "Grip" (Area3D over the rack), "Cells"
+## (built here, a row of COLUMNS per shelf).
 
-const COLUMNS := 4
-const STEP := Vector3(0.055, 0.1, 0.0)
+const COLUMNS := 5
+const STEP := Vector3(0.05, 0.085, 0.0)
 const FIRST_CELLS := 4
 
 var _g: Node
@@ -62,7 +63,11 @@ func _on_tick(delta: float) -> void:
             _g.shift.cells.append(AssemblyRules.roll_cell(_rng, _g.shift))
 
 func _process(_delta: float) -> void:
-    if _g == null or _shown == _g.shift.cells.hash():
+    if _g == null:
+        return
+    if GradeRules.has(_g.shift, &"sort_bins") and not _g.flow.locked:
+        AssemblyRules.sort_rack(_g.shift.cells)
+    if _shown == _g.shift.cells.hash():
         return
     _shown = _g.shift.cells.hash()
     for c in $Cells.get_children():

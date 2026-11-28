@@ -9,6 +9,8 @@
 [ext_resource type="Resource" path="res://data/cutscenes/cutscene_04.tres" id="7_cut"]
 [ext_resource type="PackedScene" path="res://scenes/grades/Grade04Blockout.tscn" id="8_blockout"]
 [ext_resource type="Script" path="res://scripts/defs/stat_effect.gd" id="9_effect"]
+[ext_resource type="Script" path="res://scripts/defs/plan_def.gd" id="10_plan"]
+[ext_resource type="Script" path="res://scripts/systems/assembly_offline.gd" id="11_offline"]
 
 [sub_resource type="Resource" id="product"]
 script = ExtResource("2_product")
@@ -21,6 +23,24 @@ inflow = 8.0
 quality = 0.5
 quality_spread = 0.2
 contamination = 0.0
+
+[sub_resource type="Resource" id="plan_0"]
+script = ExtResource("10_plan")
+title = "UI_PLAN_STANDARD"
+units = 40
+bonus = 60.0
+
+[sub_resource type="Resource" id="plan_1"]
+script = ExtResource("10_plan")
+title = "UI_PLAN_EXTRA"
+units = 100
+bonus = 120.0
+
+[sub_resource type="Resource" id="plan_2"]
+script = ExtResource("10_plan")
+title = "UI_PLAN_OVERTIME"
+units = 200
+bonus = 220.0
 
 [sub_resource type="Resource" id="room_n"]
 script = ExtResource("4_room")
@@ -50,7 +70,7 @@ mode = 0
 script = ExtResource("5_upgrade")
 id = &"more_shelves"
 title = "UPG_MORE_SHELVES"
-cost = 60.0
+cost = 24.0
 description = "UPG_MORE_SHELVES_DESC"
 effects = Array[ExtResource("9_effect")]([SubResource("more_shelves_e0")])
 
@@ -64,9 +84,91 @@ mode = 2
 script = ExtResource("5_upgrade")
 id = &"faster_feed"
 title = "UPG_FASTER_FEED"
-cost = 140.0
+cost = 56.0
 description = "UPG_FASTER_FEED_DESC"
 effects = Array[ExtResource("9_effect")]([SubResource("faster_feed_e0")])
+
+[sub_resource type="Resource" id="clean_supply_e0"]
+script = ExtResource("9_effect")
+stat = &"defect_chance"
+value = 0.6
+mode = 2
+
+[sub_resource type="Resource" id="clean_supply"]
+script = ExtResource("5_upgrade")
+id = &"clean_supply"
+title = "UPG_CLEAN_SUPPLY"
+cost = 88.0
+description = "UPG_CLEAN_SUPPLY_DESC"
+effects = Array[ExtResource("9_effect")]([SubResource("clean_supply_e0")])
+
+[sub_resource type="Resource" id="cell_store_e0"]
+script = ExtResource("9_effect")
+stat = &"rack_capacity"
+value = 20.0
+mode = 0
+
+[sub_resource type="Resource" id="cell_store_e1"]
+script = ExtResource("9_effect")
+stat = &"inflow"
+value = 1.3
+mode = 2
+
+[sub_resource type="Resource" id="cell_store"]
+script = ExtResource("5_upgrade")
+id = &"cell_store"
+title = "UPG_CELL_STORE"
+cost = 128.0
+description = "UPG_CELL_STORE_DESC"
+effects = Array[ExtResource("9_effect")]([SubResource("cell_store_e0"), SubResource("cell_store_e1")])
+
+[sub_resource type="Resource" id="better_suppliers_e0"]
+script = ExtResource("9_effect")
+stat = &"quality"
+value = 0.15
+mode = 1
+
+[sub_resource type="Resource" id="better_suppliers"]
+script = ExtResource("5_upgrade")
+id = &"better_suppliers"
+title = "UPG_BETTER_SUPPLIERS"
+cost = 192.0
+description = "UPG_BETTER_SUPPLIERS_DESC"
+effects = Array[ExtResource("9_effect")]([SubResource("better_suppliers_e0")])
+
+[sub_resource type="Resource" id="auto_feed_e0"]
+script = ExtResource("9_effect")
+stat = &"auto_feed"
+value = 1.0
+mode = 0
+
+[sub_resource type="Resource" id="auto_feed_e1"]
+script = ExtResource("9_effect")
+stat = &"inflow"
+value = 1.2
+mode = 2
+
+[sub_resource type="Resource" id="auto_feed"]
+script = ExtResource("5_upgrade")
+id = &"auto_feed"
+title = "UPG_AUTO_FEED"
+cost = 240.0
+description = "UPG_AUTO_FEED_DESC"
+effects = Array[ExtResource("9_effect")]([SubResource("auto_feed_e0"), SubResource("auto_feed_e1")])
+
+[sub_resource type="Resource" id="express_feed_e0"]
+script = ExtResource("9_effect")
+stat = &"inflow"
+value = 1.4
+mode = 2
+
+[sub_resource type="Resource" id="express_feed"]
+script = ExtResource("5_upgrade")
+id = &"express_feed"
+title = "UPG_EXPRESS_FEED"
+cost = 440.0
+description = "UPG_EXPRESS_FEED_DESC"
+effects = Array[ExtResource("9_effect")]([SubResource("express_feed_e0")])
 
 [sub_resource type="Resource" id="fast_tester_e0"]
 script = ExtResource("9_effect")
@@ -84,9 +186,107 @@ mode = 2
 script = ExtResource("5_upgrade")
 id = &"fast_tester"
 title = "UPG_FAST_TESTER"
-cost = 80.0
+cost = 32.0
 description = "UPG_FAST_TESTER_DESC"
 effects = Array[ExtResource("9_effect")]([SubResource("fast_tester_e0"), SubResource("fast_tester_e1")])
+
+[sub_resource type="Resource" id="test_rig_e0"]
+script = ExtResource("9_effect")
+stat = &"test_time"
+value = 0.5
+mode = 2
+
+[sub_resource type="Resource" id="test_rig"]
+script = ExtResource("5_upgrade")
+id = &"test_rig"
+title = "UPG_TEST_RIG"
+cost = 72.0
+description = "UPG_TEST_RIG_DESC"
+effects = Array[ExtResource("9_effect")]([SubResource("test_rig_e0")])
+
+[sub_resource type="Resource" id="precise_tester_e0"]
+script = ExtResource("9_effect")
+stat = &"test_accuracy"
+value = 0.5
+mode = 0
+
+[sub_resource type="Resource" id="precise_tester"]
+script = ExtResource("5_upgrade")
+id = &"precise_tester"
+title = "UPG_PRECISE_TESTER"
+cost = 120.0
+description = "UPG_PRECISE_TESTER_DESC"
+effects = Array[ExtResource("9_effect")]([SubResource("precise_tester_e0")])
+
+[sub_resource type="Resource" id="deep_scanner_e0"]
+script = ExtResource("9_effect")
+stat = &"deep_check_time"
+value = 0.4
+mode = 2
+
+[sub_resource type="Resource" id="deep_scanner"]
+script = ExtResource("5_upgrade")
+id = &"deep_scanner"
+title = "UPG_DEEP_SCANNER"
+cost = 168.0
+description = "UPG_DEEP_SCANNER_DESC"
+effects = Array[ExtResource("9_effect")]([SubResource("deep_scanner_e0")])
+
+[sub_resource type="Resource" id="auto_test_e0"]
+script = ExtResource("9_effect")
+stat = &"auto_test"
+value = 1.0
+mode = 0
+
+[sub_resource type="Resource" id="auto_test"]
+script = ExtResource("5_upgrade")
+id = &"auto_test"
+title = "UPG_AUTO_TEST"
+cost = 260.0
+description = "UPG_AUTO_TEST_DESC"
+effects = Array[ExtResource("9_effect")]([SubResource("auto_test_e0")])
+
+[sub_resource type="Resource" id="charge_bins_e0"]
+script = ExtResource("9_effect")
+stat = &"sort_bins"
+value = 1.0
+mode = 0
+
+[sub_resource type="Resource" id="charge_bins"]
+script = ExtResource("5_upgrade")
+id = &"charge_bins"
+title = "UPG_CHARGE_BINS"
+cost = 52.0
+description = "UPG_CHARGE_BINS_DESC"
+effects = Array[ExtResource("9_effect")]([SubResource("charge_bins_e0")])
+
+[sub_resource type="Resource" id="charge_matcher_e0"]
+script = ExtResource("9_effect")
+stat = &"matcher"
+value = 1.0
+mode = 0
+
+[sub_resource type="Resource" id="charge_matcher"]
+script = ExtResource("5_upgrade")
+id = &"charge_matcher"
+title = "UPG_CHARGE_MATCHER"
+cost = 136.0
+description = "UPG_CHARGE_MATCHER_DESC"
+effects = Array[ExtResource("9_effect")]([SubResource("charge_matcher_e0")])
+
+[sub_resource type="Resource" id="auto_sort_e0"]
+script = ExtResource("9_effect")
+stat = &"auto_sort"
+value = 1.0
+mode = 0
+
+[sub_resource type="Resource" id="auto_sort"]
+script = ExtResource("5_upgrade")
+id = &"auto_sort"
+title = "UPG_AUTO_SORT"
+cost = 280.0
+description = "UPG_AUTO_SORT_DESC"
+effects = Array[ExtResource("9_effect")]([SubResource("auto_sort_e0")])
 
 [sub_resource type="Resource" id="frame_8_e0"]
 script = ExtResource("9_effect")
@@ -94,13 +294,65 @@ stat = &"frame_slots"
 value = 8.0
 mode = 0
 
+[sub_resource type="Resource" id="frame_8_e1"]
+script = ExtResource("9_effect")
+stat = &"line_value"
+value = 0.25
+mode = 1
+
+[sub_resource type="Resource" id="frame_8_e2"]
+script = ExtResource("9_effect")
+stat = &"quota"
+value = 1.5
+mode = 2
+
 [sub_resource type="Resource" id="frame_8"]
 script = ExtResource("5_upgrade")
 id = &"frame_8"
 title = "UPG_FRAME_8"
-cost = 250.0
+cost = 100.0
 description = "UPG_FRAME_8_DESC"
-effects = Array[ExtResource("9_effect")]([SubResource("frame_8_e0")])
+effects = Array[ExtResource("9_effect")]([SubResource("frame_8_e0"), SubResource("frame_8_e1"), SubResource("frame_8_e2")])
+
+[sub_resource type="Resource" id="frame_16_e0"]
+script = ExtResource("9_effect")
+stat = &"frame_slots"
+value = 16.0
+mode = 0
+
+[sub_resource type="Resource" id="frame_16_e1"]
+script = ExtResource("9_effect")
+stat = &"line_value"
+value = 0.35
+mode = 1
+
+[sub_resource type="Resource" id="frame_16"]
+script = ExtResource("5_upgrade")
+id = &"frame_16"
+title = "UPG_FRAME_16"
+cost = 320.0
+description = "UPG_FRAME_16_DESC"
+effects = Array[ExtResource("9_effect")]([SubResource("frame_16_e0"), SubResource("frame_16_e1")])
+
+[sub_resource type="Resource" id="frame_32_e0"]
+script = ExtResource("9_effect")
+stat = &"frame_slots"
+value = 32.0
+mode = 0
+
+[sub_resource type="Resource" id="frame_32_e1"]
+script = ExtResource("9_effect")
+stat = &"line_value"
+value = 0.5
+mode = 1
+
+[sub_resource type="Resource" id="frame_32"]
+script = ExtResource("5_upgrade")
+id = &"frame_32"
+title = "UPG_FRAME_32"
+cost = 800.0
+description = "UPG_FRAME_32_DESC"
+effects = Array[ExtResource("9_effect")]([SubResource("frame_32_e0"), SubResource("frame_32_e1")])
 
 [sub_resource type="Resource" id="fast_balancer_e0"]
 script = ExtResource("9_effect")
@@ -112,7 +364,7 @@ mode = 2
 script = ExtResource("5_upgrade")
 id = &"fast_balancer"
 title = "UPG_FAST_BALANCER"
-cost = 100.0
+cost = 40.0
 description = "UPG_FAST_BALANCER_DESC"
 effects = Array[ExtResource("9_effect")]([SubResource("fast_balancer_e0")])
 
@@ -126,15 +378,63 @@ mode = 2
 script = ExtResource("5_upgrade")
 id = &"low_loss"
 title = "UPG_LOW_LOSS"
-cost = 200.0
+cost = 80.0
 description = "UPG_LOW_LOSS_DESC"
 effects = Array[ExtResource("9_effect")]([SubResource("low_loss_e0")])
+
+[sub_resource type="Resource" id="auto_balance_e0"]
+script = ExtResource("9_effect")
+stat = &"auto_balance"
+value = 1.0
+mode = 0
+
+[sub_resource type="Resource" id="auto_balance"]
+script = ExtResource("5_upgrade")
+id = &"auto_balance"
+title = "UPG_AUTO_BALANCE"
+cost = 220.0
+description = "UPG_AUTO_BALANCE_DESC"
+effects = Array[ExtResource("9_effect")]([SubResource("auto_balance_e0")])
+
+[sub_resource type="Resource" id="fine_balancer_e0"]
+script = ExtResource("9_effect")
+stat = &"balance_loss"
+value = 0.5
+mode = 2
+
+[sub_resource type="Resource" id="fine_balancer"]
+script = ExtResource("5_upgrade")
+id = &"fine_balancer"
+title = "UPG_FINE_BALANCER"
+cost = 300.0
+description = "UPG_FINE_BALANCER_DESC"
+effects = Array[ExtResource("9_effect")]([SubResource("fine_balancer_e0")])
+
+[sub_resource type="Resource" id="precision_balancer_e0"]
+script = ExtResource("9_effect")
+stat = &"balance_speed"
+value = 1.5
+mode = 2
+
+[sub_resource type="Resource" id="precision_balancer_e1"]
+script = ExtResource("9_effect")
+stat = &"auto_balance_cap"
+value = 0.03
+mode = 1
+
+[sub_resource type="Resource" id="precision_balancer"]
+script = ExtResource("5_upgrade")
+id = &"precision_balancer"
+title = "UPG_PRECISION_BALANCER"
+cost = 480.0
+description = "UPG_PRECISION_BALANCER_DESC"
+effects = Array[ExtResource("9_effect")]([SubResource("precision_balancer_e0"), SubResource("precision_balancer_e1")])
 
 [sub_resource type="Resource" id="perfect_balance"]
 script = ExtResource("5_upgrade")
 id = &"perfect_balance"
 title = "UPG_PERFECT_BALANCE"
-cost = 800.0
+cost = 2400.0
 description = "UPG_PERFECT_BALANCE_DESC"
 is_key = true
 effects = Array[ExtResource("9_effect")]([])
@@ -149,9 +449,51 @@ mode = 2
 script = ExtResource("5_upgrade")
 id = &"fast_stand"
 title = "UPG_FAST_STAND"
-cost = 90.0
+cost = 36.0
 description = "UPG_FAST_STAND_DESC"
 effects = Array[ExtResource("9_effect")]([SubResource("fast_stand_e0")])
+
+[sub_resource type="Resource" id="second_stand_e0"]
+script = ExtResource("9_effect")
+stat = &"stand_time"
+value = 0.5
+mode = 2
+
+[sub_resource type="Resource" id="second_stand"]
+script = ExtResource("5_upgrade")
+id = &"second_stand"
+title = "UPG_SECOND_STAND"
+cost = 168.0
+description = "UPG_SECOND_STAND_DESC"
+effects = Array[ExtResource("9_effect")]([SubResource("second_stand_e0")])
+
+[sub_resource type="Resource" id="continuous_testing_e0"]
+script = ExtResource("9_effect")
+stat = &"auto_stand"
+value = 1.0
+mode = 0
+
+[sub_resource type="Resource" id="continuous_testing"]
+script = ExtResource("5_upgrade")
+id = &"continuous_testing"
+title = "UPG_CONTINUOUS_TESTING"
+cost = 272.0
+description = "UPG_CONTINUOUS_TESTING_DESC"
+effects = Array[ExtResource("9_effect")]([SubResource("continuous_testing_e0")])
+
+[sub_resource type="Resource" id="load_bank_e0"]
+script = ExtResource("9_effect")
+stat = &"pass_stability"
+value = -0.05
+mode = 1
+
+[sub_resource type="Resource" id="load_bank"]
+script = ExtResource("5_upgrade")
+id = &"load_bank"
+title = "UPG_LOAD_BANK"
+cost = 380.0
+description = "UPG_LOAD_BANK_DESC"
+effects = Array[ExtResource("9_effect")]([SubResource("load_bank_e0")])
 
 [sub_resource type="Resource" id="fast_dock_e0"]
 script = ExtResource("9_effect")
@@ -163,39 +505,167 @@ mode = 2
 script = ExtResource("5_upgrade")
 id = &"fast_dock"
 title = "UPG_FAST_DOCK"
-cost = 60.0
+cost = 24.0
 description = "UPG_FAST_DOCK_DESC"
 effects = Array[ExtResource("9_effect")]([SubResource("fast_dock_e0")])
+
+[sub_resource type="Resource" id="second_dock_e0"]
+script = ExtResource("9_effect")
+stat = &"dispatch_time"
+value = 0.5
+mode = 2
+
+[sub_resource type="Resource" id="second_dock"]
+script = ExtResource("5_upgrade")
+id = &"second_dock"
+title = "UPG_SECOND_DOCK"
+cost = 144.0
+description = "UPG_SECOND_DOCK_DESC"
+effects = Array[ExtResource("9_effect")]([SubResource("second_dock_e0")])
+
+[sub_resource type="Resource" id="auto_ship_e0"]
+script = ExtResource("9_effect")
+stat = &"auto_dispatch"
+value = 1.0
+mode = 0
+
+[sub_resource type="Resource" id="auto_ship"]
+script = ExtResource("5_upgrade")
+id = &"auto_ship"
+title = "UPG_AUTO_SHIP"
+cost = 288.0
+description = "UPG_AUTO_SHIP_DESC"
+effects = Array[ExtResource("9_effect")]([SubResource("auto_ship_e0")])
+
+[sub_resource type="Resource" id="premium_contracts_e0"]
+script = ExtResource("9_effect")
+stat = &"mult_b"
+value = 0.3
+mode = 1
+
+[sub_resource type="Resource" id="premium_contracts_e1"]
+script = ExtResource("9_effect")
+stat = &"mult_a"
+value = 0.6
+mode = 1
+
+[sub_resource type="Resource" id="premium_contracts"]
+script = ExtResource("5_upgrade")
+id = &"premium_contracts"
+title = "UPG_PREMIUM_CONTRACTS"
+cost = 520.0
+description = "UPG_PREMIUM_CONTRACTS_DESC"
+effects = Array[ExtResource("9_effect")]([SubResource("premium_contracts_e0"), SubResource("premium_contracts_e1")])
+
+[sub_resource type="Resource" id="patch_quick_fix_e0"]
+script = ExtResource("9_effect")
+stat = &"repair_time"
+value = 0.5
+mode = 2
+
+[sub_resource type="Resource" id="patch_quick_fix"]
+script = ExtResource("5_upgrade")
+id = &"patch_quick_fix"
+title = "UPG_PATCH_QUICK_FIX"
+cost = 60.0
+description = "UPG_PATCH_QUICK_FIX_DESC"
+effects = Array[ExtResource("9_effect")]([SubResource("patch_quick_fix_e0")])
+
+[sub_resource type="Resource" id="patch_patrol_e0"]
+script = ExtResource("9_effect")
+stat = &"patch_auto"
+value = 1.0
+mode = 0
+
+[sub_resource type="Resource" id="patch_patrol"]
+script = ExtResource("5_upgrade")
+id = &"patch_patrol"
+title = "UPG_PATCH_PATROL"
+cost = 128.0
+description = "UPG_PATCH_PATROL_DESC"
+effects = Array[ExtResource("9_effect")]([SubResource("patch_patrol_e0")])
+
+[sub_resource type="Resource" id="patch_maintenance_e0"]
+script = ExtResource("9_effect")
+stat = &"fault_chance"
+value = 0.5
+mode = 2
+
+[sub_resource type="Resource" id="patch_maintenance"]
+script = ExtResource("5_upgrade")
+id = &"patch_maintenance"
+title = "UPG_PATCH_MAINTENANCE"
+cost = 180.0
+description = "UPG_PATCH_MAINTENANCE_DESC"
+effects = Array[ExtResource("9_effect")]([SubResource("patch_maintenance_e0")])
+
+[sub_resource type="Resource" id="defect_detection_e0"]
+script = ExtResource("9_effect")
+stat = &"defect_detection"
+value = 1.0
+mode = 0
+
+[sub_resource type="Resource" id="defect_detection"]
+script = ExtResource("5_upgrade")
+id = &"defect_detection"
+title = "UPG_DEFECT_DETECTION"
+cost = 240.0
+description = "UPG_DEFECT_DETECTION_DESC"
+effects = Array[ExtResource("9_effect")]([SubResource("defect_detection_e0")])
+
+[sub_resource type="Resource" id="auto_passports_e0"]
+script = ExtResource("9_effect")
+stat = &"auto_passports"
+value = 1.0
+mode = 0
+
+[sub_resource type="Resource" id="auto_passports"]
+script = ExtResource("5_upgrade")
+id = &"auto_passports"
+title = "UPG_AUTO_PASSPORTS"
+cost = 340.0
+description = "UPG_AUTO_PASSPORTS_DESC"
+effects = Array[ExtResource("9_effect")]([SubResource("auto_passports_e0")])
 
 [sub_resource type="Resource" id="branch_0"]
 script = ExtResource("6_branch")
 title = "Intake"
-steps = Array[ExtResource("5_upgrade")]([SubResource("more_shelves"), SubResource("faster_feed")])
+steps = Array[ExtResource("5_upgrade")]([SubResource("more_shelves"), SubResource("faster_feed"), SubResource("clean_supply"), SubResource("cell_store"), SubResource("better_suppliers"), SubResource("auto_feed"), SubResource("express_feed")])
 
 [sub_resource type="Resource" id="branch_1"]
 script = ExtResource("6_branch")
 title = "Tester"
-steps = Array[ExtResource("5_upgrade")]([SubResource("fast_tester")])
+steps = Array[ExtResource("5_upgrade")]([SubResource("fast_tester"), SubResource("test_rig"), SubResource("precise_tester"), SubResource("deep_scanner"), SubResource("auto_test")])
 
 [sub_resource type="Resource" id="branch_2"]
 script = ExtResource("6_branch")
-title = "Frame"
-steps = Array[ExtResource("5_upgrade")]([SubResource("frame_8")])
+title = "Sorting"
+steps = Array[ExtResource("5_upgrade")]([SubResource("charge_bins"), SubResource("charge_matcher"), SubResource("auto_sort")])
 
 [sub_resource type="Resource" id="branch_3"]
 script = ExtResource("6_branch")
-title = "Balancer"
-steps = Array[ExtResource("5_upgrade")]([SubResource("fast_balancer"), SubResource("low_loss"), SubResource("perfect_balance")])
+title = "Frame"
+steps = Array[ExtResource("5_upgrade")]([SubResource("frame_8"), SubResource("frame_16"), SubResource("frame_32")])
 
 [sub_resource type="Resource" id="branch_4"]
 script = ExtResource("6_branch")
-title = "Stand"
-steps = Array[ExtResource("5_upgrade")]([SubResource("fast_stand")])
+title = "Balancer"
+steps = Array[ExtResource("5_upgrade")]([SubResource("fast_balancer"), SubResource("low_loss"), SubResource("auto_balance"), SubResource("fine_balancer"), SubResource("precision_balancer"), SubResource("perfect_balance")])
 
 [sub_resource type="Resource" id="branch_5"]
 script = ExtResource("6_branch")
+title = "Stand"
+steps = Array[ExtResource("5_upgrade")]([SubResource("fast_stand"), SubResource("second_stand"), SubResource("continuous_testing"), SubResource("load_bank")])
+
+[sub_resource type="Resource" id="branch_6"]
+script = ExtResource("6_branch")
 title = "Dispatch"
-steps = Array[ExtResource("5_upgrade")]([SubResource("fast_dock")])
+steps = Array[ExtResource("5_upgrade")]([SubResource("fast_dock"), SubResource("second_dock"), SubResource("auto_ship"), SubResource("premium_contracts")])
+
+[sub_resource type="Resource" id="branch_7"]
+script = ExtResource("6_branch")
+title = "PATCH"
+steps = Array[ExtResource("5_upgrade")]([SubResource("patch_quick_fix"), SubResource("patch_patrol"), SubResource("patch_maintenance"), SubResource("defect_detection"), SubResource("auto_passports")])
 
 [resource]
 script = ExtResource("1_script")
@@ -206,13 +676,17 @@ scale = 1.0
 product = SubResource("product")
 source = SubResource("source")
 rooms = Array[ExtResource("4_room")]([SubResource("room_n"), SubResource("room_e"), SubResource("room_w")])
-branches = Array[ExtResource("6_branch")]([SubResource("branch_0"), SubResource("branch_1"), SubResource("branch_2"), SubResource("branch_3"), SubResource("branch_4"), SubResource("branch_5")])
+branches = Array[ExtResource("6_branch")]([SubResource("branch_0"), SubResource("branch_1"), SubResource("branch_2"), SubResource("branch_3"), SubResource("branch_4"), SubResource("branch_5"), SubResource("branch_6"), SubResource("branch_7")])
 key_upgrade = SubResource("perfect_balance")
 classification = "ballast"
 blockout_scene = ExtResource("8_blockout")
 handin_seconds = 1.5
 cutscene = ExtResource("7_cut")
 beats = {
+"archive_nav": PackedStringArray("PATCH_4_7_1"),
+"bought_auto_passports": PackedStringArray("PATCH_4_8_1", "PATCH_4_8_2", "PATCH_4_8_3"),
+"bought_frame_16": PackedStringArray("MGMT_4_5_1", "MGMT_4_5_2", "MGMT_PATH", "PATCH_4_4_1", "PATCH_4_4_2", "PATCH_4_4_3"),
+"bought_frame_32": PackedStringArray("MGMT_4_6_1", "MGMT_4_6_2", "MGMT_4_6_3", "MGMT_PATH", "PATCH_4_6_1", "PATCH_4_6_2", "PATCH_4_6_3"),
 "bought_frame_8": PackedStringArray("MGMT_4_3_1", "MGMT_4_3_2", "MGMT_4_3_3", "MGMT_PATH", "PATCH_4_3_1", "PATCH_4_3_2", "PATCH_4_3_3"),
 "first_battery": PackedStringArray("PATCH_4_2_1", "PATCH_4_2_2", "PATCH_4_2_3"),
 "first_failure": PackedStringArray("MGMT_4_4_1", "MGMT_4_4_2", "MGMT_4_4_3", "MGMT_PATH", "PATCH_4_5_1", "PATCH_4_5_2", "PATCH_4_5_3"),
@@ -220,7 +694,11 @@ beats = {
 "start": PackedStringArray("MGMT_4_1_1", "MGMT_4_1_2", "MGMT_PATH", "PATCH_4_1_1", "PATCH_4_1_2", "PATCH_4_1_3")
 }
 music = &"music_assembly"
+plans = Array[ExtResource("10_plan")]([SubResource("plan_0"), SubResource("plan_1"), SubResource("plan_2")])
+plan_growth = 2.0
+offline_model = ExtResource("11_offline")
 base_stats = {
+"auto_balance_cap": 0.9,
 "balance_loss": 1.0,
 "balance_speed": 0.25,
 "charge_mean": 100.0,
@@ -230,12 +708,17 @@ base_stats = {
 "deep_check_time": 3.0,
 "defect_chance": 0.05,
 "dispatch_time": 1.5,
+"fault_chance": 0.04,
 "frame_slots": 4.0,
 "manual_bonus": 0.1,
+"manual_clear": 0.1,
 "mult_a": 2.2,
 "mult_b": 1.5,
 "pass_stability": 0.75,
 "rack_capacity": 8.0,
+"repair_time": 8.0,
+"sort_error": 8.0,
 "stand_time": 3.0,
+"test_accuracy": 0.0,
 "test_time": 1.0
 }

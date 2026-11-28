@@ -4,9 +4,13 @@ extends Node3D
 ## to place it (a filled slot swaps); with an empty hand, to lift its cell. The
 ## balance gauge's needle stands at center when the cells are even and swings out with
 ## the spread; the visor shows CAPACITY · STABILITY · CLASS. Locked (and empty-looking)
-## while the battery is at the stand in E. Children: "Slots" (built here), "Gauge/Needle".
+## while the battery is at the stand in E. The charge matcher ("matcher"): a click on an
+## empty slot with an empty hand fills it with the tested rack cell nearest the line's
+## charge. A long frame packs its slots closer (and smaller) to stay on the bench.
+## Children: "Slots" (built here), "Gauge/Needle".
 
 const STEP := 0.07
+const SPAN := 0.76   ## The most bench the line may take, metres.
 const NEEDLE_MAX := 80.0   ## Degrees at a stability of 0.5 or less.
 
 var _g: Node
@@ -36,6 +40,13 @@ func on_press(collider: Node, _point: Vector3) -> void:
     elif not old.is_empty():
         _g.shift.frame[i] = {}
         carry.take(old)
+    elif GradeRules.has(_g.shift, &"matcher"):
+        var pick := AssemblyRules.match_pick(_g.shift.frame, _g.shift.cells)
+        if pick < 0:
+            _wobble()
+            return
+        _g.shift.frame[i] = _g.shift.cells.pop_at(pick)
+        Sound.play(&"click_test")
 
 func status_lines() -> Array[String]:
     var out: Array[String] = []
@@ -68,9 +79,11 @@ func _build() -> void:
         $Slots.remove_child(c)   # free the names now: a slot's name is its index
         c.queue_free()
     var f: Array = _g.shift.frame
+    var step := minf(STEP, SPAN / f.size())
     for i in f.size():
         var n := CellLook.make(f[i], str(i), true) if not f[i].is_empty() else _empty_slot(str(i))
-        n.position.x = (i - (f.size() - 1) / 2.0) * STEP
+        n.position.x = (i - (f.size() - 1) / 2.0) * step
+        n.scale = Vector3.ONE * minf(1.0, step / 0.05)
         $Slots.add_child(n)
 
 ## An empty slot: a dark socket with the same click area as a cell.
