@@ -43,3 +43,13 @@ func run(t: Callable) -> void:
     var hs := GradeState.from_save(hall, h.to_save())
     t.call(hs.crates[&"premium"].size() == 1 and hs.sealed.has(&"premium") and hs.dispatches == 3 and hs.visor_on,
         "Hall crates, seals and dispatches round-trip; visor stays on")
+
+    var ref: GradeDef = load(GradeDef.PATH % 3)
+    var g3 := GradeState.new(ref)
+    g3.rack.assign([2, 1, 0])
+    g3.cartridges.append({"seed": 0.4, "purity": 0.7, "stable": true})
+    g3.hopper = 3
+    g3.sealed[&"rack"] = true
+    var r3 := GradeState.from_save(ref, g3.to_save())
+    t.call(r3.rack == [2, 1, 0] and r3.cartridges.size() == 1 and is_equal_approx(r3.cartridges[0].purity, 0.7)
+        and r3.hopper == 3 and r3.sealed.has(&"rack"), "Refinery rack, cartridges, hopper and seal round-trip")

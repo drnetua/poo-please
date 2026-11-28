@@ -2,7 +2,8 @@ extends Node
 ## Plays named sound cues from data/audio/sound_bank.tres (autoload "Sound").
 ## Cues without a file get a ToneSynth placeholder, made once and cached. SFX go
 ## through a small player pool; music loops on its own player and can drag to a stop
-## (the Grade 01 ending: "the tune drags and cuts out").
+## (the Grade 01 ending: "the tune drags and cuts out"). The reactor hum is one more
+## looping player whose pitch follows the tuning (Grade 03).
 
 signal played(id: StringName)   ## Every cue played (tests and the playtest log listen).
 
@@ -11,7 +12,8 @@ const POOL := 8
 ## Every cue the code plays; the bank must have each (tests/unit/test_sound_bank.gd).
 const CUES := [&"meow", &"plop", &"rustle", &"crack", &"whoosh", &"lever", &"rumble",
     &"hatch", &"rattle", &"chime", &"visor", &"scratch", &"purr", &"shutters", &"music_habitat",
-    &"belt", &"scan", &"music_hall", &"jam", &"repair", &"tracks", &"report", &"hydraulic", &"meow_slow"]
+    &"belt", &"scan", &"music_hall", &"jam", &"repair", &"tracks", &"report", &"hydraulic", &"meow_slow",
+    &"hum", &"music_refinery", &"crystal", &"press"]
 
 var _bank: SoundBank
 var _cache := {}
@@ -19,6 +21,7 @@ var _players: Array[AudioStreamPlayer] = []
 var _next := 0
 var _music: AudioStreamPlayer
 var _music_id: StringName = &""
+var _hum: AudioStreamPlayer
 
 func _ready() -> void:
     _bank = load(BANK)
@@ -28,6 +31,8 @@ func _ready() -> void:
         _players.append(p)
     _music = AudioStreamPlayer.new()
     add_child(_music)
+    _hum = AudioStreamPlayer.new()
+    add_child(_hum)
 
 func play(id: StringName) -> void:
     var cue := _cue(id)
@@ -55,6 +60,24 @@ func music(id: StringName) -> void:
     _music.pitch_scale = 1.0
     _music.play()
     played.emit(id)
+
+## The reactor hum: on/off, pitch_scale following how close the tuning is.
+func hum(on: bool, pitch: float = 1.0) -> void:
+    if not on:
+        _hum.stop()
+        return
+    if not _hum.playing:
+        var cue := _cue(&"hum")
+        if cue == null:
+            return
+        _hum.stream = _stream(cue)
+        _hum.bus = cue.bus
+        _hum.volume_db = cue.volume_db
+        _hum.play()
+    _hum.pitch_scale = clampf(pitch, 0.25, 4.0)
+
+func hum_pitch() -> float:
+    return _hum.pitch_scale if _hum.playing else 0.0
 
 func music_playing() -> StringName:
     return _music_id if _music.playing else &""

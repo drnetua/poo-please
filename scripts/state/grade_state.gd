@@ -15,7 +15,10 @@ var arm_wind := 0.0          ## Seconds the robotic arm will still run.
 var seen: Dictionary = {}    ## One-time events already fired (crayons, lines).
 var crates: Dictionary = {}  ## Hall: lane StringName -> Array[PieceState] in that lane's crate.
 var sealed: Dictionary = {}  ## Hall: lane StringName -> true when its crate is sealed.
-var dispatches := 0          ## Hall: crates dispatched this shift.
+var dispatches := 0          ## Hall / Refinery: crates or racks dispatched this shift.
+var rack: Array[int] = []    ## Refinery: classes of the cells on the rack (0 C, 1 B, 2 A).
+var cartridges: Array[Dictionary] = []   ## Refinery: run output waiting at E, {seed, purity}.
+var hopper := 0              ## Refinery: crates waiting in the hopper.
 
 ## Unsold product on hand (pieces in the box).
 var stock: int:
@@ -66,6 +69,10 @@ func to_save() -> ShiftSave:
     for lane in sealed:
         s.sealed.append(String(lane))
     s.dispatches = dispatches
+    s.rack = PackedInt32Array(rack)
+    for c in cartridges:
+        s.cartridges.append_array([c.seed, c.purity])
+    s.hopper = hopper
     return s
 
 static func from_save(grade_def: GradeDef, s: ShiftSave) -> GradeState:
@@ -82,6 +89,10 @@ static func from_save(grade_def: GradeDef, s: ShiftSave) -> GradeState:
     for lane in s.sealed:
         g.sealed[StringName(lane)] = true
     g.dispatches = s.dispatches
+    g.rack.assign(Array(s.rack))
+    for i in range(0, s.cartridges.size() - 1, 2):
+        g.cartridges.append({"seed": s.cartridges[i], "purity": s.cartridges[i + 1]})
+    g.hopper = s.hopper
     g.plans_issued = s.plans_issued
     g.plan_round = s.plan_round
     g.plan_units = s.plan_units

@@ -6,7 +6,8 @@ extends Node3D
 ##   bought, then he goes by himself. He rolls to the jam, works it off, rolls home;
 ##   the first repair fires "first_repair" (PATCH 2.2).
 ## - Lingering (2.7): sent to a habitat card, he stands there longer than a check needs.
-## Children: "Body" (with an Area3D to click him; the cat rides on it).
+## Children: "Body" (with an Area3D to click him; the cat rides on it). Grades without
+## a belt (the Refinery) get the same PATCH, idling.
 
 const SPEED := 0.5
 const JAM_SPOT := Vector3(-0.16, 0.8, -0.3)
@@ -27,10 +28,11 @@ func setup(gameplay: Node) -> void:
     _home = position
     add_to_group("patch")
     _belt = get_tree().get_first_node_in_group("belt")
-    _belt.jam_changed.connect(_on_jam)
+    if _belt != null:
+        _belt.jam_changed.connect(_on_jam)
 
 func on_press(_collider: Node, _point: Vector3) -> void:
-    if _belt.jammed:
+    if _belt != null and _belt.jammed:
         repair()
     else:
         Sound.play(&"purr")   # the cat answers for him
@@ -39,7 +41,7 @@ func set_hover(on: bool, _collider: Node) -> void:
     Highlight.set_on($Body, on)
 
 func repair() -> void:
-    if _going or not _belt.jammed:
+    if _going or _belt == null or not _belt.jammed:
         return
     _going = true
     await _roll(JAM_SPOT)

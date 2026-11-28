@@ -239,6 +239,42 @@ seconds = 2.4
 sweep = -0.5
 noise = 0.0
 
+[sub_resource type="Resource" id="hum"]
+script = ExtResource("2_cue")
+id = &"hum"
+bus = &"SFX"
+volume_db = -14.0
+notes = PackedFloat32Array(220.0, 220.0)
+bpm = 40.0
+
+[sub_resource type="Resource" id="music_refinery"]
+script = ExtResource("2_cue")
+id = &"music_refinery"
+bus = &"Music"
+volume_db = -16.0
+notes = PackedFloat32Array(146.83, 174.61, 220.0, 174.61, 164.81, 196.0, 246.94, 196.0, 146.83, 174.61, 220.0, 261.63, 246.94, 220.0, 196.0, 174.61)
+bpm = 104.0
+
+[sub_resource type="Resource" id="crystal"]
+script = ExtResource("2_cue")
+id = &"crystal"
+bus = &"SFX"
+volume_db = -8.0
+hz = 1320.0
+seconds = 0.6
+sweep = 0.25
+noise = 0.0
+
+[sub_resource type="Resource" id="press"]
+script = ExtResource("2_cue")
+id = &"press"
+bus = &"SFX"
+volume_db = -6.0
+hz = 80.0
+seconds = 0.35
+sweep = -0.3
+noise = 0.6
+
 [resource]
 script = ExtResource("1_bank")
-cues = Array[ExtResource("2_cue")]([SubResource("meow"), SubResource("plop"), SubResource("rustle"), SubResource("crack"), SubResource("whoosh"), SubResource("lever"), SubResource("rumble"), SubResource("hatch"), SubResource("rattle"), SubResource("chime"), SubResource("visor"), SubResource("scratch"), SubResource("purr"), SubResource("shutters"), SubResource("music_habitat"), SubResource("belt"), SubResource("scan"), SubResource("music_hall"), SubResource("jam"), SubResource("repair"), SubResource("tracks"), SubResource("report"), SubResource("hydraulic"), SubResource("meow_slow")])
+cues = Array[ExtResource("2_cue")]([SubResource("meow"), SubResource("plop"), SubResource("rustle"), SubResource("crack"), SubResource("whoosh"), SubResource("lever"), SubResource("rumble"), SubResource("hatch"), SubResource("rattle"), SubResource("chime"), SubResource("visor"), SubResource("scratch"), SubResource("purr"), SubResource("shutters"), SubResource("music_habitat"), SubResource("belt"), SubResource("scan"), SubResource("music_hall"), SubResource("jam"), SubResource("repair"), SubResource("tracks"), SubResource("report"), SubResource("hydraulic"), SubResource("meow_slow"), SubResource("hum"), SubResource("music_refinery"), SubResource("crystal"), SubResource("press")])

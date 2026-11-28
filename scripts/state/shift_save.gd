@@ -16,3 +16,6 @@ extends Resource
 @export var crates: Dictionary = {}    ## Hall: lane -> packed triplets, like `box`.
 @export var sealed: Array[String] = [] ## Hall: lanes whose crate is sealed.
 @export var dispatches: int = 0
+@export var rack: PackedInt32Array = PackedInt32Array()          ## Refinery: cell classes.
+@export var cartridges: PackedFloat32Array = PackedFloat32Array() ## Refinery: [seed, purity] pairs.
+@export var hopper: int = 0                                      ## Refinery: crates waiting.
