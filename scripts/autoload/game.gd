@@ -12,6 +12,8 @@ const PLACEHOLDER := "res://scenes/menu/Placeholder.tscn"
 const OPTIONS := "res://scenes/menu/Options.tscn"
 const DISPLAY := "res://scenes/menu/Display.tscn"
 const SLOT_SELECT := "res://scenes/menu/SlotSelect.tscn"
+const AUDIO := "res://scenes/menu/Audio.tscn"
+const FLAGS := "res://scenes/menu/Flags.tscn"
 const GRADE_PATH := "res://data/grades/grade_%02d.tres"
 
 var profile: ProfileState

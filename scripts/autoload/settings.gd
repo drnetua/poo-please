@@ -60,8 +60,8 @@ func _apply_volume(bus: String) -> void:
     if idx < 0:
         return
     var v: float = _volumes[bus]
-    AudioServer.set_bus_mute(idx, v <= 0.0)
-    AudioServer.set_bus_volume_db(idx, linear_to_db(maxf(v, 0.0001)))
+    AudioServer.set_bus_mute(idx, OptionsModel.muted(v))
+    AudioServer.set_bus_volume_db(idx, OptionsModel.volume_db(v))
 
 func _save() -> void:
     var cfg := ConfigFile.new()

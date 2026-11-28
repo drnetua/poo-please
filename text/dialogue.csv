@@ -38,3 +38,7 @@ UI_SLOT_OVERWRITE,Overwrite this save?,Перезаписати це збере�
 UI_YES,Yes,Так
 UI_NO,No,Ні
 UI_CONFIRM,Confirm,Підтвердження
+UI_OPTIONS_MASTER,Master,Загальна гучність
+UI_FLAG_DEBUG_ENABLED,Debug tools,Інструменти налагодження
+UI_FLAG_SKIP_CUTSCENES,Skip cutscenes,Пропускати кат-сцени
+UI_FLAG_REDUCED_MOTION,Reduced motion,Менше руху

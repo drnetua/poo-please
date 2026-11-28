@@ -1,6 +1,6 @@
 extends Control
-## Options screen (milestone #5). Display is live; Audio and Flags are still
-## placeholders that return here.
+## Options screen (milestone #5): routes to the Display, Audio and Flags pages,
+## each of which returns here.
 
 const ITEMS := [
     {"id": "display", "key": "UI_OPTIONS_DISPLAY"},
@@ -21,8 +21,8 @@ func _route(id: String) -> void:
         "display":
             Game.go_to(Game.DISPLAY)
         "audio":
-            Game.go_placeholder("UI_OPTIONS_AUDIO", Game.OPTIONS)
+            Game.go_to(Game.AUDIO)
         "flags":
-            Game.go_placeholder("UI_OPTIONS_FLAGS", Game.OPTIONS)
+            Game.go_to(Game.FLAGS)
         "back":
             Game.go_menu()
