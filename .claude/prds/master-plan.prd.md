@@ -49,8 +49,8 @@ We'll know we're right when **every milestone below can be taken through `/plan`
 | 3 | New Game / Slot Select | A player picks one of three save slots (empty/occupied shown) and starts a fresh profile. | complete | Slot Select screen; overwrite asks Yes/No (No focused); new game saves at once; live-verified on 4.7.2 |
 | 4 | Continue | A player resumes the most recently saved slot directly. | complete | Menu Continue → `latest_index()`; shown only when a save exists |
 | 5 | Options | A player adjusts SFX and Music, toggles the flags page, and on a Display page picks a windowed resolution (≥ 1280×720, sizes that fit the screen) and toggles fullscreen; settings persist. | complete | Display, Audio (Master/Music/SFX) and Flags pages; persist to user://settings.cfg; live-verified on 4.7.2 |
-| 6 | Credits | A placeholder credits screen displays and returns to menu. | pending | — |
-| 7 | Debug Menu | A builder jumps to any Grade 01–05 (temporary) and plays any cutscene from a list. | pending | — |
+| 6 | Credits | A placeholder credits screen displays and returns to menu. | complete | Scrollable credits (names TBD) + engine-supplied Godot licence; live-verified |
+| 7 | Debug Menu | A builder jumps to any Grade 01–05 (temporary) and plays any cutscene from a list. | complete | Grades gated on data (01 only today); cutscenes show a draft title card and return here; debug runs never write saves |
 | 8 | Grade 01 — Habitat | Poop Collector loop playable end-to-end in greybox: collect → clean → hand-in (lever) → shop; the visor is the first purchase; crayon prompts; ends at LITTER BOX 9000. | pending | — |
 | 9 | Grade 02 — Hall | Collection Supervisor loop playable in greybox; PATCH introduced; dispatch via lever; predecessor cards; ends at CLEAR FLOOR. | pending | — |
 | 10 | Grade 03 — Refinery | Refinery Manager loop playable in greybox; reactor runs; secret piece #1 (Lerato's note); ends at OPEN INTAKE. | pending | — |

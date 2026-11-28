@@ -1,8 +1,7 @@
 extends Control
 ## Top-level menu (milestone #2). Builds its buttons in code from MainMenuModel.ITEMS
 ## and routes by id. New Game opens Slot Select; Continue resumes the latest slot;
-## Options opens its screen; Credits / Debug route to the shared placeholder
-## (their own screens are milestones #6/#7).
+## Options, Credits and Debug open their own screens.
 ## The item list and visibility rules live in MainMenuModel (autoload-free, testable).
 
 func _ready() -> void:
@@ -19,8 +18,8 @@ func _route(id: String) -> void:
         "options":
             Game.go_to(Game.OPTIONS)
         "credits":
-            Game.go_placeholder("UI_MENU_CREDITS")
+            Game.go_to(Game.CREDITS)
         "debug":
-            Game.go_placeholder("UI_MENU_DEBUG")
+            Game.go_to(Game.DEBUG_MENU)
         "quit":
             get_tree().quit()

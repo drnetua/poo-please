@@ -42,3 +42,21 @@ UI_OPTIONS_MASTER,Master,Загальна гучність
 UI_FLAG_DEBUG_ENABLED,Debug tools,Інструменти налагодження
 UI_FLAG_SKIP_CUTSCENES,Skip cutscenes,Пропускати кат-сцени
 UI_FLAG_REDUCED_MOTION,Reduced motion,Менше руху
+UI_CUTSCENE_DRAFT,Draft cutscene,Чернетка кат-сцени
+UI_DEBUG_GRADES,Grades,Розряди
+UI_DEBUG_CUTSCENES,Cutscenes,Кат-сцени
+UI_DEBUG_RESET,Reset saves,Скинути збереження
+UI_CREDITS_BODY,"Poo, Please.
+
+Design, story & code
+TBD
+
+Art, music & sound
+Placeholder","Poo, Please.
+
+Дизайн, історія та код
+TBD
+
+Графіка, музика та звук
+Тимчасові матеріали"
+UI_CREDITS_GODOT,Made with Godot Engine,Створено на Godot Engine

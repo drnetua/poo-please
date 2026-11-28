@@ -1,0 +1,57 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/debug_menu.gd" id="1_page"]
+
+[node name="DebugMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_page")
+
+[node name="CenterContainer" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Menu" type="VBoxContainer" parent="CenterContainer"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Title" type="Label" parent="CenterContainer/Menu"]
+layout_mode = 2
+text = "UI_MENU_DEBUG"
+horizontal_alignment = 1
+
+[node name="GradesLabel" type="Label" parent="CenterContainer/Menu"]
+layout_mode = 2
+text = "UI_DEBUG_GRADES"
+
+[node name="Grades" type="HBoxContainer" parent="CenterContainer/Menu"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="CutscenesLabel" type="Label" parent="CenterContainer/Menu"]
+layout_mode = 2
+text = "UI_DEBUG_CUTSCENES"
+
+[node name="Cutscenes" type="GridContainer" parent="CenterContainer/Menu"]
+unique_name_in_owner = true
+layout_mode = 2
+columns = 4
+
+[node name="Reset" type="Button" parent="CenterContainer/Menu"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "UI_DEBUG_RESET"
+
+[node name="Back" type="Button" parent="CenterContainer/Menu"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "UI_MENU_BACK"

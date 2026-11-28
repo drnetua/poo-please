@@ -14,12 +14,14 @@ const DISPLAY := "res://scenes/menu/Display.tscn"
 const SLOT_SELECT := "res://scenes/menu/SlotSelect.tscn"
 const AUDIO := "res://scenes/menu/Audio.tscn"
 const FLAGS := "res://scenes/menu/Flags.tscn"
-const GRADE_PATH := "res://data/grades/grade_%02d.tres"
+const CREDITS := "res://scenes/menu/Credits.tscn"
+const DEBUG_MENU := "res://scenes/menu/DebugMenu.tscn"
 
 var profile: ProfileState
 var shift: GradeState
 var slot_index: int = -1
 var pending_cutscene: CutsceneDef   ## Read by the Cutscene scene on load.
+var cutscene_back: String = MAIN_MENU   ## Scene the Cutscene returns to when done.
 var pending_placeholder_title: String   ## tr() key read by the Placeholder scene on load.
 var placeholder_back: String = MAIN_MENU   ## Scene the Placeholder's Back returns to.
 
@@ -44,7 +46,7 @@ func continue_slot(slot: int) -> void:
     start_grade_number(s.last_grade)
 
 func start_grade_number(n: int) -> void:
-    var def: GradeDef = load(GRADE_PATH % n)
+    var def: GradeDef = load(GradeDef.PATH % n)
     if def == null:
         push_warning("No grade data for grade %d" % n)
         return
@@ -65,8 +67,10 @@ func complete_grade() -> void:
     save()
     grade_completed.emit(def)
 
-func play_cutscene(def: CutsceneDef) -> void:
+## Play a cutscene; when it ends (or is skipped) the game goes to `back`.
+func play_cutscene(def: CutsceneDef, back: String = MAIN_MENU) -> void:
     pending_cutscene = def
+    cutscene_back = back
     get_tree().change_scene_to_file(CUTSCENE)
 
 func go_menu() -> void:

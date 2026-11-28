@@ -1,0 +1,57 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/credits.gd" id="1_page"]
+
+[node name="Credits" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_page")
+
+[node name="CenterContainer" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Menu" type="VBoxContainer" parent="CenterContainer"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Title" type="Label" parent="CenterContainer/Menu"]
+layout_mode = 2
+text = "UI_MENU_CREDITS"
+horizontal_alignment = 1
+
+[node name="Scroll" type="ScrollContainer" parent="CenterContainer/Menu"]
+custom_minimum_size = Vector2(760, 440)
+layout_mode = 2
+horizontal_scroll_mode = 0
+
+[node name="Body" type="VBoxContainer" parent="CenterContainer/Menu/Scroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 24
+
+[node name="Credits" type="Label" parent="CenterContainer/Menu/Scroll/Body"]
+layout_mode = 2
+text = "UI_CREDITS_BODY"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Godot" type="Label" parent="CenterContainer/Menu/Scroll/Body"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "UI_CREDITS_GODOT"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Back" type="Button" parent="CenterContainer/Menu"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "UI_MENU_BACK"

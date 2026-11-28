@@ -3,6 +3,8 @@ extends Resource
 ## Static definition of one Grade (01-05). Data, not a scene:
 ## the single Gameplay scene renders any GradeDef.
 
+const PATH := "res://data/grades/grade_%02d.tres"   ## % grade number (1-5).
+
 @export_range(1, 5) var number: int = 1
 @export var place: String = ""   ## Habitat, Hall, Refinery, Assembly Works, Planet.
 @export var rank: String = ""    ## The player's rank for this grade.
