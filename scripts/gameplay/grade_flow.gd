@@ -183,7 +183,7 @@ func _after_key_lines() -> void:
     EventLog.log_event("grade_complete", {"grade": def.number})
     var after := Game.complete_grade()   # the next grade, or the menu
     if def.cutscene != null:
-        Game.play_cutscene(def.cutscene, after)
+        Game.play_cutscene(def.cutscene, after, def.cutscenes_after(Game.profile))
     else:
         Game.go_to(after)
 

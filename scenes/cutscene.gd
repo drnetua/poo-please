@@ -51,4 +51,8 @@ func _finish() -> void:
     if _done:
         return
     _done = true
-    Game.go_to(Game.cutscene_back)
+    if not Game.cutscene_queue.is_empty():
+        var rest := Game.cutscene_queue.duplicate()
+        Game.play_cutscene(rest.pop_front(), Game.cutscene_back, rest)
+    else:
+        Game.go_to(Game.cutscene_back)

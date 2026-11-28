@@ -24,6 +24,9 @@ var frame: Array[Dictionary] = []   ## Assembly: the frame's slots in line order
 var tester: Dictionary = {}         ## Assembly: the cell on the tester.
 var held: Dictionary = {}           ## Assembly: the cell in hand (saved back onto the rack).
 var stand := &""                    ## Assembly: "", testing, passed, sealed (not saved: back to N).
+var waiting := 0                    ## Planet: batteries waiting at the Works.
+var links_on: Dictionary = {}       ## Planet: board link id -> true when its switch is lit.
+var shipments: Array[Dictionary] = []   ## Planet: shipments under way (PlanetRules shipment dicts).
 
 ## Unsold product on hand (pieces in the box).
 var stock: int:
@@ -81,6 +84,12 @@ func to_save() -> ShiftSave:
     s.cells = pack_cells(cells + ([held] if not held.is_empty() else []))
     s.frame = pack_cells(frame)
     s.tester = pack_cells([tester] if not tester.is_empty() else [])
+    s.waiting = waiting
+    for id in links_on:
+        if links_on[id]:
+            s.links_on.append(String(id))
+    for sh in shipments:
+        s.shipments.append(sh.duplicate(true))
     return s
 
 static func from_save(grade_def: GradeDef, s: ShiftSave) -> GradeState:
@@ -105,6 +114,11 @@ static func from_save(grade_def: GradeDef, s: ShiftSave) -> GradeState:
     g.frame.assign(unpack_cells(s.frame))
     var t := unpack_cells(s.tester)
     g.tester = t[0] if not t.is_empty() else {}
+    g.waiting = s.waiting
+    for id in s.links_on:
+        g.links_on[StringName(id)] = true
+    for sh in s.shipments:
+        g.shipments.append(sh.duplicate(true))
     g.plans_issued = s.plans_issued
     g.plan_round = s.plan_round
     g.plan_units = s.plan_units

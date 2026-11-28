@@ -66,3 +66,15 @@ func run(t: Callable) -> void:
         and r4.cells[1].charge == 90.0 and r4.held.is_empty(), "Assembly rack round-trips; a held cell goes back on it")
     t.call(r4.frame.size() == 4 and r4.frame[0].checked and r4.frame[1].is_empty() and is_equal_approx(r4.tester.charge, 80.0)
         and r4.stand == &"", "Assembly frame and tester round-trip; a battery at the stand comes back to N")
+
+    var planet: GradeDef = load(GradeDef.PATH % 5)
+    var g5 := GradeState.new(planet)
+    g5.waiting = 7
+    g5.links_on = {&"road_n": true, &"lane_s": false}
+    g5.shipments.append({"roads": [&"road_n"], "seas": [&"lane_n"], "count": 6, "pay": 20.0, "trucks": 1,
+        "road": 6.0, "port": 3.0, "sea": 12.0, "t": 4.5, "paid": false})
+    var r5 := GradeState.from_save(planet, g5.to_save())
+    t.call(r5.waiting == 7 and r5.links_on.get(&"road_n", false) and not r5.links_on.get(&"lane_s", false),
+        "Planet waiting cargo and lit links round-trip")
+    t.call(r5.shipments.size() == 1 and r5.shipments[0].t == 4.5 and r5.shipments[0].roads == [&"road_n"]
+        and r5.shipments[0].count == 6, "Planet shipment under way round-trips with its progress")

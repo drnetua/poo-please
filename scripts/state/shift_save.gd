@@ -23,3 +23,7 @@ extends Resource
 @export var cells: PackedFloat32Array = PackedFloat32Array()    ## On the rack (a held cell goes back here).
 @export var frame: PackedFloat32Array = PackedFloat32Array()    ## Slots in line order; charge -1 = empty.
 @export var tester: PackedFloat32Array = PackedFloat32Array()   ## The cell on the tester, if any.
+## Planet: batteries at the Works, lit board links, shipments under way (PlanetRules dicts).
+@export var waiting: int = 0
+@export var links_on: Array[String] = []
+@export var shipments: Array[Dictionary] = []

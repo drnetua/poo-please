@@ -20,6 +20,7 @@ const PATH := "res://data/grades/grade_%02d.tres"   ## % grade number (1-5).
 @export var box_capacity: int = 5         ## Base box size; Box steps change it.
 @export var handin_seconds: float = 2.0   ## How long the machine is busy after the lever.
 @export var cutscene: CutsceneDef         ## Plays after the key upgrade.
+@export var secret_cutscene: CutsceneDef  ## Follows `cutscene` when all three secret pieces were found.
 ## Visor lines per event: event StringName -> PackedStringArray of tr() keys.
 @export var beats: Dictionary = {}
 ## Crayon wall prompts per event: event StringName -> tr() key.
@@ -37,3 +38,11 @@ const PATH := "res://data/grades/grade_%02d.tres"   ## % grade number (1-5).
 ## Offline progress rule: a script with static apply(state, elapsed, rng) -> Dictionary
 ## (OfflineShift when unset). The result's "key" names its visor report line.
 @export var offline_model: Script
+
+## The cutscenes that follow `cutscene` after the key upgrade: the secret shot once
+## all three secret pieces were found (side-lines.md).
+func cutscenes_after(profile: ProfileState) -> Array[CutsceneDef]:
+    var out: Array[CutsceneDef] = []
+    if secret_cutscene != null and profile != null and profile.secret_complete():
+        out.append(secret_cutscene)
+    return out

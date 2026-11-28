@@ -23,7 +23,9 @@ const STATS := [&"inflow", &"quality", &"contamination", &"box_capacity", &"tray
     &"charge_mean", &"charge_spread", &"defect_chance", &"test_time", &"deep_check_time", &"balance_speed",
     &"balance_loss", &"pass_stability", &"stand_time", &"frame_slots",
     &"test_accuracy", &"auto_test", &"sort_bins", &"matcher", &"auto_sort", &"sort_error", &"auto_balance",
-    &"auto_balance_cap", &"auto_stand", &"auto_feed", &"defect_detection", &"auto_passports", &"fault_chance", &"line_value"]
+    &"auto_balance_cap", &"auto_stand", &"auto_feed", &"defect_detection", &"auto_passports", &"fault_chance", &"line_value",
+    &"works_storage", &"trucks", &"ships", &"truck_cap", &"ship_cap", &"truck_speed", &"ship_speed",
+    &"port_time", &"battery_value", &"routes", &"route_hints"]
 
 static func stat(state: GradeState, name: StringName, base: float) -> float:
     var v := base

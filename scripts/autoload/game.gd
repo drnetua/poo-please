@@ -22,6 +22,7 @@ var shift: GradeState
 var slot_index: int = -1
 var pending_cutscene: CutsceneDef   ## Read by the Cutscene scene on load.
 var cutscene_back: String = MAIN_MENU   ## Scene the Cutscene returns to when done.
+var cutscene_queue: Array[CutsceneDef] = []   ## Cutscenes still to play before `cutscene_back`.
 var offline_seconds := 0.0   ## Time away for a resumed shift; Gameplay consumes it.
 var pending_placeholder_title: String   ## tr() key read by the Placeholder scene on load.
 var placeholder_back: String = MAIN_MENU   ## Scene the Placeholder's Back returns to.
@@ -94,10 +95,12 @@ func complete_grade() -> String:
     grade_completed.emit(def)
     return GAMEPLAY if next != null else MAIN_MENU
 
-## Play a cutscene; when it ends (or is skipped) the game goes to `back`.
-func play_cutscene(def: CutsceneDef, back: String = MAIN_MENU) -> void:
+## Play a cutscene; when it ends (or is skipped) the next one in `then` plays, and
+## after the last the game goes to `back`.
+func play_cutscene(def: CutsceneDef, back: String = MAIN_MENU, then: Array[CutsceneDef] = []) -> void:
     pending_cutscene = def
     cutscene_back = back
+    cutscene_queue = then
     get_tree().change_scene_to_file(CUTSCENE)
 
 func go_menu() -> void:

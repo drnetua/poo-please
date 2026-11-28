@@ -13,7 +13,8 @@ const POOL := 8
 const CUES := [&"meow", &"plop", &"rustle", &"crack", &"whoosh", &"lever", &"rumble",
     &"hatch", &"rattle", &"chime", &"visor", &"scratch", &"purr", &"shutters", &"music_habitat",
     &"belt", &"scan", &"music_hall", &"jam", &"repair", &"tracks", &"report", &"hydraulic", &"meow_slow",
-    &"hum", &"music_refinery", &"crystal", &"press", &"click_test", &"stand_hum", &"music_assembly"]
+    &"hum", &"music_refinery", &"crystal", &"press", &"click_test", &"stand_hum", &"music_assembly",
+    &"send_horn", &"arrival_chime", &"music_planet"]
 
 var _bank: SoundBank
 var _cache := {}
