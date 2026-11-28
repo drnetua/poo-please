@@ -4,7 +4,8 @@ extends Node3D
 ## - click the stabilizer: it stabilizes for stabilize_time (marked "stable");
 ## - click the press: the stable cartridge becomes cells of one class by purity
 ##   (RefineryRules.cells) on the rack, refused while the rack is sealed or too full.
-## The first cell fires "first_cell". Children: "Stabilizer" and "Press" (each with an
+## With "auto_transfer" both happen by themselves. The first cell fires "first_cell".
+## Children: "Stabilizer" and "Press" (each with an
 ## Area3D and a "Lamp"), "Waiting" (cartridge meshes, one per waiting cartridge).
 
 var busy_stabilizing := false
@@ -22,10 +23,11 @@ func on_press(collider: Node, _point: Vector3) -> void:
         press()
 
 ## Start stabilizing the oldest cartridge (false when there is nothing to do).
-func stabilize() -> bool:
+func stabilize(quiet: bool = false) -> bool:
     var c: Array = _g.shift.cartridges
     if busy_stabilizing or c.is_empty() or c[0].get("stable", false):
-        _wobble($Stabilizer)
+        if not quiet:
+            _wobble($Stabilizer)
         return false
     busy_stabilizing = true
     Sound.play(&"rumble")
@@ -36,15 +38,13 @@ func stabilize() -> bool:
     return true
 
 ## Press the stable cartridge into cells on the rack.
-func press() -> bool:
+func press(quiet: bool = false) -> bool:
     var c: Array = _g.shift.cartridges
-    if c.is_empty() or not c[0].get("stable", false) or _g.shift.sealed.has(&"rack"):
-        _wobble($Press)
+    if c.is_empty() or not c[0].get("stable", false) or _g.shift.sealed.has(&"rack") or not fits():
+        if not quiet:
+            _wobble($Press)
         return false
     var made := RefineryRules.cells(c[0], _g.shift)
-    if _g.shift.rack.size() + made.count > RefineryRules.rack_capacity(_g.shift):
-        _wobble($Press)
-        return false
     c.pop_front()
     for i in made.count:
         _g.shift.rack.append(made["class"])
@@ -55,6 +55,11 @@ func press() -> bool:
     EventLog.log_event("press", made)
     _g.flow.event("first_cell")
     return true
+
+## Does the next cartridge's output fit on the rack?
+func fits() -> bool:
+    var c: Array = _g.shift.cartridges
+    return c.is_empty() or _g.shift.rack.size() + RefineryRules.cells(c[0], _g.shift).count <= RefineryRules.rack_capacity(_g.shift)
 
 func set_hover(on: bool, collider: Node) -> void:
     for n in [$Stabilizer, $Press]:
@@ -71,6 +76,9 @@ func _process(_delta: float) -> void:
     var c: Array = _g.shift.cartridges
     $Stabilizer/Lamp.visible = busy_stabilizing
     $Press/Lamp.visible = not c.is_empty() and c[0].get("stable", false)
+    if GradeRules.has(_g.shift, &"auto_transfer") and not _g.flow.locked:
+        if not press(true):
+            stabilize(true)
 
 func _wobble(n: Node3D) -> void:
     var tw := create_tween()

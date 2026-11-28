@@ -1,7 +1,9 @@
 extends RefCounted
 ## RefineryRules: the sweet spot is set by the feedstock and stays in range; the match
 ## peaks at the spot; feed trades purity and heat for speed; recovery is capped and
-## potential never grows; overheating only slows; cell classes; the rack's payout.
+## potential never grows; overheating only slows; cell classes; the rack's payout;
+## processes, the second line's heat, leaks, residue, the auto tuner, the loss report,
+## the overheat forecast; offline (RefineryOffline) only with full automation.
 
 func _p(q: float, c: float, v: float = 1.0) -> PieceState:
     var p := PieceState.new()
@@ -44,3 +46,41 @@ func run(t: Callable) -> void:
     t.call(is_equal_approx(r.payout, base * (4 * 2.2 + 2 * 1.5 + 2)) and not r.part and r["class"] == "A", "a full rack pays by class")
     var part: Array[int] = [1]
     t.call(is_equal_approx(RefineryRules.rack_report(part, s).payout, base * 1.5 * 0.8), "a part-full rack: -20%")
+
+    t.call(RefineryRules.processes(s) == [&"balanced"], "only balanced at first")
+    s.bought[&"fast_process"] = true
+    s.bought[&"precision_process"] = true
+    t.call(RefineryRules.processes(s).size() == 3, "the Laboratory unlocks fast and precision")
+    t.call(RefineryRules.run_seconds(0.5, s, &"fast") < RefineryRules.run_seconds(0.5, s, &"balanced")
+        and RefineryRules.run_seconds(0.5, s, &"precision") > RefineryRules.run_seconds(0.5, s, &"balanced"), "fast is quicker, precision slower")
+    var pb := RefineryRules.run_result(a, 0.5, 0.9, 0.2, s, &"balanced")
+    var pf := RefineryRules.run_result(a, 0.5, 0.9, 0.2, s, &"fast")
+    var pp := RefineryRules.run_result(a, 0.5, 0.9, 0.2, s, &"precision")
+    t.call(pf.purity < pb.purity and pp.purity > pb.purity and pp.recovered > pb.recovered, "fast less pure; precision purer, recovers more")
+    t.call(RefineryRules.heat_step(0.0, 0.5, 10.0, s, true) > RefineryRules.heat_step(0.0, 0.5, 10.0, s), "a leak stops the loop cooling")
+    var h1 := RefineryRules.heat_step(0.0, 0.5, 10.0, s)
+    s.bought[&"second_line"] = true
+    t.call(RefineryRules.heat_step(0.0, 0.5, 10.0, s) > h1, "a second line shares (adds) heat")
+    t.call(absf(RefineryRules.auto_dial(0.5, s) - 0.5) > 0.0 and RefineryRules.tune_match(RefineryRules.auto_dial(0.5, s), 0.5, s) < 1.0,
+        "the automatic tuner is off the spot (a hand does better)")
+    var poor := RefineryRules.run_result(a, 0.5, 0.1, 0.2, s)
+    var res := RefineryRules.residue(a, poor, s)
+    t.call(res != null and res.quality < a.quality and RefineryRules.residue(a, best, s) == null, "a poor run leaves residue; a good one does not")
+    t.call(res.volume * res.quality + poor.seed <= a.volume * a.quality + 0.0001, "residue never adds potential")
+    var lost := RefineryRules.losses(a, 0.5, 0.8)
+    t.call(lost.tuning == 20 and lost.feed == 15 and lost.contamination == 18, "the run report's losses")
+    t.call(RefineryRules.overheat_in(0.5, 1.0, s) > 0.0 and RefineryRules.overheat_in(0.0, 0.0, s) == -1.0
+        and RefineryRules.overheat_in(1.2, 0.5, s) == 0.0, "overheat forecast")
+
+    var rng := RandomNumberGenerator.new()
+    rng.seed = 5
+    var off := GradeState.new(def)
+    t.call(RefineryOffline.apply(off, 3600.0, rng).runs == 0, "offline: nothing without full automation")
+    for id in [&"auto_loading", &"auto_tuning", &"auto_transfer", &"auto_dispatch", &"patch_rounds"]:
+        off.bought[id] = true
+    off.hopper = 4
+    var o := RefineryOffline.apply(off, 3600.0, rng)
+    var most := int(RefineryOffline.CAP / RefineryRules.run_seconds(RefineryOffline.FEED, off))
+    t.call(o.runs > 0 and o.runs <= most and o.key == "UI_OFFLINE_REFINERY", "offline: capped runs (%d of %d)" % [o.runs, most])
+    t.call(is_equal_approx(off.tokens, o.payout) and off.dispatches == o.racks, "offline: only full racks paid")
+    t.call(RefineryRules.heat_step(1.4, 1.0, 100.0, s, true) == RefineryRules.MAX_HEAT, "heat stops at the gauge's end")

@@ -15,10 +15,12 @@ const STOP_X := 0.0
 const GAP := 0.16
 const SHOWN := 7
 const HEIGHT := 0.07
+const REPAIR_SPOT := Vector3(-0.16, 0.8, -0.3)   ## Where PATCH stands to clear a jam.
 
 var units: Array[Node3D] = []
 var jammed := false
 var repairing := false   ## PATCH is at the jam, working it off.
+var repair_spot := REPAIR_SPOT
 var _jam_left := 0.0     ## Work left on the jam, 1 = a whole jam.
 var _g: Node
 var _due := 0.0
@@ -27,6 +29,7 @@ var _rng := RandomNumberGenerator.new()
 func setup(gameplay: Node) -> void:
     _g = gameplay
     add_to_group("belt")
+    add_to_group("fault")   # PATCH repairs it
     _rng.randomize()
     Clock.tick.connect(_on_tick)
     $JamLamp.visible = false

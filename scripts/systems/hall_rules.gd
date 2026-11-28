@@ -79,9 +79,7 @@ static func doubtful(reading: Vector2, state: GradeState) -> bool:
 
 ## A pulled DISPATCH pays a speed bonus over auto-dispatch once auto-dispatch exists.
 static func dispatch_payout(payout: float, manual: bool, state: GradeState) -> float:
-    if manual and GradeRules.has(state, &"auto_dispatch"):
-        return payout * (1.0 + GradeRules.value(state, &"manual_bonus", 0.1))
-    return payout
+    return GradeRules.manual_payout(payout, manual, state)
 
 ## PATCH's diagnostics: where the flow is stuck right now. `snap` holds belt (units
 ## waiting), buffer, jammed, cleaning (containers queued or in the wash) and

@@ -57,3 +57,4 @@ func run(t: Callable) -> void:
     var s2 := GradeState.new(def)
     s2.tokens = 10.0
     t.call(not s2.visor_on and s2.buy(gate) and s2.visor_on, "buying the gate turns the visor on")
+    t.call(is_equal_approx(GradeRules.value(s, &"quality", 9.0), GradeRules.quality_mean(s)), "value(): source stats use the source's base")

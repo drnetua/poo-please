@@ -17,7 +17,9 @@ const STATS := [&"inflow", &"quality", &"contamination", &"box_capacity", &"tray
     &"auto_seal", &"auto_dispatch", &"dispatch_time", &"manual_bonus", &"quota",
     &"res_window", &"run_time", &"heat_rate", &"cooling", &"vent", &"drift", &"yield_max",
     &"class_b", &"class_a", &"mult_b", &"mult_a", &"cell_seed", &"rack_capacity",
-    &"stabilize_time", &"hopper_capacity"]
+    &"stabilize_time", &"hopper_capacity",
+    &"processes", &"second_line", &"auto_load", &"auto_tune", &"auto_error", &"recipes", &"auto_transfer",
+    &"analysis", &"lab_error", &"forecast", &"heat_forecast", &"residue_below", &"leak_chance"]
 
 static func stat(state: GradeState, name: StringName, base: float) -> float:
     var v := base
@@ -36,12 +38,18 @@ static func stat(state: GradeState, name: StringName, base: float) -> float:
                     StatEffect.Mode.MUL: v *= e.value
     return v
 
-## A grade-specific stat: its base from GradeDef.base_stats (or `fallback`), changed
-## by bought effects like any other stat.
+## Source stats whose base comes from GradeDef.source when base_stats has none.
+const SOURCE_STATS := [&"inflow", &"quality", &"contamination"]
+
+## A grade-specific stat: its base from GradeDef.base_stats (or the source's, or
+## `fallback`), changed by bought effects like any other stat.
 static func value(state: GradeState, name: StringName, fallback: float = 0.0) -> float:
     var base: float = fallback
     if state != null and state.def != null:
-        base = float(state.def.base_stats.get(String(name), fallback))
+        if state.def.base_stats.has(String(name)):
+            base = float(state.def.base_stats[String(name)])
+        elif name in SOURCE_STATS and state.def.source != null:
+            base = float(state.def.source.get(String(name)))
     return stat(state, name, base)
 
 ## A switch stat (0 = off).
@@ -93,3 +101,10 @@ static func sand_tint(state: GradeState) -> int:
 ## Multiplier on plan bonuses.
 static func plan_bonus(state: GradeState) -> float:
     return stat(state, &"plan_bonus", 1.0)
+
+## A dispatch pulled by hand pays a speed bonus once the grade has auto-dispatch
+## (glossary: manual action helps). Shared by the Hall and the Refinery.
+static func manual_payout(payout: float, manual: bool, state: GradeState) -> float:
+    if manual and has(state, &"auto_dispatch"):
+        return payout * (1.0 + value(state, &"manual_bonus", 0.1))
+    return payout

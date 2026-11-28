@@ -4,7 +4,7 @@ extends Node
 const PATH := "user://settings.cfg"
 const BUSES := ["Master", "Music", "SFX"]
 
-var _volumes := {"Master": 1.0, "Music": 1.0, "SFX": 1.0}
+var _volumes := {"Master": 0.0, "Music": 1.0, "SFX": 1.0}   ## Sound starts off (author's choice); Options turns it up.
 var flags := {"debug_enabled": true, "skip_cutscenes": false, "reduced_motion": false}
 var resolution: Vector2i = DisplayModel.MIN_SIZE   ## Windowed size; ignored in fullscreen.
 var fullscreen := false
