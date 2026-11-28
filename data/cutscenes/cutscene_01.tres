@@ -8,3 +8,4 @@ id = "cutscene_01"
 title_key = "CUT_1_LITTER_BOX_9000"
 animation = ""
 skippable = true
+end_key = &"MGMT_1_10"

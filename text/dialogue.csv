@@ -27,7 +27,8 @@ MGMT_SHIFT_ONE_BEGINS,SHIFT ONE BEGINS.,ЗМІНА ПЕРША ПОЧИНАЄТЬ
 MGMT_THANK_YOU,THANK YOU FOR YOUR CONTRIBUTION.,ДЯКУЄМО ЗА ВНЕСОК.
 MGMT_NO_ACTION,NO ACTION IS REQUIRED.,ДІЙ НЕ ПОТРІБНО.
 MGMT_1_1,pick it up! shake it! put it in the box!,
-MGMT_1_10,"THE WEIGHT OF YOUR WORK HAS BEEN ASSESSED BY MANAGEMENT. PROMOTION.",
+MGMT_1_10,"THE WEIGHT OF YOUR WORK HAS BEEN ASSESSED BY MANAGEMENT.
+PROMOTION.",
 PATCH_2_1,"Maintenance unit, Hall 14. I have been assigned to you.",
 PATCH_5_10,Take the cat.,
 UI_SLOT_SELECT,Select Slot,Оберіть слот
@@ -60,3 +61,42 @@ TBD
 Графіка, музика та звук
 Тимчасові матеріали"
 UI_CREDITS_GODOT,Made with Godot Engine,Створено на Godot Engine
+MGMT_1_2,Look around! There is a machine that can turn poo into fortune!,
+MGMT_1_3,you can buy things!,
+MGMT_1_4_1,VISOR ONLINE.,
+MGMT_1_4_2,CERTIFICATION CONFIRMED: KNOW YOUR MATERIAL.,
+MGMT_1_4_3,CATALOG UNLOCKED.,
+MGMT_1_5,"SAMPLES RECEIVED: {samples}
+QUALITY: {quality}%
+CONTAMINATION PENALTY: {penalty}
+PAYOUT: {payout} TOKENS",
+MGMT_1_9_1,ORDER RECEIVED: LITTER BOX 9000.,
+MGMT_1_9_2,QUERY: ITEM EXCEEDS HABITAT ENVELOPE.,
+MGMT_1_9_3,THE HABITAT ENVELOPE IS CLASSIFIED AS DÉCOR. SEE HABITAT STANDARD 1.,
+MGMT_1_9_4,CONFIRMED. DÉCOR IS NON-STRUCTURAL.,
+MGMT_1_9_5,QUERY: OCCUPANT IS CLASSIFIED AS DÉCOR (FUNCTIONAL). IS THE OCCUPANT AT RISK?,
+MGMT_1_9_6,THE OCCUPANT IS STANDING NEXT TO IT. NO INJURY IS PROJECTED.,
+MGMT_1_9_7,PROJECTION VERIFIED.,
+MGMT_1_9_8,INSTALLING.,
+UI_DELIVERY,DELIVERY IN PROGRESS,
+UPG_VISOR,Visor,
+UPG_VISOR_DESC,Material Analysis Visor. Know your material.,
+UPG_STEADY_HANDS,Skill: Steady Hands,
+UPG_STEADY_HANDS_DESC,Shaking cleans faster.,
+UPG_GLOVES,Gloves,
+UPG_GLOVES_DESC,"Better grip, faster cleaning.",
+UPG_FILLER_1,Clumping Filler,
+UPG_FILLER_1_DESC,Samples arrive cleaner.,
+UPG_FOOD_1,Premium Kibble,
+UPG_FOOD_1_DESC,More samples per minute.,
+UPG_TOY_1,Feather Toy,
+UPG_TOY_1_DESC,Better samples.,
+UPG_BOX_8,Box · 8,
+UPG_BOX_8_DESC,Holds 8 samples.,
+UPG_BOX_12,Box · 12,
+UPG_BOX_12_DESC,Holds 12 samples.,
+UPG_TRAY_2,Bigger Tray,
+UPG_TRAY_2_DESC,Twice the flow.,
+UPG_LITTER_BOX_9000,LITTER BOX 9000,
+UPG_LITTER_BOX_9000_DESC,300% more capacity. Absolutely safe.,
+UI_READINGS,QUALITY {quality}% · CLEAN {clean}%,

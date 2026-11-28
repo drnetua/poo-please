@@ -22,3 +22,21 @@ func run(t: Callable) -> void:
     t.call(shop.buy(step1), "first step buys")
     t.call(shop.available_steps()[0] == step2, "second step unlocks after the first")
     t.call(shop.buy(step2) and s.has(step2), "key step buys once unlocked")
+
+    var visor := UpgradeDef.new()
+    visor.id = &"visor"
+    visor.cost = 5.0
+    var other := UpgradeDef.new()
+    other.id = &"other"
+    var b2 := BranchDef.new()
+    b2.steps = [visor]
+    var b3 := BranchDef.new()
+    b3.steps = [other]
+    var gated := GradeDef.new()
+    gated.branches = [b2, b3]
+    gated.gate_upgrade = visor
+    var gs := GradeState.new(gated)
+    gs.tokens = 100.0
+    var gshop := Shop.new(gated, gs)
+    t.call(gshop.available_steps() == [visor] and not gshop.can_buy(other), "only the visor is offered before it is bought")
+    t.call(gshop.buy(visor) and other in gshop.available_steps(), "the catalog opens after the visor")

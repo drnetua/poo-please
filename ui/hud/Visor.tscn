@@ -7,10 +7,21 @@ script = ExtResource("1_visor")
 visible = false
 
 [node name="Root" type="VBoxContainer" parent="."]
+offset_left = 24.0
+offset_top = 20.0
+offset_right = 824.0
+offset_bottom = 220.0
+mouse_filter = 2
+theme_override_constants/separation = 6
 
 [node name="Balance" type="Label" parent="Root"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
 text = "TOKENS: 0"
 
 [node name="Readings" type="Label" parent="Root"]
+layout_mode = 2
 
 [node name="Message" type="Label" parent="Root"]
+layout_mode = 2
+autowrap_mode = 3

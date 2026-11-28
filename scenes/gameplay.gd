@@ -1,29 +1,61 @@
 extends Node3D
 ## Renders whatever grade sits in Game.shift. One scene for all five grades:
-## instances the shared camera rig + visor, then the grade's blockout (greybox fallback).
+## instances the shared camera rig + visor, the grade's blockout (greybox fallback),
+## the flow director and the pointer, then hands itself to every node's setup().
 
 const ROOM_RIG := preload("res://scenes/systems/RoomRig.tscn")
 const VISOR := preload("res://ui/hud/Visor.tscn")
+const FLOW := preload("res://scripts/gameplay/grade_flow.gd")
+const POINTER := preload("res://scripts/gameplay/pointer.gd")
 
 var rig: Node3D
 var visor: CanvasLayer
+var shift: GradeState
+var shop: Shop
+var flow: Node
+var pointer: Node
 
 func _ready() -> void:
     rig = ROOM_RIG.instantiate()
     add_child(rig)
     visor = VISOR.instantiate()
     add_child(visor)
-    if Game.shift == null or Game.shift.def == null:
+    shift = Game.shift
+    if shift == null or shift.def == null:
         push_warning("Gameplay opened with no active shift.")
         _build_greybox()
         return
-    var def := Game.shift.def
-    if def.blockout_scene != null:
-        add_child(def.blockout_scene.instantiate())
+    shop = Shop.new(shift.def, shift)
+    if shift.def.blockout_scene != null:
+        add_child(shift.def.blockout_scene.instantiate())
     else:
         _build_greybox()
-    visor.set_hud_visible(Game.shift.visor_on)
-    visor.show_balance(Game.shift.tokens)
+    flow = FLOW.new()
+    add_child(flow)
+    pointer = POINTER.new()
+    add_child(pointer)
+    visor.set_hud_visible(shift.visor_on)
+    propagate_call("setup", [self])
+
+func camera() -> Camera3D:
+    return rig.get_node("Camera")
+
+## True while the camera turns, a machine works or the flow has taken control.
+func is_busy() -> bool:
+    if rig.busy or (flow != null and flow.locked):
+        return true
+    return get_tree().get_nodes_in_group("machines").any(func(m: Node) -> bool: return m.busy)
+
+## Ray from the camera through a screen point; {} when nothing is hit.
+func pick(screen_pos: Vector2, exclude: Array = []) -> Dictionary:
+    var cam := camera()
+    var from := cam.project_ray_origin(screen_pos)
+    var q := PhysicsRayQueryParameters3D.create(from, from + cam.project_ray_normal(screen_pos) * 20.0)
+    q.collide_with_areas = true
+    var ex: Array[RID] = []
+    ex.assign(exclude)
+    q.exclude = ex
+    return get_world_3d().direct_space_state.intersect_ray(q)
 
 ## Three grey boxes (W/N/E) + a light, so a grade with no blockout still shows something.
 func _build_greybox() -> void:

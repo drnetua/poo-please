@@ -11,6 +11,14 @@ script = ExtResource("1_cut")
 unique_name_in_owner = true
 visible = false
 
+[node name="Black" type="ColorRect" parent="Card"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
 [node name="Center" type="CenterContainer" parent="Card"]
 anchors_preset = 15
 anchor_right = 1.0
@@ -24,11 +32,14 @@ theme_override_constants/separation = 12
 
 [node name="Title" type="Label" parent="Card/Center/VBox"]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(1100, 0)
 layout_mode = 2
+autowrap_mode = 3
 theme_override_font_sizes/font_size = 40
 horizontal_alignment = 1
 
 [node name="Subtitle" type="Label" parent="Card/Center/VBox"]
+unique_name_in_owner = true
 layout_mode = 2
 text = "UI_CUTSCENE_DRAFT"
 horizontal_alignment = 1

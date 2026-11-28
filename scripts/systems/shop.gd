@@ -14,8 +14,12 @@ func _init(grade_def: GradeDef, grade_state: GradeState) -> void:
     state = grade_state
 
 ## The next unbought step of each branch (the only one that branch can buy next).
+## Until the gate step (the visor) is bought, it is the only thing on offer.
 func available_steps() -> Array[UpgradeDef]:
     var out: Array[UpgradeDef] = []
+    if def.gate_upgrade != null and not state.has(def.gate_upgrade):
+        out.append(def.gate_upgrade)
+        return out
     for branch in def.branches:
         for step in branch.steps:
             if not state.has(step):
