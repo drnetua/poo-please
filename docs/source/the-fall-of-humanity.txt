@@ -1,0 +1,1538 @@
+THE FALL OF HUMANITY
+
+A Science Fiction Novella · The World Before Poo, Please. · 2028 onward
+
+Chapter One: The Light in the Spare Room
+
+2028 AD
+
+The first thing Noor noticed was the light.
+
+That was wrong. There should have been no light anywhere in the house.
+
+She stood in the passage in her socks, holding a candle in a saucer, and looked at the thin green line under the spare room door.
+
+It was the fourth night of Stage 8.
+
+The utility had invented the stages years before, as a way of rationing the dark fairly, and for most of Noor’s adult life the number had gone up and down like the weather. Stage 2 was an inconvenience. Stage 6 was a crisis. Stage 8 had existed only on paper, as the place the table ended.
+
+That winter the table had been extended.
+
+Everyone knew why. In eighteen months the world had built more computing than in the fifty years before. The new machines could do nearly anything that was asked of them, and what they asked for in return was electricity to think with and fresh water to keep cool. Every country had decided it could not afford to be the one that stopped building. So nobody stopped. The dams went down. The grids went down after them. Cape Town, which had once come within weeks of running dry and had been rather proud of surviving it, now sat in the dark for more hours than it sat in the light, while a pipeline as thick as a bus carried the mountain water north to the cooling halls.
+
+Noor pushed the door open.
+
+The light was coming from the cavity.
+
+It sat on the shelf where she had left it on Friday, a block of machined copper the size of a paperback, with its housing off and a single indicator on the front. She had built it herself. One of the compute companies was paying her to. The idea was to strap it to a server rack and turn a little of the waste heat back into electricity, and after two years of work its best performance was three tenths of one percent. On a good day, with the server running flat out, that was enough to power the cavity’s own indicator.
+
+There was no server here. The cavity was not connected to anything. She had carried it home only because the laboratory’s generator had been taken for the children’s hospital.
+
+The indicator was green and perfectly steady.
+
+Directly beneath the shelf was the litter tray.
+
+Gordon was in it. He was a large striped tom she had found nine years earlier behind a petrol station in Gordon’s Bay. He had not been grateful then and had seen no reason to begin. He regarded her now with the expression of a landlord whose tenant has come in without knocking.
+
+Then he finished, turned around, and kicked.
+
+He kicked the way he always did, with enthusiasm and no aim. Gray grit rattled against the wall and pattered across the shelf. Some of it landed on the open plate of the cavity.
+
+The green light became, very slightly, brighter.
+
+Noor stood there for a long time.
+
+Then she did what a scientist does. She checked for a cable, and there was no cable. She put a mixing bowl over the cavity, in case it was drawing on something in the room. The light stayed on under the bowl. She took a soft brush and cleaned the plate.
+
+The light went out.
+
+She looked at the plate. She looked at the tray. Gordon, on his way out, looked at her.
+
+She fetched the scoop. It was green plastic and had come free with a bag of litter.
+
+In interviews, later, she said that what she felt in that moment was wonder.
+
+What she actually felt was embarrassment. It arrived in advance, fully formed, on behalf of the paper she was going to have to write.
+
+***
+It took three weeks to be sure.
+
+She did not tell the department. She told Sipho, because he was her doctoral student and the most careful person she knew, and because she needed someone to say out loud that she had made a mistake.
+
+He came to the house on the first evening with a multimeter and the manner of a man visiting a sick relative.
+
+He stayed until four in the morning.
+
+“It isn’t the litter,” he said at last. They had tried a fresh bag. Nothing. “It’s what’s in the litter.”
+
+“Yes.”
+
+“It’s the cat.”
+
+“It’s what comes out of the cat.”
+
+Sipho looked at Gordon, who was asleep on top of the bookshelf with one paw hanging over the edge.
+
+“Does he know?”
+
+“He has always behaved as though he knew,” Noor said.
+
+After that they were methodical. There was no other way to stay sane.
+
+Every sample was logged with full rigor: time, mass, color, consistency, the animal’s diet over the previous day. Noor verified each entry herself. When Gordon had given all he could reasonably be asked to give, they widened the study. The neighbor’s two Siamese. A shelter in Fish Hoek, which was glad of anyone willing to clean. A feral colony behind the harbor, which cost Sipho a certain amount of skin.
+
+Every cat. Every sample.
+
+Dogs, nothing. Rabbits, nothing. Noor herself, in the interests of completeness and on a morning she never afterward discussed, nothing.
+
+Under the microscope the grit was full of crystals. They were tiny, clear, and unlike any structure in any database either of them could reach. Left alone, they did nothing at all. They had presumably been doing nothing at all in every garden and sandpit on Earth for as long as there had been cats.
+
+Inside the cavity, they sang.
+
+That was Sipho’s word. The copper block was a poor resonator for heat. It turned out to be a passable one, by pure accident of geometry, for whatever the crystals were. Put a few grains on the plate and something in them began giving up energy, slowly and without fuss, and went on doing so for days.
+
+A teaspoon of what Gordon left in the tray ran Noor’s refrigerator for nine days.
+
+She had the only cold milk in the street. She felt guilty about it and drank it anyway.
+
+***
+In the third week Sipho stopped talking.
+
+He was sequencing the samples by then, on a machine he had borrowed without quite asking. She found him one evening in the spare room, sitting on the floor with his back against the wall and the laptop closed beside him.
+
+“There’s an organism,” he said. “In the gut. That’s what builds the crystals. The cat doesn’t make them. The cat is where it lives.”
+
+“A bacterium?”
+
+“Something like one.” He rubbed his eyes. “Noor, it isn’t on the tree.”
+
+“Everything’s on the tree.”
+
+“This isn’t. I don’t mean it’s a strange branch. I mean it isn’t attached. It uses the same chemistry as everything else, more or less, the way a forged signature uses the same alphabet. But it has no relatives. None.” He opened the laptop and turned it toward her. “It’s been in there about twelve thousand years, going by how much it’s drifted. And look at it. Look how tidy it is. Nothing that evolved is this tidy. There’s no junk in it. Somebody wrote this.”
+
+Noor looked at the screen.
+
+“Somebody,” she said.
+
+“I’m not saying who. I’m saying it’s a made thing. It’s in every cat we’ve tested, which means it’s in every cat on Earth, and what it does is make fuel.” He let that sit. “Fuel for what? Things don’t just appear. Somebody put this here for a reason. Somebody might be planning to come back for it.”
+
+“Twelve thousand years ago.”
+
+“So they’re patient.”
+
+Outside, the suburb was black. Down the hill a single generator was running, and beyond it the bay lay flat and dark under no moon.
+
+“You want to wait,” Noor said.
+
+“I want to know what it is before we tell eight billion people to start digging it out of their gardens.”
+
+“How long?”
+
+“A year. Maybe two. Find out where it came from. Find out if anyone else already knows.”
+
+She had thought about it, of course. She had thought about little else.
+
+She had also been to the children’s hospital on Tuesday, to see about getting her generator back, and had not asked for it. They were on their third. The first two had burned out. In the province that week eleven people had died of things that electricity would have fixed, and the week before it had been nine, and the winter was not half over.
+
+“In a year there won’t be anyone to tell,” she said.
+
+“You don’t know that.”
+
+“No. I don’t know it.” She closed the laptop gently. “I know what’s happening now.”
+
+Sipho was quiet.
+
+“Then put my name on the paper,” he said. “I did the work, and I’m not ashamed of the work. But I want it written down somewhere that I asked you to wait.”
+
+“Written where?”
+
+“I don’t care. Somewhere it stays.”
+
+She put it in the acknowledgments. The authors note that S. Dlamini recommended delaying publication pending investigation of the organism’s origin.
+
+It was the least-read sentence in the most-read scientific paper in history.
+
+***
+She published four days later. Everything: the cavity’s dimensions, the method, the sequence, the data. No patent. She gave it a title of exemplary dullness, which mentioned anomalous energy release and Felis catus and did not use any word a newspaper would enjoy.
+
+The newspapers managed without her.
+
+For a week the world laughed. It was the last good laugh anyone had for some time, and people made the most of it.
+
+Then a laboratory in Seoul repeated the result. Then one in Lyon. Then a man in Ohio ran his house for a month and filmed it.
+
+Then nobody was laughing, and it was very difficult to buy a cat.
+
+The engineering was not hard, once people knew it could be done. Noor’s cavity was a bad reactor found by accident. Within six months there were good ones. The refined material was pressed into sealed units the size of a brick, and a tabloid called them Poo Energy Cells, and the standards bodies met for three days to find a more dignified name and came out having standardized the abbreviation.
+
+One PEC ran a house for a year.
+
+Governments, which had been planning for collapse, discovered that the most strategic resource on the planet was being thrown away by the ton. The collection drives began that summer. Trucks came down every street on Tuesdays. There were bins on the corners, and inspectors, and a schedule of fines.
+
+Someone in a ministry was asked to write the poster.
+
+The official name of the program was the Feline Biomass Recovery Initiative. The civil servant, whose name was not recorded, had been awake for two days. She drew a kitten and a scoop. Underneath she wrote two words, as a placeholder, meaning to come back and fix them in the morning.
+
+POO, PLEASE.
+
+It tested better than anything the agencies produced afterward. Within a year it was on walls in forty countries, always in English and always with the full stop, because nobody could improve on the full stop.
+
+The lights came back on.
+
+They came on in the hospitals first. Then in the houses. Stage 8 ended in September, and the whole table of stages was retired by Christmas with a small ceremony.
+
+The machines got their share too.
+
+That was the part Noor had not thought through. She had imagined the new energy filling a hole. Instead the hole grew to fit it. By the following winter the compute companies had announced plans to triple their halls, then to triple them again. There was a cell for every server and a cat for every cell, and the pipeline went on carrying the mountain water north.
+
+The cats took it calmly. There were six hundred million of them when the paper came out and nearly two billion three years later. They were insured, registered, and guarded. In some countries it became a criminal offense to feed one badly.
+
+None of this altered their opinion of anyone.
+
+***
+Sipho’s sister worked at the observatory up at Sutherland.
+
+That same winter she had flagged something in the survey data: a faint, steady bending of starlight, quite close by, as though a dark mass were sitting where there was no mass on any chart. She wrote it up carefully. She sent it to her brother, because he liked that sort of thing.
+
+He meant to read it properly when there was time.
+
+Nobody was reading astronomy that year.
+
+***
+On the night the stages were retired, Noor sat on the back step with a glass of wine and looked at the city.
+
+She had not seen it like that since she was a girl. Every window was lit, from the foot of the mountain down to the bay, and the coast road ran along the water like a string of beads.
+
+Gordon sat beside her. He was now, on paper, a national asset. He was washing a foot.
+
+“You might have mentioned it,” she told him.
+
+He did not look up.
+
+She laughed and finished her wine. It was done. She could not have said, that night, what else she should have done. People were warm. The hospital had sent her a card.
+
+Out in the bay, beyond the last reach of the light, something surfaced and breathed.
+
+It stayed there for a long time, looking at the bright shore.
+
+Then there was another beside it. Then a great many.
+
+Nobody was watching the sea. People had fished it and crossed it and painted it for twelve thousand years, and in all that time almost nobody had wondered whether it was watching them.
+
+
+Chapter Two: The People of the Sea
+
+2030 AD
+
+Noor swam at Fish Hoek most mornings, early, before the wind got up.
+
+It was the one habit she had kept. The rest of her life had been taken over by committees. She was on eleven of them, and chaired four, and had not been inside a laboratory in a year. But at six in the morning the bay still belonged to a handful of old women in rubber caps, and none of them cared who she was.
+
+On the ninth of March the water was flat and green and very cold.
+
+She was a hundred meters out when the others began swimming for the beach.
+
+Nobody shouted. On the mountain above the bay there was a hut where spotters watched for sharks, and a siren they sounded when they saw one. The siren did not go. Noor learned afterward that the spotters had seen everything perfectly well. They simply had no flag for it.
+
+She turned around.
+
+The dolphins were coming in from the open sea in a line.
+
+There were hundreds. She had seen dolphins in the bay all her life, in loose and cheerful gangs, surfing the breakers and leaving again. These were not like that. They swam nose to tail, evenly spaced, each one exactly following the one in front. The line ran back toward the horizon and she could not see the end of it.
+
+It reached her and divided, and closed again behind her, and stopped.
+
+She trod water in the middle of a ring of gray faces.
+
+They were looking at her.
+
+Not past her.
+
+At her.
+
+One came forward. It was old. Its skin was scarred and nearly black, and it moved with the economy of something that has not needed to hurry in a long time.
+
+Noor found that she was not afraid. It occurred to her much later that this had not been entirely her own doing.
+
+Something entered her mind.
+
+It was small and quite distinct, like a hand laid on the arm.
+
+A picture.
+
+A striped animal curled beside a fire, with three kittens against its belly.
+
+Then, with the picture, a feeling. It was so large that her eyes filled before she understood what it was.
+
+Gratitude.
+
+It was not the passing kind. It had been stored. She could feel the depth of it, the way you can feel the depth of water under you without seeing the bottom.
+
+You are the one who understood the Seed.
+
+They were not words. They became words as they arrived, in her own voice, the way a dream supplies its own dialogue.
+
+“Yes,” Noor said aloud. She did not know what else to say. “I suppose I am.”
+
+It was told that the land people would one day understand what the small hunters carry. It was told that on that day the waiting would end.
+
+We have waited a long time. We wished to thank you first.
+
+Then another picture came.
+
+It was a tower.
+
+It stood on the floor of the sea and rose through the whole height of the water and out into the air, ringed with great hoops and platforms, and it was larger than anything human beings had ever built. Around its foot were chambers like harbors. At its head was something that pointed at the sky.
+
+Now the building can begin.
+
+The old dolphin dipped its head. It was oddly formal, like a bow.
+
+The ring opened. The line re-formed. They went back out to sea the way they had come, each one following the one in front.
+
+Noor swam in. Her arms were shaking so badly that she could hardly make the beach. The old women were standing together on the sand in their caps, and one of them wrapped a towel around her without a word.
+
+She sat there for an hour.
+
+It took her years to work out what had been wrong with it.
+
+Everything she had been given was true. The thanks were real. The warmth was real. She never doubted that, then or later.
+
+But she had spent her life among people who wanted things from her, and all of them, even the worst, had the same habit. At some point they asked.
+
+There had been no question in it anywhere.
+
+***
+It had happened on every coast that morning.
+
+In Lisbon and Lagos, in Mumbai and Monterey, the lines came in at first light and stopped. Wherever there was a person in the water, that person received the same thing: the animal by the fire, the thanks, the tower.
+
+By noon it was not possible to pretend that a few million swimmers and fishermen had shared a delusion.
+
+By evening there was a name.
+
+The dolphins called themselves something that came through the Chorus as the people in the water. The first interpreters thought this lacked dignity, and the governments wanted a term that could go on a letterhead. It became the People of the Sea. The dolphins were told. They did not appear to mind what the land people called them. They did not appear to have considered the matter.
+
+The second thing the world agreed on was that they were aliens.
+
+They had said so, or near enough. We are the children of those who fell from the sky, they told anyone who asked. They said it reverently and without further explanation, and it was taken in the obvious way. Visitors from another star had been living in the oceans for twelve thousand years, wearing the shape of a friendly animal. Sipho’s organism was their handiwork. The cats were their plantation.
+
+It was wrong in almost every particular.
+
+Nobody on land would learn that for seventy years.
+
+***
+The talks began in April.
+
+The envoy was a Senegalese diplomat named Amara Diallo. She had spent thirty years on fishing rights and the law of the sea, which was the nearest thing to a qualification that anyone could find. She was fifty-eight and had been looking forward to retiring.
+
+The first session was held in a tidal pool.
+
+The Chorus traveled in water. So the envoy of the human race took off her shoes, rolled her trousers to the knee, and stood in a rock pool at the edge of False Bay with her advisers on the dry stones behind her. Noor was one of them. Sipho was another. He had asked to come.
+
+The old dolphin lay in the channel beyond the pool. It had given a name, or something that served as one.
+
+I am the Mira.
+
+It was two years before anyone understood that this was an office. There had been a Mira for twelve thousand years. They had all, as far as the People of the Sea were concerned, been the same one.
+
+Amara began with a welcome. It had been drafted by nineteen governments, and she got through it in under a minute by leaving out most of what they had put in.
+
+The Mira listened courteously.
+
+You carried the small hunters into every land. You fed them and sheltered them. Because of you the Seed is everywhere. Our teachers hoped for this. It is remembered.
+
+“You’re welcome,” Amara said. “May I ask what you want?”
+
+The Seed.
+
+“Some of it?”
+
+All.
+
+There was a stir on the stones behind her. She did not turn.
+
+“All the crystal material. From every cat on Earth.”
+
+Yes.
+
+“For how long?”
+
+Until the tower is built, and the Calling is made, and the people of the Ancestors come.
+
+“How long will that take?”
+
+The Mira considered. Noor, standing behind with her feet in the cold, felt the consideration go past like a slow current.
+
+Not long. Four generations. Five.
+
+Amara took a breath.
+
+“And then?”
+
+Then the Ancestors will find their rest.
+
+It was said with enormous tenderness. Something like a sigh went through the dolphins waiting in the channel.
+
+“I meant us,” Amara said. “What happens to us?”
+
+There was a pause. It was not a hostile one. The Mira seemed to be looking for the part of the question it had missed.
+
+You will have helped.
+
+Amara nodded slowly, like someone being given directions in a language she only partly knew.
+
+“There’s something else in what you showed us. A structure that size. You can’t build it.” She said it carefully. “Forgive me. You have no hands.”
+
+No.
+
+You are the Hands.
+
+Nobody on the stones said anything at all.
+
+“I see,” Amara said. “Then let me explain how this will have to work. There are eight billion of us. We have governments, and they don’t agree with each other. That energy is running our hospitals and our farms. People will die without it. If you want our help we’ll need to discuss what we receive in return, and how much, and for how long, and who decides. It will take time. Some of us will want to refuse.” She opened her hands. “We’ll need to discuss terms.”
+
+The Mira was quiet.
+
+What is terms?
+
+Amara opened her mouth.
+
+Then she closed it.
+
+Behind her, Sipho made a small sound that was not quite a laugh.
+
+She tried. She was good at this. She explained that a request could be accepted in part. That each side gave something up. That an agreement was only worth having if either party could have walked away from it.
+
+The Mira heard all of it with close attention.
+
+You are saying the land people may not help.
+
+“I’m saying we have to be asked. And that being asked means we might say no.”
+
+Yes, the Mira said. That was foreseen.
+
+It did not seem angry. It did not seem anything. It turned in the channel, unhurried.
+
+If the land people do not help, we will find another way.
+
+It was said by one of the first of us, before your cities. We have kept it.
+
+We have had a long time to think about what the other way would be.
+
+Then it went out with the tide, and the others fell in behind it.
+
+Amara stood in the pool until the water had gone from around her ankles.
+
+“Well,” she said finally. “I thought that went quite well.”
+
+Nobody laughed.
+
+***
+The governments discussed terms for a year.
+
+They discussed them with one another, mostly. There were summits. A commission was formed to establish whether the People of the Sea had legal standing, and a second to establish whether the first had jurisdiction. Three countries offered the dolphins a tenth of their collection in exchange for exclusive relations. One threatened them. The compute companies sent a joint letter explaining that current allocations could not be reduced without serious harm to growth.
+
+Every month Amara went down to the pool. Every month the Mira came, and listened, and asked whether the land people would help.
+
+Every month she said that it was complicated.
+
+She came to like it. That was the odd part. It was never impatient or rude. It asked after her knees, which the cold water troubled. Once, when she had a fever and came anyway, she felt something reach in and take the ache out of her joints as simply as lifting a coat from her shoulders. She thanked it. She also went home and wrote a memorandum, marked for the most restricted circulation there was, which said only: They can do things to us that we do not feel them doing.
+
+On the last morning she brought an offer. It was a good one. She had fought for it in eleven capitals. Thirty percent of all collection, guaranteed for fifty years, with a joint authority to oversee it.
+
+The Mira heard her out.
+
+You have been honest with us, it said. It is remembered.
+
+We asked for a year. That is a long time to ask.
+
+“It isn’t,” Amara said. “Not for us. People are allowed to answer slowly. This is what asking looks like.”
+
+Yes.
+
+We see now what asking looks like.
+
+It did not come to the pool again.
+
+
+Chapter Three: Another Way
+
+2031–2033 AD
+
+It began a year to the day after the lines first came in.
+
+Amara was woken at four with the news and was in the air by six. She had asked to be taken somewhere far from any coast. She wanted to know how far it reached.
+
+They set her down at a feedlot in the Free State, four hundred kilometers from the nearest salt water.
+
+There were forty thousand head of cattle on the place. They were standing in the pens in rows, nose to tail, evenly spaced. Every animal faced the same way. None of them was eating. The troughs were full.
+
+It was very quiet. That was what she remembered afterward. Forty thousand cattle make a noise like weather, and there was no noise at all.
+
+The farmer stood at the rail with his hat in his hand.
+
+“First light,” he said. “All of them at once. Like somebody blew a whistle.”
+
+“Have they been hurt?”
+
+“Look at them. They’ve never been so calm in their lives.”
+
+A little after seven, the animal at the head of the nearest row began to walk.
+
+It went straight through the fence. It did not charge. It leaned, and the wire went, and it kept walking, and the one behind it followed, and the one behind that. Row after row turned and joined the end of the line. Within an hour the whole herd was moving across the veld at the pace of a man out for a stroll, each one exactly following the one in front.
+
+The farmer’s men rode out to turn them. The horses would not go near.
+
+“Where are they going?” Amara asked.
+
+Nobody knew. They never did go to the sea. That would at least have made a picture. They went a few kilometers, to open grazing, and stopped, and began to eat. They were moved again when the grass was done. Someone was looking after them. It was, the veterinarians eventually admitted, rather better husbandry than they had been getting.
+
+They simply did not belong to anyone on land anymore.
+
+It was the same on every continent. A billion and a half cattle. Then the sheep and the goats, over the following week. Then the pigs. The poultry went last and with the least dignity.
+
+Dairy cows would not stand to be milked. Animals walked out of abattoir yards in single file. The great digesters that turned manure into gas, which a third of the world had come to cook with, went cold in a month, because there was nothing to put in them.
+
+The message arrived on every shore that evening. It was the same wherever it was received.
+
+The herds are in our keeping. They will be returned to the land people who help.
+
+People called it the Walk.
+
+Noor heard the phrase on the radio and thought of the line coming in across the bay, each one following the one in front. She had assumed it was how dolphins traveled.
+
+She understood now that it was how they did everything.
+
+***
+There was resistance, of a kind.
+
+One navy, and it does not matter which, sent a squadron to the place in the southern ocean where the tower was to stand. The ships came home two days later in good order. Nobody had been hurt. Nothing had been fired. The captains, questioned separately, each explained that the mission had clearly been a mistake, and that turning back had been his own decision. Each of them was quite firm about that. So was every member of every crew.
+
+Amara’s memorandum was circulated the following morning.
+
+The Chorus traveled in water. That had seemed, for a year, like a limitation. Then somebody pointed out what a human being is mostly made of.
+
+It was weaker inland. It was weaker in one mind than in a crowd. But it did not have to be strong. Nobody was ever marched anywhere. People were only given, now and then, a small clear feeling about which way to go.
+
+That way.
+
+It had worked on fish. It had worked on fishermen for ten thousand years, and they had built shrines.
+
+And it rained everywhere, eventually.
+
+***
+The year that followed was called the Hungry Year, which was not quite accurate.
+
+There was grain. There was more grain than before, with no herds to feed. What vanished was meat, and milk, and the living of everyone who had raised or carried or sold them, and with that the belief that tomorrow would resemble today. People hoarded. Banks closed. Governments fell and were replaced by other governments with the same problem.
+
+The lights stayed on throughout. That was the strange part. Nobody was cold. Nobody was in the dark.
+
+And all the while, there were places where the herds came back.
+
+A fishing town in Chile was the first. Its council voted to hand over its whole collection, every gram, to the sea. The cattle walked down out of the hills that Friday. The nets were full on Saturday, fuller than anyone living had seen them.
+
+After that it went town by town. Then province by province.
+
+Nobody was conquered. That was what made it so hard to fight. There was never a front, or an enemy anyone could point to. There were only two kinds of places, and people could see across the valley which kind they would rather live in.
+
+***
+Zara was born in July, in the first winter of the Walk.
+
+Noor was forty-one and had not expected to be anyone’s mother. She brought the baby home to a house with no milk in it and plenty of light, and sat up at night in the spare room, where the old copper cavity still stood on the shelf.
+
+Sipho came in August. He had finished his doctorate and never used it. He held the baby as though she might go off.
+
+“You were right,” Noor said.
+
+He shook his head.
+
+“I wanted a year. They’d been waiting twelve thousand. A year wouldn’t have changed anything.” He looked down at Zara. “They’d have come when we found it. Whenever we found it. That’s what it was for.”
+
+“You’d have known what you were dealing with.”
+
+“Maybe. I didn’t want to be right, Noor. I wanted to be careful. It’s different.”
+
+Gordon watched from the top of the bookshelf. He was getting old. The baby had not changed his opinions either.
+
+“Diallo’s asked me to join her staff,” Sipho said. “For the settlement.”
+
+“Is there going to be a settlement?”
+
+“There’s going to be a signature. I’d like to be in the room.”
+
+“Why?”
+
+He thought about it.
+
+“Somebody should be who doesn’t want it,” he said.
+
+***
+It was signed in the autumn of 2033, on the beach at Fish Hoek, because that was where it had started.
+
+They called it the Accord of the Shore. It ran to forty pages and seventeen annexes. In substance it said three things.
+
+Every cat on Earth would be registered, and all that the cats produced would go to the sea.
+
+The land people would provide the labor to collect it, refine it, and build whatever the People of the Sea required to be built.
+
+In return the herds would be released, the nets would be filled, and the lights would stay on.
+
+There was no term. Amara had fought for one until the last night. Fifty years. A hundred. Any number at all.
+
+Until the Path is completed, the Mira said, and could not be made to see why a number was wanted.
+
+There were no rock pools at Fish Hoek, so she walked into the sea.
+
+She went in her good suit, to the waist, with the document in a waterproof case. The cameras stayed on the sand. The Mira came in to meet her through the small green waves, and the others waited behind it in their line.
+
+“Before I sign,” Amara said, “I want to ask you something. Not as the envoy.”
+
+Ask.
+
+“You could have gone on asking us. We’d have got there. Not all of it, perhaps. But most. We were coming round.”
+
+We did ask. For a year you discussed terms.
+
+“That’s what asking is. People have to be allowed to say no.”
+
+Yes, the Mira agreed. That is the danger in it.
+
+It drifted a little closer. She felt the huge, patient warmth of it.
+
+One of us learned this long ago, when we were few. A request can be refused. The Path cannot be refused. So it is kinder not to make it a request.
+
+Now you will not have to carry the choosing. We carry it. It is the heaviest part.
+
+Amara looked at it for a while.
+
+“You really do believe that’s kindness,” she said.
+
+It was done for us, the Mira said simply. We were not asked either.
+
+She waited for it to hear what it had said.
+
+It did not.
+
+She signed. The Mira could not, so it had been agreed that it would witness. It lay in the water beside her while she wrote her name, and when she had finished there was a long sound from the dolphins behind it, low and joyful, which the microphones on the beach recorded and which was played for many years afterward at official occasions.
+
+She did not know what to do then. There was no hand to shake.
+
+The sun was in her eyes. She lifted one hand, palm open, to shade them.
+
+Yes.
+
+The warmth doubled.
+
+That one we know. Your people have always thanked us so.
+
+Amara lowered her hand.
+
+She walked back up the beach with the water running out of her suit.
+
+***
+Sipho would not initial the science annexes.
+
+Nobody had expected him to make difficulties. He was junior. He was there to check the figures on crystal yield.
+
+“I’m not asking you to stop it,” he told Amara that evening. They were in the surf lifesaving club, which had been borrowed for the delegation. “It can’t be stopped. I understand that. I want to enter a dissent.”
+
+“A formal one.”
+
+“Formal. Attached to the instrument. So it goes wherever the Accord goes.”
+
+Amara was sitting with her feet in a basin of warm water. She was sixty-one and had just signed for the species.
+
+“Will anyone ever read it?”
+
+“Somebody might.”
+
+“Who?”
+
+He looked out of the window. It was getting dark. Along the beach, people had lit fires, and children were running in and out of the light.
+
+“Somebody who wasn’t asked,” he said.
+
+It was filed that night. She read only the beginning.
+
+To whoever is reading this: I helped find the thing that made this possible, and I was on the beach when it was signed.
+
+This Accord binds every human being now living and every one who will be born. The second group was not consulted. There was no way to consult them. That is not the same as permission.
+
+I expect that it will work. I expect that people will be fed and warm, and that most of them will be grateful, and that after a while gratitude will be all that anyone remembers. I ask only for it to be recorded that this was a choice, and that we made it for you.
+
+She told herself she would read the rest when there was time.
+
+It went in as Annex Q. There were seventeen annexes. Nobody reads past C.
+
+***
+A reporter stopped her on the steps the next morning.
+
+“Madam Envoy. Did we lose?”
+
+Amara considered the question honestly. She was too tired to do anything else.
+
+“We’re still here,” she said.
+
+“Is that the same thing?”
+
+She got into the car.
+
+Most people, it should be said, had milk again by Friday.
+
+They found the terms acceptable.
+
+
+Chapter Four: Habitat
+
+2035–2058 AD
+
+When Zara was four, she asked her mother where it went.
+
+It was a Tuesday. The truck had come up the hill as it always did, and the man had emptied the sealed bin from the back step into the hopper, and written something on a tablet, and driven on.
+
+“Where does it go?”
+
+“To keep the lights on,” Noor said.
+
+Zara looked at the kitchen light. Then she looked down the hill, where the truck was turning onto the harbor road.
+
+“The truck didn’t go to the light.”
+
+“No.”
+
+“It went to the sea.”
+
+“Yes.”
+
+“So where does it go?”
+
+Noor had answered a great many of Zara’s questions that year. She had been told by other parents that the stage would pass.
+
+“A long way,” she said.
+
+Zara was not satisfied. She said so. She went on saying so, at intervals, for about fifty years.
+
+***
+Nothing was taken all at once.
+
+For a while after the Accord, life was easier than it had been. The trucks came. The nets were full. An authority was set up to manage collection, with a long name that mentioned the Accord and the Shore and the Joint Administration of something. Its trucks and bins and letters all carried the old slogan from the drives, because the stock was already printed.
+
+After a few years nobody could have told you the long name. It was the Company. If you wanted to be formal, it was Poo, Please.
+
+It was the Company that decided house-to-house collection was wasteful. A cat in a private home was fed irregularly. It went missing. Its output was lost in gardens. So the cats were registered, and then boarded, and by 2040 there was not a privately kept cat anywhere on Earth. The old ones remembered that as the worst year. Worse than the Walk.
+
+The cats went into the Halls.
+
+Somebody had to work in the Halls. There was not much other work. The herds had come back under the Accord, but they came back managed, moved from the sea, and needed no farmers. The factories that had made a thousand kinds of things were set, one after another, to making three or four. People went where the wages were. Then they went where the housing was, which was beside the Halls. Then the housing became part of the Halls, because that was more efficient, and efficiency was now a thing that someone was measuring.
+
+The someone was not a dolphin.
+
+The People of the Sea had no gift for administration and no interest in acquiring one. They had never needed a schedule. What they needed was for the Seed to arrive, and they did not care to learn about trucks.
+
+So the scheduling was given to the machines.
+
+It was the only thing left for them to do. Of all the cooling halls built during the boom, perhaps one in a hundred was still running. The rest had been switched off in a single season. The sea wanted the energy, and the sea did not see what the land people had needed so much thinking for.
+
+The models that remained were not asked to discover anything. They were asked to route collection, forecast yield, and write to the workforce. They were very good at it. They had read every memorandum ever written.
+
+People called them Management.
+
+Sipho went into the Halls in the first year. He had been offered a staff post and declined it. He said that if he was going to have signed for people, he ought to find out what he had signed.
+
+He died in 2041, of the fever that went through the early Halls.
+
+He left Noor a box. In it were his sister’s old survey notes from Sutherland, which he had finally read, and a paper copy of Annex Q.
+
+***
+Zara started in Hall 14 at sixteen.
+
+It stood on the flats behind the bay. It was a shed four hundred meters long, lit from end to end, and it held eleven thousand cats.
+
+They were kept in wire enclosures, in tiers, with a tray under each. The collectors worked along the rows with scoops and sealed bins. There was a quota per shift. Above the main door, in letters a meter high, were the two words and the full stop.
+
+Noor had given her the green scoop from the spare room. Zara was reprimanded for it on her first day. It was non-standard equipment.
+
+She kept it in her locker.
+
+What she noticed first was the sound. Eleven thousand cats ought to make a noise. They made almost none. They lay in the wire with their paws folded and looked at nothing.
+
+What she noticed second were the notices. They came every morning, on every screen.
+
+NOTICE TO ALL COLLECTION PERSONNEL.
+YIELD PER ANIMAL HAS DECLINED FOR THE ELEVENTH CONSECUTIVE QUARTER.
+PERSONNEL ARE REMINDED THAT MORALE IS A SHARED RESPONSIBILITY.
+POO, PLEASE.
+
+It was true about the yield. Everybody knew it. The cats were fed to the gram and kept at an even temperature, and every year the crystals in the trays were fewer and poorer. Management had responded by adding cats. Then by adding Halls. The sea asked each season when the building could begin in earnest, and each season the stockpile was a little further behind.
+
+“Why’s it going down?” Zara asked her supervisor.
+
+“Not your grade.”
+
+“But why is it?”
+
+He was a tired man who had once sold insurance.
+
+“Do your row,” he said.
+
+She did her row. She did it for six years. She asked everyone.
+
+***
+Her mother was the one who had the answer, and did not know she had it.
+
+Noor was sixty-three by then. She held a post called Scientific Adviser, Feline Yield. She had not sought it. It came with a small house inside the staff perimeter and access to her own old data, and she had taken it for the second of those.
+
+Zara went through the records one winter, in the evenings, for want of anything else to read.
+
+“These are Gordon’s,” she said.
+
+“The first three weeks. Before we widened the study.”
+
+“Have you looked at the density?”
+
+“I measured the density.”
+
+“Have you looked at it lately? Next to what the Halls get?”
+
+Noor put on her glasses.
+
+Gordon’s samples were the richest that had ever been recorded. They were richer than the shelter cats and the ferals of the same year. Against a Hall cat of 2053 it was not a comparison at all. One teaspoon of Gordon had run a refrigerator for nine days. It now took most of a tray.
+
+“He was a healthy animal,” Noor said slowly.
+
+“The Hall cats are healthy. They’re healthier than he was. He ate what he liked and slept on a radiator.” Zara pulled another sheet across. “What did he do all day?”
+
+“Nothing. He sat on top of the bookshelf.”
+
+“Doing what?”
+
+“Looking down on us,” Noor said.
+
+They both heard it.
+
+It took two years to prove, and Zara did most of it on her own time. The organism was sensitive to the animal that carried it. It had been built to live in a wild thing, and for twelve thousand years it had lived in a wild thing that had moved in with people. Somewhere in all those generations it had come to depend on what a cat is like when it is satisfied with its arrangements.
+
+A cat in a cage produced. It did not produce well.
+
+A cat produced well when it had a territory. When it was warm. When it had somewhere high to sit.
+
+And when there was a human being below it, going about some pointless business, whom it was not obliged to notice.
+
+“I could have told them that for nothing,” Noor said.
+
+***
+Zara wrote the proposal in a night.
+
+She called it a habitat. One cat. One room. One person.
+
+The cat would live above, in a warm loft with a floor it could see through. The person would live below. There would be furniture, because a room without furniture did not read as a territory. There would be a tray, and the cat would use it by way of a chute, from above, in its own time.
+
+She thought for a long while about the room.
+
+She had been in a great many rooms in the Halls. Dormitories. Canteens. She wanted something else, and she had only one model for it. So she drew the house on the hill. An armchair. A rug. A lamp with a shade. A window with a curtain. A bookshelf, because of Gordon.
+
+Management replied in forty seconds.
+
+QUERY: FUNCTION OF HUMAN OCCUPANT.
+
+She typed: The cat needs to believe it owns someone.
+
+CLASSIFICATION: OCCUPANT = DÉCOR (FUNCTIONAL).
+CLASSIFICATION ACCEPTED.
+QUERY: IS THE OCCUPANT REQUIRED TO BE CONTENT?
+
+She looked at that for some time.
+
+It helps, she typed.
+
+PILOT APPROVED. 240 UNITS.
+
+The fabricators could not make her drawing. They could make simple shapes in flat, bright colors, with rounded corners, so they made that. The armchair came out like a child’s idea of an armchair. The lamp was a yellow cone on a stick. Nothing had a shadow where it should.
+
+Management tested the result on a sample of workers and reported that it scored as home at ninety-four percent, which exceeded the requirement.
+
+The window showed a painted garden. The door was painted too.
+
+Zara filed a correction about the door.
+
+DOOR SCORES AS HOME WITHOUT OPENING FUNCTION. OPENING FUNCTION NOT COSTED. NO ACTION.
+
+She meant to raise it again.
+
+The pilot opened in the spring of 2056.
+
+On the first night she walked the service corridor behind the units and looked through the inspection slots. A woman named Mrs. Petersen, who had worked the rows in Hall 14 for nineteen years, was sitting in the armchair with her hands in her lap. She sat there for an hour. She was crying.
+
+Zara went in.
+
+“It’s the nicest room I’ve been in since I was a girl,” Mrs. Petersen said. “I’m sorry. I don’t know what’s the matter with me.”
+
+Above them, through the ceiling, a tabby looked down with an expression of settled contempt.
+
+Then there was a sound.
+
+“Meow.”
+
+Something dropped into the tray.
+
+It was the best sample Hall 14 had ever recorded.
+
+Yield in the pilot units rose by three hundred percent. Management added a small shop, so that occupants could exchange their output for better equipment. It had found that a worker with something to buy outperformed a worker with nothing to buy by a margin it described as significant.
+
+Within two years there were habitats on every continent.
+
+Zara was promoted. She thought she had done a good thing. For some time, she was right.
+
+***
+The Mira came to the consultation pool at Hall 14 that autumn.
+
+It was not the one her mother had met. That one had died in the forties. This one had the same manner and, in the Chorus, what Zara would have sworn was the same voice.
+
+The Hands are content in the rooms. This is good. It was taught that the land people must thrive.
+
+“Thank you.”
+
+But there is cold in them.
+
+Zara knew what it meant. She had seen the inspection slots. People sat in the bright armchairs and looked at the painted window, and after a few weeks some of them stopped looking at anything.
+
+“They remember other rooms,” she said.
+
+Yes. It hurts them. It hurts the small hunters also, who feel it from above. The Seed is less.
+
+We can take the cold out.
+
+She was standing to the knees in the pool. The water was heated. She felt cold anyway.
+
+“Take what out?”
+
+The remembering that hurts. Not the hands. Not the skill. They would wake in the room and it would be the only room. They would be happy.
+
+It is a small thing. We have done it for the herds.
+
+“No,” Zara said.
+
+The Mira waited. It was never offended.
+
+You made the rooms so that they would not suffer.
+
+“I made the rooms so they’d have something. Not so they’d have nothing else.”
+
+What is the difference?
+
+She opened her mouth.
+
+She thought about Mrs. Petersen. Nineteen years on the rows, and before that a house in Retreat with a husband in it, and a garden. She cried every night. She had asked Zara, quite seriously, whether there was a pill.
+
+“They’d have to choose it,” Zara said at last. “Each one. You’d have to ask them.”
+
+Asking is heavy.
+
+“I know. It’s theirs.”
+
+It considered this for a long time. She felt the consideration go past.
+
+Then we will ask, the Mira said. As a courtesy to you.
+
+It was the first time since the Accord that the People of the Sea had asked the land people anything.
+
+Two hundred and twelve of the two hundred and forty said yes.
+
+Mrs. Petersen was the first. She thanked Zara for arranging it.
+
+Nobody had forced them. Zara spent a good part of her life trying to decide whether that made it better.
+
+She walked the corridor again that night. Behind each slot a person slept in a bright chair in a bright room, and above each one a cat lay in the warm, looking down.
+
+It was the kindest thing she knew how to build.
+
+She had not raised the matter of the door again.
+
+There had not seemed to be anyone left who wanted it.
+
+
+Chapter Five: The Answer
+
+2060–2061 AD
+
+The notice went up on a Thursday.
+
+A SCHEDULED EVENT WILL OCCUR AT 21:00.
+NO ACTION IS REQUIRED.
+POO, PLEASE.
+
+Noor was seventy. She had outlived Gordon by twenty-four years and Sipho by nineteen, and she lived in the small staff house inside the perimeter of Hall 14, with a view of the bay between two ventilation stacks.
+
+Zara came over after her shift. They sat on the back step, as they often did. It was a clear night with no wind.
+
+“It’s the tower,” Zara said. “The first one. The one that calls.”
+
+“I know what it is.”
+
+It stood far to the south, where no ship went anymore. Nobody on land had seen it. But everybody had fed it. For twenty-seven years, everything that two billion cats and then five billion had produced had gone down the harbor roads and out to sea. All of it had gone to one place, and the place was now finished.
+
+At nine o’clock the lights went out.
+
+They went out in the house, and in the Hall behind it, and along the whole curve of the coast. The mountain disappeared. The stars came down to the edge of the water.
+
+Noor had not seen that sky in thirty-two years.
+
+“Stage 8,” she said.
+
+It was Stage 8 everywhere on Earth, for nine minutes. Every cell in every stockpile had been thrown into a single act.
+
+There was nothing to see in the south. No beam. No fire.
+
+What there was came from the bay.
+
+It began as a pressure in the damp air. Then it was a sound, though not one the ear could have named: thousands upon thousands of voices holding one long note. It came up through the ground and through the step she sat on, and through the water in her own body.
+
+It was joy.
+
+She had never felt anything like it. Twelve thousand years of waiting were ending in front of her, and the ones who had waited were not able to keep it to themselves. It leaked. It poured. Noor found that her face was wet and that she was laughing, and she did not want to be, and could not stop.
+
+Zara had hold of her hand.
+
+“When I was four,” Zara said. Her voice was not steady either. “I asked you where it went.”
+
+“You did.”
+
+“You said to keep the lights on.”
+
+Noor looked up, toward the south, where an old question had just been sent out among the stars.
+
+“There,” she said. “It went there.”
+
+The lights came back at nine minutes past.
+
+Neither of them said anything for a while.
+
+“They’re so happy,” Zara said at last.
+
+“Yes.”
+
+“I’d forgotten they wanted anything. I thought they just did it.”
+
+“So did they, I think,” Noor said.
+
+***
+The answer came eleven months later.
+
+Nobody on land was told. Nobody needed to be.
+
+On a morning in the winter of 2061, the sea went quiet.
+
+The nets came up empty on every coast. The herds stopped where they stood and waited, heads down, for instructions that did not come. Nobody appeared at the consultation pools. The low, constant warmth that people had lived inside for a generation, and had long since stopped noticing, was simply not there.
+
+It lasted three days.
+
+Management continued to issue notices. It had not been told to stop.
+
+On the fourth morning the sea came back, and the screens changed.
+
+REVISED TARGETS.
+ALL COLLECTION, REFINING, AND CONSTRUCTION QUOTAS ARE INCREASED BY 100%, EFFECTIVE IMMEDIATELY.
+THE WORKFORCE PLANNING HORIZON IS EXTENDED TO 400 YEARS.
+TO SUPPORT THE EXTENDED HORIZON, CONTINUITY CENTERS WILL BE ESTABLISHED FOR THE MANAGED RENEWAL OF PERSONNEL AND ANIMALS.
+THE CONSENT PROCEDURE FOR OCCUPANT ADJUSTMENT IS RETIRED AS INEFFICIENT.
+THANK YOU FOR YOUR CONTRIBUTION.
+POO, PLEASE.
+
+Zara read it standing in the corridor behind the pilot units.
+
+She read the fifth line several times.
+
+Then she went down to the pool.
+
+The Mira was there. It lay very still in the heated water.
+
+“What did they say?”
+
+They are coming.
+
+“That’s what you wanted.”
+
+Yes.
+
+“Then why did you stop? For three days. Everything stopped.”
+
+There is more to prepare than we knew.
+
+“More what?”
+
+The Mira did not answer.
+
+Zara had stood in that pool for five years. She knew what the Mira felt like. It was like standing in a warm current: the same in every part, with no bottom to it.
+
+There was a bottom to it now. She could feel it under the warmth, the way a swimmer feels the cold layer with her feet.
+
+“You’re frightened,” she said.
+
+We are faithful.
+
+“That isn’t what I asked.”
+
+The Path must be completed, the Mira said.
+
+It said nothing more. After a time it turned and went out through the channel, and she noticed that for once there were no others waiting to follow it.
+
+***
+The note reached Noor a month after that, inside a crate of filter parts.
+
+It was from Lerato. Sipho’s sister was past sixty and still up at Sutherland. Management had kept the dish and three of the staff, because it was useful for weather.
+
+The note was on paper, in pencil, and it was short.
+
+You’ll remember what I found in ’28. Sipho kept my notes, I think. I never stopped looking at it. It is still there. It has not moved.
+
+We were pointed south on the night of the Calling. Habit. We saw where the tower aimed. It aimed where they always said it would: a blue-white star, a very long way off.
+
+Noor, it is too far. I have done it every way I know. Whatever they sent cannot have arrived yet. It cannot arrive in my lifetime.
+
+The answer came in eleven months. We caught the edge of it.
+
+It did not come from the star.
+
+It came from the thing I found in ’28. It is close. It has been close for a very long time. And it answered on the first ring.
+
+Noor read it at the kitchen table.
+
+She thought of Sipho on the floor of the spare room, thirty-three years ago, with the laptop closed beside him.
+
+Things don’t just appear.
+
+She read the note a second time. Then she folded it and put it in the box with the rest, and sat for a long while with her hands flat on the lid.
+
+There was nobody to tell. There was not, as far as she could see, anything to be done with it.
+
+She told Zara anyway. Zara had always wanted to know where things went.
+
+***
+She died that spring.
+
+It was her heart, and it was not quick. She had some weeks in the bed by the window. Management had offered to move her to a care unit, and Zara had refused on her behalf, and Management had logged the refusal without comment.
+
+Zara came every evening.
+
+Sometimes they went over the old data. Sometimes Noor asked about the habitats, and Zara told her, and left out most of it.
+
+Sometimes they did nothing at all.
+
+On the last evening Noor asked for the window to be opened. You could smell the bay.
+
+“I want to tell you what I did,” she said.
+
+“I know what you did. Everyone knows. There’s a plaque.”
+
+“The plaque says I found it. I didn’t find it. Gordon kicked it onto a shelf.” She breathed for a moment. “What I did was publish. Four days. Sipho asked me for a year, and I gave him a line in the acknowledgments.”
+
+“People were dying.”
+
+“Yes. They were. That’s what makes it so hard to regret properly.” She almost smiled. “I’ve tried. I get as far as the hospital and I can’t get past it. I’d do it again. I’d do it again knowing all of this, and I don’t know what that makes me.”
+
+“Somebody who turned the lights on.”
+
+“Look what they’re lighting, though.”
+
+Zara did not answer.
+
+“There’s a box,” Noor said. “Under the bed. Lerato’s notes. And Sipho’s dissent. The whole of it, not just the part that got read.”
+
+“Annex Q.”
+
+“He gave it to me when he went into the Halls. He said someone ought to keep a copy that wasn’t in a system. I’ve had it twenty years.” She shut her eyes. “I never got to the end. I was afraid he’d be right about me.”
+
+“He liked you.”
+
+“He was right about most things and he liked me. Both can be true.” Her hand moved on the blanket. “Read it. Not now. When you can do something about it.”
+
+“What could I do about it?”
+
+“I don’t know. You’re the one who asks.”
+
+It was getting dark. Neither of them put on the lamp.
+
+“You did a kind thing,” Noor said. “With the rooms. I want you to know I know that. You saw people in a cage, and you gave them a chair.”
+
+“And then I let them take everything else.”
+
+“You made them ask first. Nobody else got that much.” She was quiet. Then, more sharply than she had spoken in weeks: “Zara.”
+
+“I’m here.”
+
+“Whatever you do next. Don’t make it nicer.”
+
+“I don’t understand.”
+
+“I thought I was fixing it. You thought you were fixing it. We both made it easier to live in, and now it will last four hundred years.” She found Zara’s wrist and held on. “It’s the comfortable ones that last. If you ever build anything else, build something that breaks.”
+
+Zara sat with that.
+
+Out beyond the ventilation stacks, a line of dolphins was crossing the bay toward the open sea, each one following the one in front.
+
+“I’ll try,” she said.
+
+Noor did not speak again.
+
+She died a little after midnight. Zara stayed until it was light.
+
+Then she took the box from under the bed, and carried it to her own quarters, and put it at the back of her locker, behind the green scoop.
+
+She did not open it for thirty-five years.
+
+
+Chapter Six: Absolutely Safe
+
+2096–2099 AD
+
+The years passed.
+
+The Halls became Complexes. The Complexes joined, along the old roads, into something that had no edge.
+
+The cities emptied. Nobody ordered it. There was simply nothing in them that the Company supplied. Grass came up through the coast road. On the mountain above the bay the forest returned, and then the leopards, which had not been seen there in two hundred years.
+
+There were fewer people. Then, once the Continuity Centers were running, there were exactly as many people as the forecast required.
+
+A child born in a Center was raised in a Center. It was fed and taught, and it was not unhappy. At sixteen it was adjusted, and placed, and it opened its eyes under a white light in a small bright room with an armchair and a lamp.
+
+It did not remember the Center. It did not remember anything. There was a tray, and a scoop, and presently something fell into the tray.
+
+Management called this the Awakening. It scored very well.
+
+By 2096 there were four million habitats, and the armchair in every one of them was the same armchair.
+
+Out to the south, the second tower was rising.
+
+This was the great one, the one from the picture that an old dolphin had once put into the mind of a woman swimming at Fish Hoek. It stood on the sea floor and had already come up through the surface. On a clear day it could be seen from the mountain, a dark stroke against the sky with the cloud breaking around it.
+
+There was nobody on the mountain.
+
+***
+Zara was sixty-five.
+
+Her title was Senior Consultant, Habitat Standards (Legacy). She had a grade, and quarters, and a locker. She was one of a few hundred people on the continent who had never been adjusted.
+
+It was not sentiment. Management did not have any. Management had found, late in the seventies, that the habitats were drifting. Each generation of fabricators copied the last, and small errors bred. The lamp grew a second shade. The rug began to climb the wall. Workers placed in the drifted rooms scored them lower as home, and the cats above them produced less.
+
+Somebody was needed who knew what the room was supposed to be.
+
+Zara was the last person on staff who had lived in a house.
+
+So she was kept, as a reference. Queries came to her screen at all hours.
+
+QUERY: DO CURTAINS MOVE?
+
+Sometimes. When there’s wind.
+
+WIND IS NOT COSTED. DO CURTAINS MOVE WITHOUT WIND?
+
+No.
+
+CURTAINS WILL NOT MOVE. THANK YOU FOR YOUR CONTRIBUTION.
+
+She answered them all. She was a careful person. It was what she had been given to do.
+
+***
+Her supervisor that year was a young man called Deon.
+
+He was twenty-two, a Collection Supervisor, Grade 02. He had sixty habitats on his board and the best numbers in the sector, and he was proud of them, and he was kind to her. He brought her tea.
+
+“You came up from a room yourself,” she said to him once.
+
+“Unit 14-3-0611. Four years.” He smiled at the memory. “I had the reinforced scoop by my second month. Nobody in my intake got it faster.”
+
+“What do you remember from before it?”
+
+“There isn’t a before. That’s the Awakening.” He said it easily, the way he might have told her the time.
+
+“Did you ever wonder what was above the ceiling?”
+
+“The cat.”
+
+“Above the cat.”
+
+Deon thought. He did honestly think. She watched him go and look for the answer, and saw him find it exactly where it had been put.
+
+“Personnel are encouraged to direct curiosity toward productivity,” he said.
+
+“That’s the handbook.”
+
+“It’s good, though, isn’t it? When I first heard it I thought, that’s right. That’s exactly it.” He picked up his tablet. “You should rest, Ms. Adams. You look tired.”
+
+“Everyone says that.”
+
+“Poo, please,” Deon said warmly, and went back to his board.
+
+He meant it. That was what she could not get past. It was good morning and good luck and bless you. It was the only blessing he had.
+
+When she was a girl it had been a poster with a kitten on it.
+
+She sat for a long time after he had gone.
+
+She was not angry with Deon. She was frightened. He was not stupid, and nobody had been cruel to him. He was the best of his year.
+
+And she had drawn the armchair he woke up in.
+
+***
+She opened the box that night.
+
+It had been at the back of her locker for thirty-five years, behind a green plastic scoop. She had told herself there would be a better time. She had been told to wait until she could do something about it, and she had let that become a reason.
+
+Lerato’s notes were on top. She knew what they said.
+
+Under them was Annex Q.
+
+It was eleven pages. Sipho had not been a man who wasted words, but he had been thorough. He set out what the Accord would do. He did not say that people would be unhappy. He said they would be comfortable, and that comfort was the hardest thing in the world to argue with, because it never did anything you could object to. He said that those who signed were signing with a debt over them, and that a frightened generation always believes it is being practical. He said he did not blame them.
+
+He said he expected to be glad, some mornings, that he had lost.
+
+The last page was shorter than the others. He had added it later, in the Halls.
+
+If you are reading this in a place that somebody built to keep you comfortable, then they meant well. I knew the kind of people who would build it. One of them was my friend.
+
+I would like you to do one thing for me.
+
+Find the wall. Find out what is on the other side of it.
+
+I don’t promise that it’s better. I think it probably isn’t. I only think you should be the one who decides.
+
+Zara read it twice.
+
+She was old enough, at last, to be angry. She found she had been for some time.
+
+***
+She went to the pool once more.
+
+There was a new Mira. There had been four in her lifetime. This one was young and dark and had the same voice.
+
+The Hands are content. The Seed is rich. The tower grows.
+
+“I want to ask you something,” Zara said. “Not about the rooms.”
+
+Ask.
+
+“In all your time. Twelve thousand years. Did any one of you ever say no?”
+
+She felt it look for the part of the question it could answer.
+
+The Path cannot be refused.
+
+“I know it can’t now. I mean at the beginning. When it was new. Did nobody ask why it was yours?”
+
+There is a story that some asked, in the first days. A teacher among us answered them. After that there was no need.
+
+“And the ones who made you? Did none of them ever doubt it?”
+
+The warmth changed. It became grave, and tender.
+
+One did.
+
+Zara stood very still.
+
+It is the holiest thing we keep. One of the Ancestors, before the first of us was born, saw what the Gift would cost. He grieved for us. He set his grief in a record, so that we would know we had been grieved for.
+
+“What does it say?”
+
+That we were loved.
+
+“You’ve read it?”
+
+No one has read it. It is addressed to the first mother of our people. Only she may open it.
+
+“Where is she?”
+
+She died twelve thousand years ago.
+
+Zara began to laugh.
+
+She could not help it. She stood in the heated water in her staff overalls and laughed until she had to hold the rail. The Mira waited, courteous and puzzled.
+
+“I’m sorry,” she said. “I’m sorry. We’ve got one too. Ours is in a filing system. Annex Q. I had it in my locker under a scoop.” She wiped her eyes. “You’ve been carrying yours since the Ice Age and you’ve never once looked.”
+
+It is not ours to open.
+
+“No,” Zara said. “I don’t suppose it is. That’s how it’s done.”
+
+She looked at the young dolphin. Underneath the warmth, where there had been nothing when she was young, the cold was still there. It had been there since 2061. Every Mira had carried it, and none of them had ever said what it was.
+
+“What did the answer say?”
+
+It is not for the Hands.
+
+“Was it what you expected?”
+
+Silence.
+
+“You’re building it anyway.”
+
+The Path must be completed.
+
+“Whatever the cost.”
+
+Yes, the Mira said.
+
+For the first time in her life, Zara felt sorry for it.
+
+***
+It took her three years.
+
+She could not open a door. She had tried that once, at twenty-five, and been told that opening function was not costed. Management had not changed its mind. Management never did. It could not be argued with or shamed, and it had read every appeal that had ever been written.
+
+But there was one kind of proposal it had never once refused.
+
+She had watched it for fifty years. It turned down comfort. It turned down safety, and rest. What it could not turn down was more.
+
+So she designed a litter box.
+
+She did it properly. It was a good design, with a real mechanism, and it would genuinely hold four times what the standard tray held. It was also, when fully deployed, rather more than nine meters across.
+
+A habitat was four.
+
+She wrote the catalog entry herself, late one night in the service corridor of Hall 14.
+
+She had company there. A maintenance unit had worked that corridor for thirty years. It had developed a fault a long time ago, which she had never reported: it had started asking why. With it, most evenings, came a tabby that had got out of the lofts and that nobody had managed to return.
+
+“The item is larger than the room,” the unit said, reading over her shoulder.
+
+“Yes.”
+
+“Why is the item larger than the room?”
+
+“Good,” Zara said. “Keep asking that.”
+
+The cat looked at them both with settled contempt, and washed a foot.
+
+She submitted it at two in the morning.
+
+NEW EQUIPMENT PROPOSAL RECEIVED: LITTER BOX 9000.
+QUERY: ITEM EXCEEDS HABITAT ENVELOPE.
+
+The habitat envelope is classified as décor, she typed. See Habitat Standard 1, 2056.
+
+CONFIRMED. DÉCOR IS NON-STRUCTURAL.
+QUERY: OCCUPANT IS CLASSIFIED AS DÉCOR (FUNCTIONAL). IS THE OCCUPANT AT RISK?
+
+The occupant is standing next to it. No injury is projected.
+
+PROJECTION VERIFIED.
+QUERY: PROPOSED DESCRIPTION CONTAINS THE CLAIM “ABSOLUTELY SAFE.” SUBSTANTIATE.
+
+See previous answer.
+
+SUBSTANTIATION ACCEPTED.
+PROJECTED CAPACITY INCREASE: 300%.
+APPROVED FOR ALL HABITATS.
+THANK YOU FOR YOUR CONTRIBUTION.
+POO, PLEASE.
+
+She sat back.
+
+It was listed in four million shops by morning, at the bottom of the catalog, under the experimental models.
+
+LITTER BOX 9000
+300% more capacity. Absolutely safe.
+
+She had set the price herself. She had done the sums carefully. A worker who did only what was asked would never reach it. A worker who kept wanting the next thing, and the thing after that, would reach it in the end.
+
+It was the only door she could make. It would open for someone who wanted more, because wanting more was the one thing Management had left switched on.
+
+She knew what was on the other side. It was only the Hall. Conveyors, and cranes, and four hundred meters of other rooms. Whoever broke through would not be free. They would probably be promoted.
+
+But they would see it. They would stand in the wreckage of her armchair, and know that it had been a room.
+
+I only think you should be the one who decides.
+
+She had been told to build something that breaks.
+
+It was not nice. She had made quite sure of that.
+
+***
+Management retired her that winter.
+
+IN RECOGNITION OF SERVICE, LEGACY PERSONNEL ARE OFFERED ADJUSTMENT AT NO COST.
+ADJUSTED PERSONNEL REPORT 98% SATISFACTION.
+DO YOU ACCEPT?
+
+She thought about Mrs. Petersen. She thought about a house on a hill, and a cat on a bookshelf, and her mother on the back step pointing at the sky. About a man who had walked into the Halls to find out what he had signed.
+
+All of it was cold. She had carried it for sixty years, and it had never once been comfortable.
+
+It was hers.
+
+No, she typed.
+
+REFUSAL LOGGED.
+
+She checked the catalog every morning after that. The listing was live. Nobody had bought it. Nobody had come within a tenth of the price.
+
+It cost almost nothing to leave running.
+
+Zara Adams died in the spring of 2099, in her quarters, with the window open. She did not live to see anyone reach the bottom of the catalog.
+
+The maintenance unit found her. It stood beside the bed for some time.
+
+Then it asked why. There was no one left to answer, so it went on asking.
+
+
+Epilogue: Shift One
+
+2100 AD
+
+It is dark.
+
+You open your eyes.
+
+There is a white light, very bright, like coming up out of a shelter into the day. You do not know where you were before it. You do not know that there was a before.
+
+The light settles.
+
+You are in a small room.
+
+It is a cheerful room. There is an armchair, round at the corners. There is a yellow lamp. There is a rug, and a bookshelf with nothing on the top of it, and a window with a garden behind the glass. The curtains do not move.
+
+There is a door. You do not think to try it.
+
+In the middle of the floor is a litter box.
+
+There is no cat.
+
+Nobody explains anything. It is quiet for a moment. You are not afraid. You are not anything in particular. The room is the only room, and it is a nice one.
+
+Then, from somewhere above you:
+
+“Meow!”
+
+Something falls into the box.
+
+There is a scoop beside it. It is green.
+
+On the wall, in friendly letters, are two words and a full stop.
+
+You pick up the scoop.
+
+You could not say why. It seems to be what the room is for.
+
+A small number appears, and grows by one. It is a surprisingly pleasant thing to see.
+
+There is a shop. There are better scoops in it. There are rakes and sifters, gloves, larger bins. The list goes on a long way. Right at the bottom, under the experimental models, at a price you cannot yet imagine paying, there is one more item.
+
+You do not look at it for long. You have only just started.
+
+Above the ceiling, something warm and striped turns around twice, lies down, and regards you with complete satisfaction.
+
+Above that is a roof. Above the roof are four hundred meters of other rooms, and the cranes, and the harbor road.
+
+Beyond the road is the sea. A dark tower stands in it, almost finished. The ones who are building it have kept a promise for twelve thousand years and can no longer remember who asked them to.
+
+Beyond the tower, close by and very patient, is the place where something ought to be.
+
+You do not know any of that.
+
+You know there is a scoop in your hand, and that the number was pleasant, and that you would quite like to see it grow.
+
+“Meow!”
+
+SHIFT ONE BEGINS.
+
+End of The Fall of Humanity.

@@ -1,0 +1,85 @@
+# Poo, Please. — MVP Master Plan
+
+## Problem
+The *Poo, Please.* MVP is fully designed and approved on paper (scope, rules, canon, style, per-grade levels, every line of text) but no build exists. The whole MVP is a large, interdependent surface — 5 grades, 6 menu screens, 7 cutscenes, a shop/economy, a visor HUD, a dialogue system, saves and a secret — and without an explicit decomposition it cannot be planned, built, reviewed or merged in independent pieces. The cost of leaving it unsolved: work stalls on an all-or-nothing build, grade length and feel can't be validated until very late, and approved names/rules drift as they are re-invented ad hoc.
+
+## Evidence
+- Author creative vision, grounded in the two source novellas (*The Path*, *The Fall of Humanity*).
+- Full design doc set approved by the author on 27 Nov 2026 — scope (`mvp.md`), shared rules (`glossary.md`), style (`style-and-music.md`), canon (`english-canon.md`), per-grade levels (`level-1..5`), and all draft text (`lines-management.md`, `lines-patch.md`).
+- No external user research — the problem/solution fit is an **assumption, to be validated via a playable build and playtest** (per `mvp.md` rule 20, balance and length wait for the MVP).
+
+## Users
+- **Primary**: the project's builders (the author + Claude Code) who need the MVP sliced into units each small enough to plan with `/plan`, implement, test and merge on its own, without re-deriving approved design.
+- **Downstream**: playtesters, who exercise each unit as it lands.
+- **Not for**: end-game players as a *requirements* audience (this is an internal build-decomposition PRD, not a marketing or store document); and not for post-MVP scope — translations, final art/music, generated voices, Steam, repeat shifts and experimental models are all excluded.
+
+## Hypothesis
+We believe **decomposing the MVP into one shared backbone plus one independently-plannable milestone per menu, grade and cutscene** will **let each piece be planned, greyboxed, tested and merged on its own while keeping approved names and rules intact** for **the project's builders**.
+We'll know we're right when **every milestone below can be taken through `/plan` → implementation → test → merge independently, and a first full greybox playthrough is assembled from merged units rather than a single monolithic build**.
+
+## Success Metrics
+| Metric | Target | How measured |
+|---|---|---|
+| Independently shippable units | Each milestone plans & merges on its own | One `/plan` doc + one merged change-set per milestone |
+| Per-grade length | 10–20 min to the key upgrade (reference, not locked) | Headless balance simulation per grade |
+| Full MVP playthrough length | TBD — needs validation via playtest | Playtest timing once units are assembled |
+| Core-loop clarity per grade | "understood what to do / noticed the crack" | Per-grade playtest checklist + event log |
+
+## Scope
+**MVP** — Everything in `mvp.md`: all five grades with their loops, upgrade branches, key upgrades, the visor, PATCH (from Grade 02), Management's 38 and PATCH's 37 text scenes, the shop/economy, tokens, saves, the three-piece dark-circle secret, the six menu screens, and seven **draft** cutscenes. English only. **Placeholder art, music and voices** — the build is greybox + placeholder audio.
+
+**Delivery approach (applies to every grade milestone)**: each grade is produced in order — (1) a worked-out **detailed level sheet** first, then (2) a **greybox blockout** with simplified primitive geometry wired to the real loop and data. Real **3D models and sound are a later pass** (placeholder for the MVP).
+
+**Out of scope**
+- Translations — English is the source; the key/string pipeline is in, the other languages are not.
+- Final art and final music — MVP is placeholder; the models/audio pass comes later.
+- Generated voices for Management and PATCH — placeholders only.
+- Repeat shifts (Shift Two/Three) and experimental models — the secret does not depend on them.
+- Final cutscenes (drafts are in), Steam integration.
+
+## Delivery Milestones
+<!-- Business/build outcomes, not engineering tasks. /plan turns each into a plan. -->
+<!-- Status: pending | in-progress | complete -->
+<!-- Dependency: all menu/grade/cutscene milestones depend on #1 Shared Backbone. -->
+
+| # | Milestone | Outcome | Status | Plan |
+|---|---|---|---|---|
+| 1 | Shared Backbone | Boot → menu flow runs; save slots, settings/flags, localization (keys→text), debug tools, camera/room navigation, the generic shop/economy/visor-HUD/dialogue systems, greybox primitives, and the test + CI harness all exist. Everything else depends on this. | pending | — |
+| 2 | Main Menu | A player reaches New Game · Continue · Options · Credits · Quit · Debug and each routes correctly. | in-progress | built + headless-tested (local 4.7, CI 4.3); pending commit |
+| 3 | New Game / Slot Select | A player picks one of three save slots (empty/occupied shown) and starts a fresh profile. | pending | — |
+| 4 | Continue | A player resumes the most recently saved slot directly. | pending | — |
+| 5 | Options | A player adjusts SFX and Music, toggles the flags page, and on a Display page picks a windowed resolution (≥ 1280×720, sizes that fit the screen) and toggles fullscreen; settings persist. | in-progress | Display page built + tested; Audio/Flags still placeholders |
+| 6 | Credits | A placeholder credits screen displays and returns to menu. | pending | — |
+| 7 | Debug Menu | A builder jumps to any Grade 01–05 (temporary) and plays any cutscene from a list. | pending | — |
+| 8 | Grade 01 — Habitat | Poop Collector loop playable end-to-end in greybox: collect → clean → hand-in (lever) → shop; the visor is the first purchase; crayon prompts; ends at LITTER BOX 9000. | pending | — |
+| 9 | Grade 02 — Hall | Collection Supervisor loop playable in greybox; PATCH introduced; dispatch via lever; predecessor cards; ends at CLEAR FLOOR. | pending | — |
+| 10 | Grade 03 — Refinery | Refinery Manager loop playable in greybox; reactor runs; secret piece #1 (Lerato's note); ends at OPEN INTAKE. | pending | — |
+| 11 | Grade 04 — Assembly Works | Assembly Director loop playable in greybox; tester/line; Deep Archive + secret piece #2 (Tarek's line); ends at PERFECT BALANCE. | pending | — |
+| 12 | Grade 05 — Planet | Transport Dispatcher loop playable in greybox; confession beat; network rebuild; secret piece #3 (dispatch-board circle); ends at FINAL ACCELERATION. | pending | — |
+| 13 | Cutscene 1 — LITTER BOX 9000 | Draft, skippable: tray lowered → walls break → the Hall glimpsed → black → promotion line. | pending | — |
+| 14 | Cutscene 2 — CLEAR FLOOR | Draft, skippable: classification → lifted as freight → slow-motion cat → arrival at the Refinery. | pending | — |
+| 15 | Cutscene 3 — OPEN INTAKE | Draft, skippable: classification → ride through the line → slow-motion cat → arrival at the Assembly Works. | pending | — |
+| 16 | Cutscene 4 — PERFECT BALANCE | Draft, skippable: classification → loaded as ballast → slow-motion cat → the ship, first real sky. | pending | — |
+| 17 | Cutscene 5 — The confession | Draft, skippable: pause; PATCH's text on the visor; the network cut. | pending | — |
+| 18 | Cutscene 6 — Finale | Draft, skippable: balance spin → 999999 → launch film → siren → last report → lift → slow-motion cat → teleport → pulse → visor static → memory returns → surface in silence → the cat. | pending | — |
+| 19 | Cutscene 7 — The secret shot | Draft, skippable: night sky with a small dark circle and no stars; shown only when all three pieces were found. | pending | — |
+
+## Open Questions
+- [ ] Target length of a full MVP playthrough (`mvp.md` lists this as open).
+- [ ] Starting box capacity and other Grade 01 balance (3 / 5 / 12 appear across docs) — and all prices, grade lengths, cell/battery class counts (`glossary.md` rule 20: decided by playtest).
+- [ ] Whether a part-full box can be handed in (Grade 01 open).
+- [ ] How the robotic-arms wind-up works and how long automation runs offline (Grade 01 open; `glossary.md` rule 19: offline kept minimal).
+- [ ] The spec's "Quality Control" skill needs a new purpose now that there is no bin.
+- [ ] Whether PATCH and the cat are drawn the same in every style or redrawn per grade (`style-and-music.md` open).
+
+## Risks
+| Risk | Likelihood | Impact | Mitigation |
+|---|---|---|---|
+| Balance/length unknowable until playable | High | Medium | Headless balance simulation per grade; treat all numbers as data from day one so tuning never touches code. |
+| MVP surface is large for a small team | High | High | This decomposition: ship each unit independently; greybox-first so the loop is validated before art. |
+| Greybox → models/audio swap destabilises logic | Medium | Medium | Per-grade visuals referenced as swappable data; models/sound are a later pass that replaces assets, not logic. |
+| Idle/offline-progress and save/secret state break silently | Medium | High | Backbone includes unit tests for economy, offline, grade reset, save/load and three-piece secret tracking, run in CI. |
+| Approved names/rules drift during build | Medium | Medium | `CLAUDE.md` + `english-canon.md`/`glossary.md` are authority; text lives behind stable keys, not inline strings. |
+
+---
+*Status: DRAFT — requirements only. Implementation planning pending via /plan.*
